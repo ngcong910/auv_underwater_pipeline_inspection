@@ -1,0 +1,8 @@
+# Missing upstream OBJ material; color matches MOLA_propeller in materials_looks.scn.
+newmtl ID955
+Ka 0.0 0.0 0.0
+Kd 0.898 0.769 0.145
+Ks 0.1 0.1 0.1
+Ns 30.0
+d 1.0
+illum 2

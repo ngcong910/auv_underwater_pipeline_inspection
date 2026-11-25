@@ -1,0 +1,15 @@
+# Generated build and install artifacts, at any depth
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+*.swp
+*.swo
+core
+core.*
+
+# Archived Gazebo workspace; this project currently uses Stonefish
+simulation/mbari_vehicles_sim/gazebo_ws/

@@ -1,0 +1,46 @@
+MOLA AUV / Stonefish native setup - 2026-11-25
+
+Platform: Ubuntu 26.04.1, ROS 2 Lyrical, Python 3.14.4, GCC 15.2, NVIDIA GTX 1650.
+Stonefish: existing 1.6.0 source in simulation/; original source files unchanged.
+Install prefix: simulation/install (no system-wide Stonefish installation).
+MBARI: basic, e2051805dccba6631986c6703a8245d2e6c285eb.
+Wrapper synchronized from official stonefish_ros2 commit 96f0cbbd28622b2fc4064702e4f5eebaf2ad310d (also 1.6.0).
+Local wrapper adjustments: modern CMake targets for Lyrical; get_log_directory API; clean shutdown before ROS/GL teardown; optional STONEFISH_VIEW_CENTER observer position.
+GCC 15 header fix: -include algorithm supplied as a CMake flag; no Stonefish source edits.
+Added missing cw.mtl/ccw.mtl OBJ material declarations; geometry unchanged.
+
+Build: ./build_native.sh (maximum 4 build jobs, sequential ROS packages).
+Run pipeline: ./run_mola.sh pipeline
+Run original ocean: ./run_mola.sh ocean
+Manual movement in another terminal: ./drive_mola.sh
+  f = short forward pulse; b = short backward pulse; Enter = zero thrust; q = quit.
+  Zero thrust stops the motors; water drag slows the AUV, so the vehicle can still coast.
+  Close simulator window or use Ctrl+C to stop.
+ROS shell: source ./env.sh
+Domain defaults to 87, discovery LOCALHOST; use this environment in all terminals.
+Rendering uses NVIDIA PRIME offload, X11/Xwayland, 1200x800, medium quality.
+
+Pipeline scenario:
+  Existing sand floor and coral meshes, with coral positions moved clear of the pipe corridor.
+  Static straight cylinder, length 10 m, radius 0.25 m, center (6,0,7.65) NED.
+  MOLA spawn (0,0,6.8), otherwise identical robot definition to original mola_auv.scn.
+  Existing robot camera and all 8 thrusters/sensors unchanged. Currents zero in custom scene.
+  Original ocean.scn, corals.scn, and mola_auv.scn unchanged.
+
+Verified:
+  C++ ROS publisher -> Python subscriber.
+  Stonefish library and supplied ConsoleTest / UnderwaterTest programs compiled.
+  ConsoleTest advanced simulation time; UnderwaterTest initialized graphics.
+  stonefish_ros2, mola_auv_control, mola_auv_sim built successfully.
+  GUI displayed MOLA, sea floor, and pipeline with NVIDIA.
+  Received camera 1200x800 RGB, FLS, DVL, IMU, pressure, odometry, thruster state.
+  Three-second normalized -0.3 thruster pulse displaced AUV about 0.071 m; zero command sent afterwards.
+  Graceful SIGINT exit verified with exit code 0 after wrapper fix.
+
+Scope/limits:
+  Native launcher runs simulator directly; original all-in-one RViz/joystick launch not validated.
+  Original optional odom2tf Python node requires SciPy, currently not installed; native launcher and manual pulse controls do not use it.
+  No depth hold, pipeline following, AI, dataset recording, or damage detection is implemented.
+  Verification PNGs are individual test captures, not a dataset.
+
+Texture fix: normal4k.png links to the existing normal4k_compressed.png; normal-map asset references verified.
