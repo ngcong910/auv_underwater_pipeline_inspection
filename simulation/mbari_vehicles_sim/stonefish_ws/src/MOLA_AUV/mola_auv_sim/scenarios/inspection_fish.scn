@@ -1,0 +1,941 @@
+<?xml version="1.0"?>
+<scenario>
+    <animated name="Fish_PelagicA_00" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.860"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="14.597 -0.737 27.965" rpy="0.0 -0.1049 1.3399"/>
+            <keypoint time="3.72" xyz="14.292 1.551 28.250" rpy="0.0 -0.0754 2.0990"/>
+            <keypoint time="7.16" xyz="12.539 2.789 28.273" rpy="0.0 0.0568 2.9344"/>
+            <keypoint time="11.27" xyz="10.007 2.452 28.001" rpy="0.0 0.0905 -2.8485"/>
+            <keypoint time="15.44" xyz="7.663 1.318 27.811" rpy="0.0 0.0088 -2.5991"/>
+            <keypoint time="18.07" xyz="6.403 0.279 27.965" rpy="0.0 -0.1993 -2.0254"/>
+            <keypoint time="19.68" xyz="6.708 -0.637 28.250" rpy="0.0 -0.1059 -0.7825"/>
+            <keypoint time="23.02" xyz="8.461 -1.767 28.273" rpy="0.0 0.0521 -0.4548"/>
+            <keypoint time="27.38" xyz="10.993 -2.733 28.001" rpy="0.0 0.0934 -0.1521"/>
+            <keypoint time="31.15" xyz="13.336 -2.514 27.811" rpy="0.0 0.0089 0.5057"/>
+            <keypoint time="34.65" xyz="14.597 -0.737 27.965" rpy="0.0 -0.1049 1.3399"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.952"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="14.510 1.776 28.415" rpy="0.0 0.0404 2.1619"/>
+            <keypoint time="3.70" xyz="12.533 2.998 28.166" rpy="0.0 0.0985 2.9708"/>
+            <keypoint time="8.12" xyz="9.779 2.592 27.940" rpy="0.0 0.0214 -2.8426"/>
+            <keypoint time="12.48" xyz="7.301 1.386 28.049" rpy="0.0 -0.0909 -2.5814"/>
+            <keypoint time="15.20" xyz="6.044 0.250 28.342" rpy="0.0 -0.1557 -1.9259"/>
+            <keypoint time="17.01" xyz="6.490 -0.800 28.415" rpy="0.0 0.0528 -0.7554"/>
+            <keypoint time="20.72" xyz="8.467 -2.032 28.166" rpy="0.0 0.0909 -0.4302"/>
+            <keypoint time="25.34" xyz="11.221 -2.971 27.940" rpy="0.0 0.0223 -0.1053"/>
+            <keypoint time="29.31" xyz="13.699 -2.585 28.049" rpy="0.0 -0.0908 0.5633"/>
+            <keypoint time="33.04" xyz="14.956 -0.612 28.342" rpy="0.0 -0.0823 1.3871"/>
+            <keypoint time="36.89" xyz="14.510 1.776 28.415" rpy="0.0 0.0404 2.1619"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_02" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="1.077"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="12.317 2.503 27.776" rpy="0.0 0.0713 2.9420"/>
+            <keypoint time="3.09" xyz="10.102 2.144 27.782" rpy="0.0 -0.0636 -2.8238"/>
+            <keypoint time="6.30" xyz="8.039 1.096 28.063" rpy="0.0 -0.1203 -2.5997"/>
+            <keypoint time="8.26" xyz="6.916 0.227 28.231" rpy="0.0 0.0050 -2.0756"/>
+            <keypoint time="9.33" xyz="7.162 -0.490 28.054" rpy="0.0 0.1837 -0.7648"/>
+            <keypoint time="11.85" xyz="8.683 -1.469 27.776" rpy="0.0 0.0648 -0.4734"/>
+            <keypoint time="15.16" xyz="10.898 -2.404 27.782" rpy="0.0 -0.0657 -0.1898"/>
+            <keypoint time="18.03" xyz="12.961 -2.291 28.063" rpy="0.0 -0.1238 0.4899"/>
+            <keypoint time="20.71" xyz="14.084 -0.705 28.231" rpy="0.0 0.0024 1.3369"/>
+            <keypoint time="23.63" xyz="13.838 1.389 28.054" rpy="0.0 0.1236 2.0742"/>
+            <keypoint time="26.25" xyz="12.317 2.503 27.776" rpy="0.0 0.0713 2.9420"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_03" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.944"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="8.075 2.074 28.542" rpy="0.0 -0.0535 -2.6943"/>
+            <keypoint time="3.41" xyz="6.096 0.768 28.550" rpy="0.0 0.0800 -2.3164"/>
+            <keypoint time="5.17" xyz="5.800 -0.390 28.273" rpy="0.0 0.1675 -1.1089"/>
+            <keypoint time="8.00" xyz="7.299 -1.648 28.094" rpy="0.0 0.0026 -0.5317"/>
+            <keypoint time="12.29" xyz="10.020 -2.872 28.260" rpy="0.0 -0.0769 -0.2557"/>
+            <keypoint time="16.50" xyz="12.925 -3.119 28.542" rpy="0.0 -0.0575 0.2450"/>
+            <keypoint time="20.04" xyz="14.904 -1.652 28.550" rpy="0.0 0.0583 1.0545"/>
+            <keypoint time="23.74" xyz="15.200 0.889 28.273" rpy="0.0 0.0978 1.8324"/>
+            <keypoint time="27.29" xyz="13.701 2.840 28.094" rpy="0.0 0.0027 2.6570"/>
+            <keypoint time="31.23" xyz="10.980 3.110 28.260" rpy="0.0 -0.0787 -3.0063"/>
+            <keypoint time="35.68" xyz="8.075 2.074 28.542" rpy="0.0 -0.0535 -2.6943"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_04" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.980"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="5.552 1.171 28.777" rpy="0.0 0.1078 -2.3783"/>
+            <keypoint time="2.34" xyz="4.923 -0.307 28.518" rpy="0.0 0.0659 -1.2873"/>
+            <keypoint time="5.42" xyz="6.425 -1.825 28.571" rpy="0.0 -0.0633 -0.5724"/>
+            <keypoint time="10.29" xyz="9.483 -3.245 28.863" rpy="0.0 -0.0619 -0.2719"/>
+            <keypoint time="15.29" xyz="12.930 -3.639 28.990" rpy="0.0 0.0141 0.1774"/>
+            <keypoint time="19.49" xyz="15.448 -2.176 28.777" rpy="0.0 0.0887 0.9345"/>
+            <keypoint time="23.63" xyz="16.077 0.621 28.518" rpy="0.0 0.0390 1.7372"/>
+            <keypoint time="27.71" xyz="14.575 3.024 28.571" rpy="0.0 -0.0626 2.5520"/>
+            <keypoint time="32.23" xyz="11.517 3.672 28.863" rpy="0.0 -0.0642 -3.0925"/>
+            <keypoint time="37.39" xyz="8.070 2.704 28.990" rpy="0.0 0.0132 -2.7446"/>
+            <keypoint time="41.65" xyz="5.552 1.171 28.777" rpy="0.0 0.1078 -2.3783"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_05" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.878"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="6.210 -0.233 28.574" rpy="0.0 -0.1201 -1.2100"/>
+            <keypoint time="2.26" xyz="7.419 -1.311 28.850" rpy="0.0 -0.1073 -0.5603"/>
+            <keypoint time="5.93" xyz="9.804 -2.488 29.031" rpy="0.0 -0.0031 -0.3065"/>
+            <keypoint time="9.62" xyz="12.455 -2.904 28.866" rpy="0.0 0.0965 0.1651"/>
+            <keypoint time="12.72" xyz="14.360 -1.729 28.584" rpy="0.0 0.0694 0.9826"/>
+            <keypoint time="15.97" xyz="14.789 0.595 28.574" rpy="0.0 -0.0617 1.7524"/>
+            <keypoint time="19.11" xyz="13.581 2.511 28.850" rpy="0.0 -0.1071 2.5777"/>
+            <keypoint time="22.44" xyz="11.196 2.867 29.031" rpy="0.0 -0.0032 -3.0286"/>
+            <keypoint time="26.31" xyz="8.545 1.939 28.866" rpy="0.0 0.0888 -2.7070"/>
+            <keypoint time="29.42" xyz="6.640 0.753 28.584" rpy="0.0 0.0915 -2.3921"/>
+            <keypoint time="30.90" xyz="6.210 -0.233 28.574" rpy="0.0 -0.1201 -1.2100"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_06" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.860"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="7.737 -1.053 28.717" rpy="0.0 -0.0415 -0.5672"/>
+            <keypoint time="3.38" xyz="9.819 -2.141 28.630" rpy="0.0 0.0810 -0.3409"/>
+            <keypoint time="6.85" xyz="12.160 -2.622 28.336" rpy="0.0 0.0949 0.1251"/>
+            <keypoint time="9.69" xyz="13.868 -1.632 28.242" rpy="0.0 -0.0374 0.9697"/>
+            <keypoint time="12.81" xyz="14.289 0.482 28.477" rpy="0.0 -0.1204 1.7254"/>
+            <keypoint time="15.77" xyz="13.263 2.252 28.717" rpy="0.0 -0.0409 2.5517"/>
+            <keypoint time="18.80" xyz="11.181 2.562 28.630" rpy="0.0 0.0852 -3.0138"/>
+            <keypoint time="22.42" xyz="8.839 1.683 28.336" rpy="0.0 0.0864 -2.6966"/>
+            <keypoint time="25.31" xyz="7.132 0.631 28.242" rpy="0.0 -0.0500 -2.4274"/>
+            <keypoint time="26.65" xyz="6.711 -0.162 28.477" rpy="0.0 -0.2597 -1.2258"/>
+            <keypoint time="28.63" xyz="7.737 -1.053 28.717" rpy="0.0 -0.0415 -0.5672"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_07" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.879"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="9.673 -2.917 28.607" rpy="0.0 0.0722 -0.2807"/>
+            <keypoint time="4.98" xyz="12.757 -3.301 28.452" rpy="0.0 -0.0065 0.1815"/>
+            <keypoint time="9.16" xyz="14.979 -1.943 28.642" rpy="0.0 -0.0959 0.9654"/>
+            <keypoint time="13.41" xyz="15.489 0.647 28.914" rpy="0.0 -0.0517 1.7546"/>
+            <keypoint time="17.54" xyz="14.094 2.813 28.892" rpy="0.0 0.0621 2.5733"/>
+            <keypoint time="22.06" xyz="11.326 3.305 28.607" rpy="0.0 0.0748 -3.0610"/>
+            <keypoint time="27.24" xyz="8.243 2.340 28.452" rpy="0.0 -0.0060 -2.7257"/>
+            <keypoint time="31.44" xyz="6.021 0.962 28.642" rpy="0.0 -0.1211 -2.3746"/>
+            <keypoint time="33.65" xyz="5.511 -0.293 28.914" rpy="0.0 -0.0917 -1.2401"/>
+            <keypoint time="36.73" xyz="6.906 -1.613 28.892" rpy="0.0 0.0623 -0.5624"/>
+            <keypoint time="41.65" xyz="9.673 -2.917 28.607" rpy="0.0 0.0722 -0.2807"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_08" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.930"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="11.492 -2.539 28.059" rpy="0.0 -0.0718 -0.0592"/>
+            <keypoint time="3.11" xyz="13.399 -2.023 28.343" rpy="0.0 -0.1220 0.7230"/>
+            <keypoint time="6.30" xyz="14.198 -0.151 28.501" rpy="0.0 0.0074 1.5224"/>
+            <keypoint time="9.55" xyz="13.585 1.831 28.315" rpy="0.0 0.1263 2.2963"/>
+            <keypoint time="12.59" xyz="11.794 2.561 28.041" rpy="0.0 0.0627 3.1199"/>
+            <keypoint time="16.30" xyz="9.508 1.919 28.059" rpy="0.0 -0.0667 -2.7551"/>
+            <keypoint time="19.73" xyz="7.601 0.855 28.343" rpy="0.0 -0.1337 -2.5366"/>
+            <keypoint time="21.52" xyz="6.801 0.048 28.501" rpy="0.0 0.0180 -1.6884"/>
+            <keypoint time="23.09" xyz="7.414 -0.726 28.315" rpy="0.0 0.1514 -0.6486"/>
+            <keypoint time="26.35" xyz="9.206 -1.775 28.041" rpy="0.0 0.0573 -0.4184"/>
+            <keypoint time="30.11" xyz="11.492 -2.539 28.059" rpy="0.0 -0.0718 -0.0592"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicA_09" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="1.118"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="14.991 -2.787 28.302" rpy="0.0 -0.0160 0.7109"/>
+            <keypoint time="4.46" xyz="16.207 -0.179 28.176" rpy="0.0 0.0781 1.5237"/>
+            <keypoint time="8.95" xyz="15.242 2.543 27.884" rpy="0.0 0.0637 2.3330"/>
+            <keypoint time="13.63" xyz="12.467 3.739 27.830" rpy="0.0 -0.0322 3.0507"/>
+            <keypoint time="19.19" xyz="8.940 3.118 28.088" rpy="0.0 -0.0693 -2.8248"/>
+            <keypoint time="24.30" xyz="6.009 1.622 28.302" rpy="0.0 -0.0171 -2.5107"/>
+            <keypoint time="27.33" xyz="4.793 0.089 28.176" rpy="0.0 0.1353 -1.6529"/>
+            <keypoint time="30.16" xyz="5.758 -1.433 27.884" rpy="0.0 0.0715 -0.6844"/>
+            <keypoint time="35.07" xyz="8.533 -2.963 27.830" rpy="0.0 -0.0303 -0.3521"/>
+            <keypoint time="40.67" xyz="12.060 -3.749 28.088" rpy="0.0 -0.0729 0.0271"/>
+            <keypoint time="45.46" xyz="14.991 -2.787 28.302" rpy="0.0 -0.0160 0.7109"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_00" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="0.990"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="27.955 1.644 28.602" rpy="0.0 -0.1514 1.7311"/>
+            <keypoint time="3.67" xyz="27.039 3.012 28.866" rpy="0.0 -0.0650 2.5453"/>
+            <keypoint time="8.03" xyz="25.131 3.561 28.824" rpy="0.0 0.0810 3.1243"/>
+            <keypoint time="12.97" xyz="22.959 3.082 28.535" rpy="0.0 0.1017 -2.6963"/>
+            <keypoint time="17.55" xyz="21.354 1.758 28.397" rpy="0.0 -0.0186 -2.1679"/>
+            <keypoint time="21.35" xyz="20.928 0.095 28.602" rpy="0.0 -0.1514 -1.4105"/>
+            <keypoint time="25.02" xyz="21.844 -1.273 28.866" rpy="0.0 -0.0650 -0.5963"/>
+            <keypoint time="29.39" xyz="23.752 -1.822 28.824" rpy="0.0 0.0810 -0.0173"/>
+            <keypoint time="34.32" xyz="25.924 -1.344 28.535" rpy="0.0 0.1017 0.4453"/>
+            <keypoint time="38.90" xyz="27.529 -0.019 28.397" rpy="0.0 -0.0186 0.9737"/>
+            <keypoint time="42.71" xyz="27.955 1.644 28.602" rpy="0.0 -0.1514 1.7311"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.045"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="26.685 2.950 29.006" rpy="0.0 0.0891 2.6204"/>
+            <keypoint time="3.89" xyz="24.856 3.357 28.725" rpy="0.0 0.1170 -3.1057"/>
+            <keypoint time="8.14" xyz="22.869 2.813 28.558" rpy="0.0 -0.0029 -2.6447"/>
+            <keypoint time="12.04" xyz="21.483 1.527 28.736" rpy="0.0 -0.1386 -2.0977"/>
+            <keypoint time="15.30" xyz="21.226 -0.010 29.013" rpy="0.0 -0.0952 -1.3151"/>
+            <keypoint time="18.47" xyz="22.198 -1.211 29.006" rpy="0.0 0.0891 -0.5212"/>
+            <keypoint time="22.37" xyz="24.027 -1.618 28.725" rpy="0.0 0.1170 0.0358"/>
+            <keypoint time="26.62" xyz="26.014 -1.074 28.558" rpy="0.0 -0.0029 0.4969"/>
+            <keypoint time="30.52" xyz="27.401 0.212 28.736" rpy="0.0 -0.1386 1.0439"/>
+            <keypoint time="33.77" xyz="27.657 1.749 29.013" rpy="0.0 -0.0952 1.8265"/>
+            <keypoint time="36.95" xyz="26.685 2.950 29.006" rpy="0.0 0.0891 2.6204"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_02" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.239"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="24.082 4.082 28.803" rpy="0.0 -0.0169 -2.9504"/>
+            <keypoint time="5.60" xyz="21.594 2.973 29.016" rpy="0.0 -0.0955 -2.4811"/>
+            <keypoint time="10.48" xyz="20.194 1.061 29.274" rpy="0.0 -0.0500 -1.8642"/>
+            <keypoint time="14.58" xyz="20.417 -0.924 29.220" rpy="0.0 0.0899 -1.0279"/>
+            <keypoint time="19.10" xyz="22.176 -2.224 28.929" rpy="0.0 0.0903 -0.3130"/>
+            <keypoint time="24.49" xyz="24.802 -2.343 28.803" rpy="0.0 -0.0169 0.1912"/>
+            <keypoint time="30.09" xyz="27.289 -1.234 29.016" rpy="0.0 -0.0955 0.6605"/>
+            <keypoint time="34.98" xyz="28.689 0.677 29.274" rpy="0.0 -0.0500 1.2774"/>
+            <keypoint time="39.07" xyz="28.467 2.663 29.220" rpy="0.0 0.0899 2.1137"/>
+            <keypoint time="43.60" xyz="26.707 3.963 28.929" rpy="0.0 0.0903 2.8286"/>
+            <keypoint time="48.99" xyz="24.082 4.082 28.803" rpy="0.0 -0.0169 -2.9504"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_03" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.186"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="21.847 2.377 28.592" rpy="0.0 -0.0577 -2.3979"/>
+            <keypoint time="4.07" xyz="20.892 0.755 28.554" rpy="0.0 0.1002 -1.7420"/>
+            <keypoint time="7.64" xyz="21.293 -0.823 28.265" rpy="0.0 0.1329 -0.8968"/>
+            <keypoint time="11.66" xyz="22.897 -1.755 28.124" rpy="0.0 -0.0157 -0.2230"/>
+            <keypoint time="16.42" xyz="25.091 -1.684 28.326" rpy="0.0 -0.1086 0.2635"/>
+            <keypoint time="21.23" xyz="27.037 -0.638 28.592" rpy="0.0 -0.0577 0.7437"/>
+            <keypoint time="25.30" xyz="27.991 0.984 28.554" rpy="0.0 0.1002 1.3996"/>
+            <keypoint time="28.87" xyz="27.590 2.562 28.265" rpy="0.0 0.1329 2.2448"/>
+            <keypoint time="32.89" xyz="25.986 3.494 28.124" rpy="0.0 -0.0157 2.9186"/>
+            <keypoint time="37.65" xyz="23.792 3.423 28.326" rpy="0.0 -0.1086 -2.8781"/>
+            <keypoint time="42.46" xyz="21.847 2.377 28.592" rpy="0.0 -0.0577 -2.3979"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_04" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.097"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="20.164 0.031 28.166" rpy="0.0 0.1031 -1.4546"/>
+            <keypoint time="4.17" xyz="21.198 -1.665 28.074" rpy="0.0 -0.0351 -0.6325"/>
+            <keypoint time="9.21" xyz="23.470 -2.392 28.310" rpy="0.0 -0.0963 -0.0425"/>
+            <keypoint time="14.88" xyz="26.114 -1.874 28.549" rpy="0.0 -0.0294 0.4216"/>
+            <keypoint time="20.23" xyz="28.119 -0.308 28.460" rpy="0.0 0.0862 0.9420"/>
+            <keypoint time="24.68" xyz="28.719 1.708 28.166" rpy="0.0 0.1031 1.6870"/>
+            <keypoint time="28.86" xyz="27.685 3.404 28.074" rpy="0.0 -0.0351 2.5091"/>
+            <keypoint time="33.89" xyz="25.413 4.131 28.310" rpy="0.0 -0.0963 3.0991"/>
+            <keypoint time="39.57" xyz="22.770 3.613 28.549" rpy="0.0 -0.0294 -2.7200"/>
+            <keypoint time="44.91" xyz="20.765 2.047 28.460" rpy="0.0 0.0862 -2.1996"/>
+            <keypoint time="49.37" xyz="20.164 0.031 28.166" rpy="0.0 0.1031 -1.4546"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_05" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="0.924"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="21.778 -1.413 29.045" rpy="0.0 -0.1297 -0.5713"/>
+            <keypoint time="4.63" xyz="23.802 -1.951 29.306" rpy="0.0 -0.0499 0.0002"/>
+            <keypoint time="9.75" xyz="26.070 -1.412 29.259" rpy="0.0 0.0770 0.4621"/>
+            <keypoint time="14.55" xyz="27.717 -0.001 28.968" rpy="0.0 0.1121 0.9963"/>
+            <keypoint time="18.48" xyz="28.112 1.742 28.836" rpy="0.0 -0.0237 1.7622"/>
+            <keypoint time="22.31" xyz="27.105 3.152 29.045" rpy="0.0 -0.1297 2.5702"/>
+            <keypoint time="26.94" xyz="25.081 3.690 29.306" rpy="0.0 -0.0499 -3.1414"/>
+            <keypoint time="32.06" xyz="22.813 3.151 29.259" rpy="0.0 0.0770 -2.6795"/>
+            <keypoint time="36.86" xyz="21.167 1.740 28.968" rpy="0.0 0.1121 -2.1453"/>
+            <keypoint time="40.79" xyz="20.771 -0.003 28.836" rpy="0.0 -0.0237 -1.3794"/>
+            <keypoint time="44.62" xyz="21.778 -1.413 29.045" rpy="0.0 -0.1297 -0.5713"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_06" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.228"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="24.760 -1.943 28.441" rpy="0.0 0.0900 0.1919"/>
+            <keypoint time="4.87" xyz="26.938 -0.971 28.149" rpy="0.0 0.0819 0.6612"/>
+            <keypoint time="9.07" xyz="28.162 0.704 28.087" rpy="0.0 -0.0541 1.2785"/>
+            <keypoint time="12.65" xyz="27.965 2.442 28.342" rpy="0.0 -0.1398 2.1149"/>
+            <keypoint time="16.56" xyz="26.422 3.580 28.560" rpy="0.0 -0.0246 2.8295"/>
+            <keypoint time="21.23" xyz="24.123 3.682 28.441" rpy="0.0 0.0900 -2.9497"/>
+            <keypoint time="26.10" xyz="21.945 2.710 28.149" rpy="0.0 0.0819 -2.4804"/>
+            <keypoint time="30.31" xyz="20.721 1.035 28.087" rpy="0.0 -0.0541 -1.8631"/>
+            <keypoint time="33.89" xyz="20.918 -0.703 28.342" rpy="0.0 -0.1398 -1.0267"/>
+            <keypoint time="37.80" xyz="22.461 -1.841 28.560" rpy="0.0 -0.0246 -0.3121"/>
+            <keypoint time="42.47" xyz="24.760 -1.943 28.441" rpy="0.0 0.0900 0.1919"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefB_07" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.151"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="26.825 -0.442 28.602" rpy="0.0 -0.0528 0.7625"/>
+            <keypoint time="3.79" xyz="27.644 1.026 28.854" rpy="0.0 -0.1616 1.4274"/>
+            <keypoint time="7.09" xyz="27.240 2.434 29.075" rpy="0.0 -0.0366 2.2729"/>
+            <keypoint time="10.84" xyz="25.767 3.245 28.960" rpy="0.0 0.1152 2.9377"/>
+            <keypoint time="15.31" xyz="23.788 3.148 28.667" rpy="0.0 0.0926 -2.8623"/>
+            <keypoint time="19.72" xyz="22.059 2.181 28.602" rpy="0.0 -0.0528 -2.3791"/>
+            <keypoint time="23.51" xyz="21.239 0.713 28.854" rpy="0.0 -0.1616 -1.7142"/>
+            <keypoint time="26.81" xyz="21.643 -0.695 29.075" rpy="0.0 -0.0366 -0.8687"/>
+            <keypoint time="30.56" xyz="23.116 -1.506 28.960" rpy="0.0 0.1152 -0.2039"/>
+            <keypoint time="35.03" xyz="25.095 -1.409 28.667" rpy="0.0 0.0926 0.2793"/>
+            <keypoint time="39.44" xyz="26.825 -0.442 28.602" rpy="0.0 -0.0528 0.7625"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_00" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="1.009"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="46.223 4.619 28.501" rpy="0.0 -0.1076 1.3900"/>
+            <keypoint time="2.92" xyz="45.758 6.852 28.784" rpy="0.0 -0.0708 2.1968"/>
+            <keypoint time="5.75" xyz="43.820 7.944 28.792" rpy="0.0 0.0576 3.0109"/>
+            <keypoint time="9.22" xyz="41.149 7.457 28.516" rpy="0.0 0.0850 -2.8182"/>
+            <keypoint time="12.66" xyz="38.742 6.242 28.336" rpy="0.0 0.0033 -2.5857"/>
+            <keypoint time="14.73" xyz="37.505 5.193 28.501" rpy="0.0 -0.2105 -1.9729"/>
+            <keypoint time="16.02" xyz="37.922 4.314 28.784" rpy="0.0 -0.0952 -0.6865"/>
+            <keypoint time="18.83" xyz="39.859 3.264 28.792" rpy="0.0 0.0533 -0.3860"/>
+            <keypoint time="22.46" xyz="42.577 2.423 28.516" rpy="0.0 0.0879 -0.0944"/>
+            <keypoint time="25.60" xyz="45.013 2.776 28.336" rpy="0.0 0.0033 0.5422"/>
+            <keypoint time="28.41" xyz="46.223 4.619 28.501" rpy="0.0 -0.1076 1.3900"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.890"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="46.888 8.340 27.755" rpy="0.0 0.0552 2.5332"/>
+            <keypoint time="4.55" xyz="43.383 9.207 27.464" rpy="0.0 0.0552 -3.1256"/>
+            <keypoint time="9.83" xyz="39.306 8.218 27.337" rpy="0.0 -0.0110 -2.7756"/>
+            <keypoint time="14.35" xyz="36.188 6.450 27.549" rpy="0.0 -0.0873 -2.4328"/>
+            <keypoint time="16.87" xyz="35.217 4.713 27.808" rpy="0.0 -0.0598 -1.3970"/>
+            <keypoint time="19.74" xyz="36.785 3.054 27.755" rpy="0.0 0.0575 -0.5500"/>
+            <keypoint time="24.55" xyz="40.310 1.591 27.464" rpy="0.0 0.0531 -0.2401"/>
+            <keypoint time="29.77" xyz="44.436 1.181 27.337" rpy="0.0 -0.0116 0.1490"/>
+            <keypoint time="34.14" xyz="47.563 2.680 27.549" rpy="0.0 -0.0779 0.8340"/>
+            <keypoint time="38.07" xyz="48.491 5.650 27.808" rpy="0.0 -0.0362 1.6895"/>
+            <keypoint time="42.00" xyz="46.888 8.340 27.755" rpy="0.0 0.0552 2.5332"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_02" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="1.008"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="41.512 7.939 27.661" rpy="0.0 -0.0399 -2.8878"/>
+            <keypoint time="4.37" xyz="38.672 6.674 27.930" rpy="0.0 -0.0899 -2.6259"/>
+            <keypoint time="7.30" xyz="37.027 5.397 28.125" rpy="0.0 -0.0172 -2.1229"/>
+            <keypoint time="8.86" xyz="37.217 4.313 27.977" rpy="0.0 0.1380 -0.8075"/>
+            <keypoint time="12.10" xyz="39.193 3.134 27.690" rpy="0.0 0.0582 -0.4074"/>
+            <keypoint time="16.54" xyz="42.205 2.160 27.661" rpy="0.0 -0.0403 -0.1288"/>
+            <keypoint time="20.60" xyz="45.083 2.371 27.930" rpy="0.0 -0.0936 0.4280"/>
+            <keypoint time="24.05" xyz="46.707 4.214 28.125" rpy="0.0 -0.0105 1.2610"/>
+            <keypoint time="27.56" xyz="46.469 6.701 27.977" rpy="0.0 0.0954 2.0818"/>
+            <keypoint time="31.05" xyz="44.482 8.182 27.690" rpy="0.0 0.0619 2.8968"/>
+            <keypoint time="35.22" xyz="41.512 7.939 27.661" rpy="0.0 -0.0399 -2.8878"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_03" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="1.097"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="39.371 8.200 27.905" rpy="0.0 -0.0515 -2.7775"/>
+            <keypoint time="5.41" xyz="36.267 6.450 28.005" rpy="0.0 0.0246 -2.4389"/>
+            <keypoint time="8.44" xyz="35.280 4.735 27.773" rpy="0.0 0.1390 -1.4113"/>
+            <keypoint time="11.86" xyz="36.807 3.097 27.529" rpy="0.0 0.0275 -0.5539"/>
+            <keypoint time="17.58" xyz="40.283 1.640 27.611" rpy="0.0 -0.0481 -0.2444"/>
+            <keypoint time="23.84" xyz="44.371 1.211 27.905" rpy="0.0 -0.0541 0.1424"/>
+            <keypoint time="29.06" xyz="47.484 2.673 28.005" rpy="0.0 0.0221 0.8260"/>
+            <keypoint time="33.76" xyz="48.429 5.612 27.773" rpy="0.0 0.0839 1.6804"/>
+            <keypoint time="38.49" xyz="46.866 8.294 27.529" rpy="0.0 0.0263 2.5248"/>
+            <keypoint time="43.90" xyz="43.410 9.172 27.611" rpy="0.0 -0.0500 -3.1291"/>
+            <keypoint time="50.23" xyz="39.371 8.200 27.905" rpy="0.0 -0.0515 -2.7775"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_04" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="1.079"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="36.858 6.272 27.933" rpy="0.0 0.0941 -2.4512"/>
+            <keypoint time="2.65" xyz="35.948 4.793 27.655" rpy="0.0 0.0934 -1.4201"/>
+            <keypoint time="5.61" xyz="37.298 3.376 27.659" rpy="0.0 -0.0542 -0.5538"/>
+            <keypoint time="10.73" xyz="40.409 2.035 27.939" rpy="0.0 -0.0640 -0.2609"/>
+            <keypoint time="16.33" xyz="44.084 1.564 28.109" rpy="0.0 0.0010 0.1244"/>
+            <keypoint time="20.99" xyz="46.894 2.845 27.933" rpy="0.0 0.0837 0.8244"/>
+            <keypoint time="25.29" xyz="47.761 5.540 27.655" rpy="0.0 0.0528 1.6709"/>
+            <keypoint time="29.56" xyz="46.375 8.012 27.659" rpy="0.0 -0.0514 2.5139"/>
+            <keypoint time="34.39" xyz="43.283 8.789 27.939" rpy="0.0 -0.0669 -3.1184"/>
+            <keypoint time="40.04" xyz="39.658 7.857 28.109" rpy="0.0 0.0009 -2.7682"/>
+            <keypoint time="44.90" xyz="36.858 6.272 27.933" rpy="0.0 0.0941 -2.4512"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_05" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.898"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="36.716 3.522 28.416" rpy="0.0 -0.0938 -0.6282"/>
+            <keypoint time="4.80" xyz="39.734 2.080 28.675" rpy="0.0 -0.0288 -0.3011"/>
+            <keypoint time="10.39" xyz="43.576 1.391 28.623" rpy="0.0 0.0489 0.0486"/>
+            <keypoint time="15.18" xyz="46.751 2.421 28.332" rpy="0.0 0.0724 0.6888"/>
+            <keypoint time="19.39" xyz="48.036 5.064 28.204" rpy="0.0 -0.0158 1.5322"/>
+            <keypoint time="23.60" xyz="46.959 7.789 28.416" rpy="0.0 -0.0834 2.3820"/>
+            <keypoint time="28.22" xyz="43.951 8.943 28.675" rpy="0.0 -0.0303 3.0768"/>
+            <keypoint time="33.75" xyz="40.158 8.230 28.623" rpy="0.0 0.0469 -2.8192"/>
+            <keypoint time="38.83" xyz="37.003 6.622 28.332" rpy="0.0 0.0759 -2.5200"/>
+            <keypoint time="41.81" xyz="35.682 5.023 28.204" rpy="0.0 -0.0272 -1.6630"/>
+            <keypoint time="44.43" xyz="36.716 3.522 28.416" rpy="0.0 -0.0938 -0.6282"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_06" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.871"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="38.820 2.846 28.061" rpy="0.0 0.0085 -0.4034"/>
+            <keypoint time="5.00" xyz="42.190 1.814 27.864" rpy="0.0 0.0698 -0.1142"/>
+            <keypoint time="9.62" xyz="45.431 2.087 27.596" rpy="0.0 0.0422 0.4211"/>
+            <keypoint time="13.49" xyz="47.287 4.097 27.627" rpy="0.0 -0.0639 1.2390"/>
+            <keypoint time="17.36" xyz="47.057 6.807 27.915" rpy="0.0 -0.0863 2.0774"/>
+            <keypoint time="21.28" xyz="44.855 8.479 28.061" rpy="0.0 0.0090 2.8764"/>
+            <keypoint time="26.01" xyz="41.527 8.309 27.864" rpy="0.0 0.0693 -2.9136"/>
+            <keypoint time="30.94" xyz="38.323 6.963 27.596" rpy="0.0 0.0406 -2.6351"/>
+            <keypoint time="34.31" xyz="36.449 5.492 27.627" rpy="0.0 -0.0980 -2.1188"/>
+            <keypoint time="36.22" xyz="36.629 4.188 27.915" rpy="0.0 -0.1215 -0.8402"/>
+            <keypoint time="39.86" xyz="38.820 2.846 28.061" rpy="0.0 0.0085 -0.4034"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_07" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="0.942"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="42.232 2.044 27.520" rpy="0.0 0.0526 -0.1201"/>
+            <keypoint time="4.01" xyz="45.219 2.291 27.484" rpy="0.0 -0.0448 0.4328"/>
+            <keypoint time="7.43" xyz="46.900 4.201 27.750" rpy="0.0 -0.0992 1.2617"/>
+            <keypoint time="10.88" xyz="46.645 6.757 27.951" rpy="0.0 -0.0123 2.0886"/>
+            <keypoint time="14.33" xyz="44.575 8.283 27.808" rpy="0.0 0.0809 2.8964"/>
+            <keypoint time="18.49" xyz="41.485 8.049 27.520" rpy="0.0 0.0520 -2.8934"/>
+            <keypoint time="22.80" xyz="38.536 6.753 27.484" rpy="0.0 -0.0431 -2.6264"/>
+            <keypoint time="25.72" xyz="36.834 5.415 27.750" rpy="0.0 -0.1593 -2.1112"/>
+            <keypoint time="27.31" xyz="37.041 4.261 27.951" rpy="0.0 -0.0176 -0.8110"/>
+            <keypoint time="30.53" xyz="39.101 3.030 27.808" rpy="0.0 0.0762 -0.4035"/>
+            <keypoint time="34.94" xyz="42.232 2.044 27.520" rpy="0.0 0.0526 -0.1201"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_PelagicC_08" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_silver.obj" scale="1.120"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_silver"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="45.645 2.619 28.125" rpy="0.0 -0.0958 0.6021"/>
+            <keypoint time="3.53" xyz="46.907 4.765 28.322" rpy="0.0 -0.0109 1.4427"/>
+            <keypoint time="7.09" xyz="46.234 7.191 28.175" rpy="0.0 0.0932 2.2722"/>
+            <keypoint time="10.76" xyz="43.907 8.316 27.888" rpy="0.0 0.0584 3.0383"/>
+            <keypoint time="15.20" xyz="40.813 7.753 27.857" rpy="0.0 -0.0389 -2.8226"/>
+            <keypoint time="19.49" xyz="38.110 6.401 28.125" rpy="0.0 -0.0973 -2.5648"/>
+            <keypoint time="22.04" xyz="36.817 5.154 28.322" rpy="0.0 -0.0204 -1.8456"/>
+            <keypoint time="23.86" xyz="37.444 4.038 28.175" rpy="0.0 0.1149 -0.6671"/>
+            <keypoint time="27.59" xyz="39.774 2.825 27.888" rpy="0.0 0.0546 -0.3530"/>
+            <keypoint time="32.17" xyz="42.916 2.022 27.857" rpy="0.0 -0.0404 -0.0351"/>
+            <keypoint time="36.14" xyz="45.645 2.619 28.125" rpy="0.0 -0.0958 0.6021"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefD_00" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.223"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="62.446 0.126 29.209" rpy="0.0 -0.1161 1.2493"/>
+            <keypoint time="4.41" xyz="62.205 2.380 29.431" rpy="0.0 -0.0222 2.0361"/>
+            <keypoint time="9.85" xyz="60.289 4.424 29.316" rpy="0.0 0.0715 2.5660"/>
+            <keypoint time="15.78" xyz="57.430 5.478 29.023" rpy="0.0 0.0638 3.0137"/>
+            <keypoint time="21.08" xyz="54.721 5.140 28.957" rpy="0.0 -0.0399 -2.7121"/>
+            <keypoint time="25.40" xyz="53.195 3.538 29.209" rpy="0.0 -0.1161 -1.8923"/>
+            <keypoint time="29.81" xyz="53.437 1.285 29.431" rpy="0.0 -0.0222 -1.1055"/>
+            <keypoint time="35.25" xyz="55.353 -0.759 29.316" rpy="0.0 0.0715 -0.5756"/>
+            <keypoint time="41.18" xyz="58.212 -1.813 29.023" rpy="0.0 0.0638 -0.1279"/>
+            <keypoint time="46.47" xyz="60.921 -1.475 28.957" rpy="0.0 -0.0399 0.4295"/>
+            <keypoint time="50.79" xyz="62.446 0.126 29.209" rpy="0.0 -0.1161 1.2493"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefD_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.246"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="61.243 2.274 29.559" rpy="0.0 0.0888 2.0410"/>
+            <keypoint time="4.61" xyz="59.736 3.869 29.268" rpy="0.0 0.0949 2.5695"/>
+            <keypoint time="9.58" xyz="57.497 4.686 29.134" rpy="0.0 -0.0167 3.0173"/>
+            <keypoint time="14.04" xyz="55.382 4.413 29.342" rpy="0.0 -0.1284 -2.7067"/>
+            <keypoint time="17.67" xyz="54.199 3.154 29.604" rpy="0.0 -0.0681 -1.8853"/>
+            <keypoint time="21.37" xyz="54.399 1.390 29.559" rpy="0.0 0.0888 -1.1006"/>
+            <keypoint time="25.98" xyz="55.906 -0.205 29.268" rpy="0.0 0.0949 -0.5721"/>
+            <keypoint time="30.95" xyz="58.145 -1.022 29.134" rpy="0.0 -0.0167 -0.1243"/>
+            <keypoint time="35.41" xyz="60.260 -0.749 29.342" rpy="0.0 -0.1284 0.4348"/>
+            <keypoint time="39.04" xyz="61.443 0.510 29.604" rpy="0.0 -0.0681 1.2563"/>
+            <keypoint time="42.74" xyz="61.243 2.274 29.559" rpy="0.0 0.0888 2.0410"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefD_02" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.175"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="58.823 4.540 28.530" rpy="0.0 -0.0445 2.7722"/>
+            <keypoint time="5.13" xyz="56.371 4.898 28.791" rpy="0.0 -0.1070 -3.0373"/>
+            <keypoint time="9.40" xyz="54.473 4.085 28.999" rpy="0.0 -0.0211 -2.3622"/>
+            <keypoint time="13.09" xyz="53.854 2.411 28.866" rpy="0.0 0.1178 -1.4933"/>
+            <keypoint time="17.45" xyz="54.750 0.516 28.576" rpy="0.0 0.0758 -0.8369"/>
+            <keypoint time="22.58" xyz="56.819 -0.876 28.530" rpy="0.0 -0.0445 -0.3694"/>
+            <keypoint time="27.71" xyz="59.271 -1.234 28.791" rpy="0.0 -0.1070 0.1043"/>
+            <keypoint time="31.99" xyz="61.169 -0.421 28.999" rpy="0.0 -0.0211 0.7794"/>
+            <keypoint time="35.67" xyz="61.788 1.253 28.866" rpy="0.0 0.1178 1.6483"/>
+            <keypoint time="40.03" xyz="60.892 3.148 28.576" rpy="0.0 0.0758 2.3047"/>
+            <keypoint time="45.17" xyz="58.823 4.540 28.530" rpy="0.0 -0.0445 2.7722"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefD_03" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.134"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="54.085 4.525 29.487" rpy="0.0 0.0790 -2.4189"/>
+            <keypoint time="4.05" xyz="53.255 2.650 29.198" rpy="0.0 0.1054 -1.5502"/>
+            <keypoint time="8.69" xyz="54.169 0.462 29.057" rpy="0.0 -0.0120 -0.8741"/>
+            <keypoint time="14.26" xyz="56.478 -1.202 29.258" rpy="0.0 -0.0837 -0.4000"/>
+            <keypoint time="19.89" xyz="59.299 -1.707 29.524" rpy="0.0 -0.0449 0.0672"/>
+            <keypoint time="24.60" xyz="61.556 -0.860 29.487" rpy="0.0 0.0790 0.7227"/>
+            <keypoint time="28.65" xyz="62.386 1.015 29.198" rpy="0.0 0.1054 1.5914"/>
+            <keypoint time="33.29" xyz="61.472 3.202 29.057" rpy="0.0 -0.0120 2.2675"/>
+            <keypoint time="38.87" xyz="59.164 4.866 29.258" rpy="0.0 -0.0837 2.7416"/>
+            <keypoint time="44.49" xyz="56.342 5.371 29.524" rpy="0.0 -0.0449 -3.0744"/>
+            <keypoint time="49.20" xyz="54.085 4.525 29.487" rpy="0.0 0.0790 -2.4189"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefD_04" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.117"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="53.524 1.490 28.437" rpy="0.0 -0.0528 -1.1595"/>
+            <keypoint time="5.86" xyz="55.250 -0.522 28.706" rpy="0.0 -0.0854 -0.6137"/>
+            <keypoint time="12.31" xyz="57.959 -1.635 28.902" rpy="0.0 -0.0088 -0.1664"/>
+            <keypoint time="18.18" xyz="60.615 -1.423 28.754" rpy="0.0 0.0951 0.3741"/>
+            <keypoint time="22.96" xyz="62.204 0.032 28.467" rpy="0.0 0.0811 1.1750"/>
+            <keypoint time="27.67" xyz="62.118 2.175 28.437" rpy="0.0 -0.0528 1.9821"/>
+            <keypoint time="33.53" xyz="60.391 4.186 28.706" rpy="0.0 -0.0854 2.5279"/>
+            <keypoint time="39.98" xyz="57.683 5.299 28.902" rpy="0.0 -0.0088 2.9752"/>
+            <keypoint time="45.85" xyz="55.027 5.088 28.754" rpy="0.0 0.0951 -2.7675"/>
+            <keypoint time="50.63" xyz="53.438 3.633 28.467" rpy="0.0 0.0811 -1.9666"/>
+            <keypoint time="55.34" xyz="53.524 1.490 28.437" rpy="0.0 -0.0528 -1.1595"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefD_05" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.006"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="56.519 -0.883 29.320" rpy="0.0 0.0186 -0.4149"/>
+            <keypoint time="5.59" xyz="59.078 -1.382 29.104" rpy="0.0 0.1014 0.0494"/>
+            <keypoint time="10.33" xyz="61.156 -0.653 28.848" rpy="0.0 0.0526 0.6955"/>
+            <keypoint time="14.31" xyz="61.961 1.025 28.906" rpy="0.0 -0.0953 1.5632"/>
+            <keypoint time="18.91" xyz="61.184 3.011 29.198" rpy="0.0 -0.0913 2.2490"/>
+            <keypoint time="24.42" xyz="59.123 4.547 29.320" rpy="0.0 0.0186 2.7267"/>
+            <keypoint time="30.01" xyz="56.564 5.046 29.104" rpy="0.0 0.1014 -3.0922"/>
+            <keypoint time="34.75" xyz="54.485 4.318 28.848" rpy="0.0 0.0526 -2.4461"/>
+            <keypoint time="38.73" xyz="53.681 2.640 28.906" rpy="0.0 -0.0953 -1.5784"/>
+            <keypoint time="43.33" xyz="54.458 0.654 29.198" rpy="0.0 -0.0913 -0.8925"/>
+            <keypoint time="48.83" xyz="56.519 -0.883 29.320" rpy="0.0 0.0186 -0.4149"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_ReefD_06" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_striped.obj" scale="1.216"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_striped"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="59.394 -0.642 28.478" rpy="0.0 0.0410 0.2171"/>
+            <keypoint time="3.19" xyz="60.788 0.205 28.571" rpy="0.0 -0.1354 0.9500"/>
+            <keypoint time="6.15" xyz="61.049 1.673 28.865" rpy="0.0 -0.1233 1.8039"/>
+            <keypoint time="9.69" xyz="60.077 3.202 28.953" rpy="0.0 0.0401 2.4069"/>
+            <keypoint time="13.80" xyz="58.243 4.208 28.714" rpy="0.0 0.1188 2.8607"/>
+            <keypoint time="17.72" xyz="56.248 4.306 28.478" rpy="0.0 0.0410 -2.9245"/>
+            <keypoint time="20.91" xyz="54.853 3.460 28.571" rpy="0.0 -0.1354 -2.1916"/>
+            <keypoint time="23.87" xyz="54.593 1.992 28.865" rpy="0.0 -0.1233 -1.3377"/>
+            <keypoint time="27.41" xyz="55.565 0.463 28.953" rpy="0.0 0.0401 -0.7347"/>
+            <keypoint time="31.51" xyz="57.399 -0.543 28.714" rpy="0.0 0.1188 -0.2809"/>
+            <keypoint time="35.44" xyz="59.394 -0.642 28.478" rpy="0.0 0.0410 0.2171"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_GrouperE_00" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_grouper.obj" scale="1.098"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_grouper"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="75.308 -1.965 29.660" rpy="0.0 -0.1325 1.3263"/>
+            <keypoint time="4.88" xyz="74.963 -0.203 29.938" rpy="0.0 -0.0739 2.1658"/>
+            <keypoint time="10.70" xyz="73.233 1.102 29.934" rpy="0.0 0.0632 2.7646"/>
+            <keypoint time="17.40" xyz="70.779 1.453 29.653" rpy="0.0 0.0953 -3.0593"/>
+            <keypoint time="23.75" xyz="68.539 0.715 29.484" rpy="0.0 -0.0016 -2.5517"/>
+            <keypoint time="28.98" xyz="67.368 -0.830 29.660" rpy="0.0 -0.1325 -1.8153"/>
+            <keypoint time="33.85" xyz="67.714 -2.591 29.938" rpy="0.0 -0.0739 -0.9758"/>
+            <keypoint time="39.68" xyz="69.444 -3.897 29.934" rpy="0.0 0.0632 -0.3770"/>
+            <keypoint time="46.37" xyz="71.898 -4.248 29.653" rpy="0.0 0.0953 0.0823"/>
+            <keypoint time="52.72" xyz="74.138 -3.510 29.484" rpy="0.0 -0.0016 0.5898"/>
+            <keypoint time="57.95" xyz="75.308 -1.965 29.660" rpy="0.0 -0.1325 1.3263"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_GrouperE_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_grouper.obj" scale="1.105"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_grouper"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="73.770 0.862 28.767" rpy="0.0 0.1059 2.6371"/>
+            <keypoint time="7.51" xyz="71.404 1.481 28.495" rpy="0.0 0.0525 3.1128"/>
+            <keypoint time="14.96" xyz="69.013 1.000 28.517" rpy="0.0 -0.0710 -2.6923"/>
+            <keypoint time="21.29" xyz="67.511 -0.397 28.803" rpy="0.0 -0.1240 -2.0233"/>
+            <keypoint time="26.74" xyz="67.470 -2.176 28.957" rpy="0.0 0.0100 -1.1662"/>
+            <keypoint time="33.07" xyz="68.907 -3.657 28.767" rpy="0.0 0.1059 -0.5045"/>
+            <keypoint time="40.59" xyz="71.273 -4.275 28.495" rpy="0.0 0.0525 -0.0288"/>
+            <keypoint time="48.04" xyz="73.663 -3.794 28.517" rpy="0.0 -0.0710 0.4493"/>
+            <keypoint time="54.36" xyz="75.166 -2.398 28.803" rpy="0.0 -0.1240 1.1183"/>
+            <keypoint time="59.82" xyz="75.207 -0.619 28.957" rpy="0.0 0.0100 1.9754"/>
+            <keypoint time="66.15" xyz="73.770 0.862 28.767" rpy="0.0 0.1059 2.6371"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_GrouperE_02" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_grouper.obj" scale="1.115"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_grouper"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="70.092 2.080 29.569" rpy="0.0 -0.0682 -2.9777"/>
+            <keypoint time="7.94" xyz="67.475 0.944 29.863" rpy="0.0 -0.0759 -2.4414"/>
+            <keypoint time="14.39" xyz="66.334 -1.086 29.943" rpy="0.0 0.0391 -1.6593"/>
+            <keypoint time="20.74" xyz="67.104 -3.236 29.699" rpy="0.0 0.0990 -0.8502"/>
+            <keypoint time="28.50" xyz="69.492 -4.683 29.468" rpy="0.0 0.0226 -0.2906"/>
+            <keypoint time="37.08" xyz="72.585 -4.875 29.569" rpy="0.0 -0.0682 0.1639"/>
+            <keypoint time="45.01" xyz="75.202 -3.739 29.863" rpy="0.0 -0.0759 0.7002"/>
+            <keypoint time="51.46" xyz="76.343 -1.708 29.943" rpy="0.0 0.0391 1.4823"/>
+            <keypoint time="57.82" xyz="75.573 0.441 29.699" rpy="0.0 0.0990 2.2914"/>
+            <keypoint time="65.57" xyz="73.185 1.888 29.468" rpy="0.0 0.0226 2.8510"/>
+            <keypoint time="74.15" xyz="70.092 2.080 29.569" rpy="0.0 -0.0682 -2.9777"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_GrouperE_03" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_grouper.obj" scale="1.033"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_grouper"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="66.986 -1.224 29.060" rpy="0.0 0.1283 -1.6155"/>
+            <keypoint time="5.63" xyz="67.736 -3.076 28.799" rpy="0.0 0.0512 -0.8169"/>
+            <keypoint time="12.46" xyz="69.862 -4.287 28.845" rpy="0.0 -0.0673 -0.2672"/>
+            <keypoint time="20.02" xyz="72.552 -4.394 29.135" rpy="0.0 -0.0844 0.1870"/>
+            <keypoint time="26.89" xyz="74.779 -3.357 29.268" rpy="0.0 0.0178 0.7324"/>
+            <keypoint time="32.52" xyz="75.691 -1.571 29.060" rpy="0.0 0.1283 1.5261"/>
+            <keypoint time="38.15" xyz="74.941 0.281 28.799" rpy="0.0 0.0512 2.3247"/>
+            <keypoint time="44.98" xyz="72.815 1.492 28.845" rpy="0.0 -0.0673 2.8744"/>
+            <keypoint time="52.54" xyz="70.125 1.600 29.135" rpy="0.0 -0.0844 -2.9546"/>
+            <keypoint time="59.41" xyz="67.898 0.562 29.268" rpy="0.0 0.0178 -2.4092"/>
+            <keypoint time="65.04" xyz="66.986 -1.224 29.060" rpy="0.0 0.1283 -1.6155"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_GrouperE_04" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_grouper.obj" scale="0.878"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_grouper"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="68.755 -4.722 29.736" rpy="0.0 -0.0787 -0.3851"/>
+            <keypoint time="9.38" xyz="72.032 -5.216 29.989" rpy="0.0 -0.0297 0.0749"/>
+            <keypoint time="18.30" xyz="75.044 -4.250 29.924" rpy="0.0 0.0649 0.5801"/>
+            <keypoint time="25.69" xyz="76.640 -2.196 29.631" rpy="0.0 0.0892 1.3122"/>
+            <keypoint time="32.46" xyz="76.212 0.164 29.515" rpy="0.0 -0.0213 2.1538"/>
+            <keypoint time="40.64" xyz="73.921 1.928 29.736" rpy="0.0 -0.0787 2.7565"/>
+            <keypoint time="50.01" xyz="70.645 2.421 29.989" rpy="0.0 -0.0297 -3.0667"/>
+            <keypoint time="58.94" xyz="67.633 1.456 29.924" rpy="0.0 0.0649 -2.5614"/>
+            <keypoint time="66.33" xyz="66.037 -0.599 29.631" rpy="0.0 0.0892 -1.8294"/>
+            <keypoint time="73.10" xyz="66.465 -2.959 29.515" rpy="0.0 -0.0213 -0.9878"/>
+            <keypoint time="81.28" xyz="68.755 -4.722 29.736" rpy="0.0 -0.0787 -0.3851"/>
+        </trajectory>
+    </animated>
+    <animated name="Fish_GrouperE_05" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/fish_grouper.obj" scale="0.911"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="fish_grouper"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="72.724 -4.217 29.113" rpy="0.0 0.0850 0.2296"/>
+            <keypoint time="6.06" xyz="74.769 -3.138 28.819" rpy="0.0 0.0915 0.7930"/>
+            <keypoint time="10.98" xyz="75.503 -1.395 28.749" rpy="0.0 -0.0514 1.6059"/>
+            <keypoint time="16.07" xyz="74.647 0.347 28.999" rpy="0.0 -0.1152 2.3835"/>
+            <keypoint time="22.28" xyz="72.527 1.423 29.223" rpy="0.0 -0.0236 2.9165"/>
+            <keypoint time="28.98" xyz="69.953 1.422 29.113" rpy="0.0 0.0850 -2.9120"/>
+            <keypoint time="35.04" xyz="67.908 0.344 28.819" rpy="0.0 0.0915 -2.3486"/>
+            <keypoint time="39.97" xyz="67.174 -1.399 28.749" rpy="0.0 -0.0514 -1.5357"/>
+            <keypoint time="45.06" xyz="68.030 -3.142 28.999" rpy="0.0 -0.1152 -0.7581"/>
+            <keypoint time="51.27" xyz="70.150 -4.218 29.223" rpy="0.0 -0.0236 -0.2251"/>
+            <keypoint time="57.97" xyz="72.724 -4.217 29.113" rpy="0.0 0.0850 0.2296"/>
+        </trajectory>
+    </animated>
+    <animated name="MantaRay_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/manta_ray.obj" scale="1.000"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="manta_skin"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="44.728 2.385 25.731" rpy="0.0 -0.1150 1.5708"/>
+            <keypoint time="5.83" xyz="42.718 6.885 26.251" rpy="0.0 -0.0480 2.3370"/>
+            <keypoint time="13.36" xyz="37.228 10.179 26.251" rpy="0.0 0.0378 2.8081"/>
+            <keypoint time="22.32" xyz="29.728 11.385 25.731" rpy="0.0 0.0692 3.1416"/>
+            <keypoint time="31.28" xyz="22.228 10.179 25.212" rpy="0.0 0.0378 -2.8081"/>
+            <keypoint time="38.81" xyz="16.737 6.885 25.212" rpy="0.0 -0.0480 -2.3370"/>
+            <keypoint time="44.64" xyz="14.728 2.385 25.731" rpy="0.0 -0.1150 -1.5708"/>
+            <keypoint time="50.47" xyz="16.737 -2.115 26.251" rpy="0.0 -0.0480 -0.8046"/>
+            <keypoint time="58.00" xyz="22.228 -5.409 26.251" rpy="0.0 0.0378 -0.3335"/>
+            <keypoint time="66.96" xyz="29.728 -6.615 25.731" rpy="0.0 0.0692 -0.0000"/>
+            <keypoint time="75.92" xyz="37.228 -5.409 25.212" rpy="0.0 0.0378 0.3335"/>
+            <keypoint time="83.45" xyz="42.718 -2.115 25.212" rpy="0.0 -0.0480 0.8046"/>
+            <keypoint time="89.28" xyz="44.728 2.385 25.731" rpy="0.0 -0.1150 1.5708"/>
+        </trajectory>
+    </animated>
+    <animated name="ReefShark_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/reef_shark.obj" scale="1.000"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="shark_skin"/>
+        <trajectory type="catmull-rom" playback="repeat">
+            <keypoint time="0.00" xyz="70.894 2.207 27.263" rpy="0.0 -0.0000 -1.5708"/>
+            <keypoint time="4.43" xyz="69.018 -2.043 27.013" rpy="0.0 0.0737 -2.3310"/>
+            <keypoint time="10.16" xyz="63.894 -5.154 26.513" rpy="0.0 0.0583 -2.8044"/>
+            <keypoint time="16.92" xyz="56.894 -6.293 26.263" rpy="0.0 -0.0000 -3.1416"/>
+            <keypoint time="23.68" xyz="49.894 -5.154 26.513" rpy="0.0 -0.0583 2.8044"/>
+            <keypoint time="29.41" xyz="44.769 -2.043 27.013" rpy="0.0 -0.0737 2.3310"/>
+            <keypoint time="33.84" xyz="42.894 2.207 27.263" rpy="0.0 -0.0000 1.5708"/>
+            <keypoint time="38.27" xyz="44.769 6.457 27.013" rpy="0.0 0.0737 0.8105"/>
+            <keypoint time="44.00" xyz="49.894 9.568 26.513" rpy="0.0 0.0583 0.3372"/>
+            <keypoint time="50.76" xyz="56.894 10.707 26.263" rpy="0.0 -0.0000 0.0000"/>
+            <keypoint time="57.51" xyz="63.894 9.568 26.513" rpy="0.0 -0.0583 -0.3372"/>
+            <keypoint time="63.24" xyz="69.018 6.457 27.013" rpy="0.0 -0.0737 -0.8105"/>
+            <keypoint time="67.67" xyz="70.894 2.207 27.263" rpy="0.0 -0.0000 -1.5708"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_00" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.75"/><origin xyz="0 0 0.00" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="27.014 1.653 29.582" rpy="0 0 0.000"/>
+            <keypoint time="0.70" xyz="27.049 1.716 28.938" rpy="0 0 0.562"/>
+            <keypoint time="1.40" xyz="27.050 1.794 28.294" rpy="0 0 1.125"/>
+            <keypoint time="2.10" xyz="27.012 1.857 27.651" rpy="0 0 1.688"/>
+            <keypoint time="2.80" xyz="26.950 1.880 27.007" rpy="0 0 2.250"/>
+            <keypoint time="3.50" xyz="26.894 1.848 26.363" rpy="0 0 2.812"/>
+            <keypoint time="4.20" xyz="26.880 1.771 25.720" rpy="0 0 3.375"/>
+            <keypoint time="4.90" xyz="26.934 1.679 25.076" rpy="0 0 3.938"/>
+            <keypoint time="5.60" xyz="27.059 1.619 24.432" rpy="0 0 4.500"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_01" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.83"/><origin xyz="0 0 0.55" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="26.999 1.684 29.582" rpy="0 0 0.900"/>
+            <keypoint time="0.70" xyz="26.999 1.748 28.938" rpy="0 0 1.462"/>
+            <keypoint time="1.40" xyz="26.967 1.793 28.294" rpy="0 0 2.025"/>
+            <keypoint time="2.10" xyz="26.922 1.800 27.651" rpy="0 0 2.587"/>
+            <keypoint time="2.80" xyz="26.894 1.762 27.007" rpy="0 0 3.150"/>
+            <keypoint time="3.50" xyz="26.912 1.695 26.363" rpy="0 0 3.712"/>
+            <keypoint time="4.20" xyz="26.992 1.632 25.720" rpy="0 0 4.275"/>
+            <keypoint time="4.90" xyz="27.126 1.615 25.076" rpy="0 0 4.838"/>
+            <keypoint time="5.60" xyz="27.279 1.672 24.432" rpy="0 0 5.400"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_02" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.91"/><origin xyz="0 0 1.10" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="26.965 1.692 29.582" rpy="0 0 1.800"/>
+            <keypoint time="0.70" xyz="26.943 1.728 28.938" rpy="0 0 2.362"/>
+            <keypoint time="1.40" xyz="26.916 1.728 28.294" rpy="0 0 2.925"/>
+            <keypoint time="2.10" xyz="26.911 1.694 27.651" rpy="0 0 3.487"/>
+            <keypoint time="2.80" xyz="26.952 1.645 27.007" rpy="0 0 4.050"/>
+            <keypoint time="3.50" xyz="27.044 1.614 26.363" rpy="0 0 4.612"/>
+            <keypoint time="4.20" xyz="27.170 1.635 25.720" rpy="0 0 5.175"/>
+            <keypoint time="4.90" xyz="27.295 1.725 25.076" rpy="0 0 5.737"/>
+            <keypoint time="5.60" xyz="27.374 1.877 24.432" rpy="0 0 6.300"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_03" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.99"/><origin xyz="0 0 1.65" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="26.938 1.670 29.582" rpy="0 0 2.700"/>
+            <keypoint time="0.70" xyz="26.924 1.672 28.938" rpy="0 0 3.263"/>
+            <keypoint time="1.40" xyz="26.935 1.648 28.294" rpy="0 0 3.825"/>
+            <keypoint time="2.10" xyz="26.987 1.619 27.651" rpy="0 0 4.388"/>
+            <keypoint time="2.80" xyz="27.079 1.617 27.007" rpy="0 0 4.950"/>
+            <keypoint time="3.50" xyz="27.189 1.667 26.363" rpy="0 0 5.513"/>
+            <keypoint time="4.20" xyz="27.280 1.776 25.720" rpy="0 0 6.075"/>
+            <keypoint time="4.90" xyz="27.315 1.926 25.076" rpy="0 0 6.638"/>
+            <keypoint time="5.60" xyz="27.272 2.079 24.432" rpy="0 0 7.200"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_04" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.75"/><origin xyz="0 0 2.20" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="26.938 1.635 29.582" rpy="0 0 3.600"/>
+            <keypoint time="0.70" xyz="26.956 1.623 28.938" rpy="0 0 4.162"/>
+            <keypoint time="1.40" xyz="27.010 1.613 28.294" rpy="0 0 4.725"/>
+            <keypoint time="2.10" xyz="27.093 1.633 27.651" rpy="0 0 5.287"/>
+            <keypoint time="2.80" xyz="27.180 1.700 27.007" rpy="0 0 5.850"/>
+            <keypoint time="3.50" xyz="27.238 1.813 26.363" rpy="0 0 6.412"/>
+            <keypoint time="4.20" xyz="27.237 1.949 25.720" rpy="0 0 6.975"/>
+            <keypoint time="4.90" xyz="27.169 2.066 25.076" rpy="0 0 7.537"/>
+            <keypoint time="5.60" xyz="27.051 2.125 24.432" rpy="0 0 8.100"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_05" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.83"/><origin xyz="0 0 2.75" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="26.966 1.614 29.582" rpy="0 0 4.500"/>
+            <keypoint time="0.70" xyz="27.015 1.617 28.938" rpy="0 0 5.062"/>
+            <keypoint time="1.40" xyz="27.084 1.650 28.294" rpy="0 0 5.625"/>
+            <keypoint time="2.10" xyz="27.148 1.724 27.651" rpy="0 0 6.188"/>
+            <keypoint time="2.80" xyz="27.178 1.831 27.007" rpy="0 0 6.750"/>
+            <keypoint time="3.50" xyz="27.153 1.943 26.363" rpy="0 0 7.312"/>
+            <keypoint time="4.20" xyz="27.075 2.023 25.720" rpy="0 0 7.875"/>
+            <keypoint time="4.90" xyz="26.968 2.040 25.076" rpy="0 0 8.438"/>
+            <keypoint time="5.60" xyz="26.877 1.980 24.432" rpy="0 0 9.000"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_06" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.91"/><origin xyz="0 0 3.30" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="26.999 1.622 29.582" rpy="0 0 5.400"/>
+            <keypoint time="0.70" xyz="27.056 1.659 28.938" rpy="0 0 5.963"/>
+            <keypoint time="1.40" xyz="27.101 1.731 28.294" rpy="0 0 6.525"/>
+            <keypoint time="2.10" xyz="27.111 1.824 27.651" rpy="0 0 7.088"/>
+            <keypoint time="2.80" xyz="27.074 1.910 27.007" rpy="0 0 7.650"/>
+            <keypoint time="3.50" xyz="26.999 1.957 26.363" rpy="0 0 8.213"/>
+            <keypoint time="4.20" xyz="26.916 1.942 25.720" rpy="0 0 8.775"/>
+            <keypoint time="4.90" xyz="26.865 1.866 25.076" rpy="0 0 9.338"/>
+            <keypoint time="5.60" xyz="26.883 1.754 24.432" rpy="0 0 9.900"/>
+        </trajectory>
+    </animated>
+    <animated name="GasLeakBubbles_07" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.2"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish/mesh/bubble_plume.obj" scale="0.99"/><origin xyz="0 0 3.85" rpy="0 0 0"/></visual>
+        <material name="Neutral"/>
+        <look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="27.014 1.654 29.582" rpy="0 0 6.300"/>
+            <keypoint time="0.70" xyz="27.048 1.717 28.938" rpy="0 0 6.862"/>
+            <keypoint time="1.40" xyz="27.049 1.794 28.294" rpy="0 0 7.425"/>
+            <keypoint time="2.10" xyz="27.010 1.857 27.651" rpy="0 0 7.987"/>
+            <keypoint time="2.80" xyz="26.948 1.878 27.007" rpy="0 0 8.550"/>
+            <keypoint time="3.50" xyz="26.893 1.845 26.363" rpy="0 0 9.113"/>
+            <keypoint time="4.20" xyz="26.880 1.767 25.720" rpy="0 0 9.675"/>
+            <keypoint time="4.90" xyz="26.937 1.677 25.076" rpy="0 0 10.238"/>
+            <keypoint time="5.60" xyz="27.063 1.618 24.432" rpy="0 0 10.800"/>
+        </trajectory>
+    </animated>
+</scenario>

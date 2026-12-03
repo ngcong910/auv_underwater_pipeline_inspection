@@ -1,0 +1,812 @@
+<?xml version="1.0"?>
+<scenario>
+    <looks>
+        <look name="InspCoral1" gray="1.0" roughness="0.95" metalness="0.0" texture="corals/texture/corals0.png" normal_map="corals/texture/corals_normal.png"/>
+        <look name="InspCoral2" gray="1.0" roughness="0.95" metalness="0.0" texture="corals/texture/corals1.png" normal_map="corals/texture/corals_normal.png"/>
+        <look name="InspCoralTree" gray="1.0" roughness="0.95" metalness="0.0" texture="corals/texture/coralsTree.png" normal_map="corals/texture/coralsTree_normal.png"/>
+    </looks>
+    <static name="DeepSeabedTerrain" type="terrain">
+        <height_map filename="seabed_extra/texture/seabed_height16.png"/>
+        <dimensions scalex="0.312500" scaley="0.312500" height="3.8918"/>
+        <material name="Silt"/>
+        <look name="seabed_deep" uv_scale="16.0"/>
+        <world_transform xyz="42.1592 1.8642 31.7702" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="Subsea_PLET_Start" type="model">
+        <physical><mesh filename="seabed_extra/mesh/plet_manifold.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/plet_manifold.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="0.8000 0.0000 29.9985" rpy="0.0 0.0 0.00000"/>
+    </static>
+    <light name="Beacon_PLET_Green">
+        <specs radius="0.07" illuminance="180.0"/>
+        <color rgb="0.15 1.0 0.35"/>
+        <world_transform xyz="0.8000 0.9500 28.0785" rpy="0.0 0.0 0.0"/>
+    </light>
+    <static name="Subsea_ValveSkid_Mid" type="model">
+        <physical><mesh filename="seabed_extra/mesh/valve_skid.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/valve_skid.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="42.3562 5.1258 30.3370" rpy="0.0 0.0 0.03491"/>
+    </static>
+    <light name="Beacon_ValveSkid_Amber">
+        <specs radius="0.07" illuminance="180.0"/>
+        <color rgb="1.0 0.65 0.08"/>
+        <world_transform xyz="42.3562 6.2758 28.7570" rpy="0.0 0.0 0.0"/>
+    </light>
+    <static name="Subsea_Crossing_Bridge" type="model">
+        <physical><mesh filename="seabed_extra/mesh/crossing_bridge.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/crossing_bridge.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="56.1519 2.5065 30.6632" rpy="0.0 0.0 -0.38397"/>
+    </static>
+    <static name="Subsea_Manifold_End" type="model">
+        <physical><mesh filename="seabed_extra/mesh/end_manifold.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/end_manifold.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="83.6152 -0.9579 30.3058" rpy="0.0 0.0 0.06981"/>
+    </static>
+    <light name="Beacon_End_Red">
+        <specs radius="0.08" illuminance="210.0"/>
+        <color rgb="1.0 0.18 0.12"/>
+        <world_transform xyz="84.3135 -0.9091 27.2558" rpy="0.0 0.0 0.0"/>
+    </light>
+    <static name="ConcreteMattress_00" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="9.2000 0.0000 29.9800" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+    <static name="ConcreteMattress_01" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="16.7997 0.0000 30.0437" rpy="0.0 -0.00873 0.00000"/>
+    </static>
+    <static name="ConcreteMattress_02" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="23.7622 0.7108 30.1048" rpy="0.0 -0.00873 0.10472"/>
+    </static>
+    <static name="ConcreteMattress_03" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="30.1122 2.4955 30.2182" rpy="0.0 -0.01745 0.27925"/>
+    </static>
+    <static name="ConcreteMattress_04" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="39.5589 5.0282 30.2558" rpy="0.0 -0.02618 0.03491"/>
+    </static>
+    <static name="ConcreteMattress_05" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="48.0984 4.8301 30.4809" rpy="0.0 -0.02618 -0.24435"/>
+    </static>
+    <static name="ConcreteMattress_06" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="52.5602 3.7176 30.6013" rpy="0.0 -0.02618 -0.24435"/>
+    </static>
+    <static name="ConcreteMattress_07" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="64.2669 -0.2769 30.5568" rpy="0.0 0.02618 -0.24435"/>
+    </static>
+    <static name="ConcreteMattress_08" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="70.1394 -1.3555 30.4154" rpy="0.0 0.01745 -0.03491"/>
+    </static>
+    <static name="ConcreteMattress_09" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="75.3354 -1.5369 30.3247" rpy="0.0 0.01745 -0.03491"/>
+    </static>
+    <static name="BurialSiltMound_00" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="32.7750 4.4554 30.1709" rpy="0.0 0.0 0.2793"/>
+    </static>
+    <static name="BurialSiltMound_01" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="36.9656 3.2643 30.1245" rpy="0.0 0.0 0.2793"/>
+    </static>
+    <static name="MudMound_00" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.04" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.04"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="58.2791 8.6756 29.5863" rpy="0.0 0.0 1.7346"/>
+    </static>
+    <static name="MudMound_01" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.23" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.23"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="77.8137 -4.9748 30.2136" rpy="0.0 0.0 2.7162"/>
+    </static>
+    <static name="MudMound_02" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.57" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.57"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="23.0395 6.9813 29.2545" rpy="0.0 0.0 2.3758"/>
+    </static>
+    <static name="MudMound_03" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.80" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.80"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="66.7010 -4.3150 30.3650" rpy="0.0 0.0 3.5869"/>
+    </static>
+    <static name="MudMound_04" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.01" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.01"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="79.6947 1.1786 30.3533" rpy="0.0 0.0 3.2588"/>
+    </static>
+    <static name="MudMound_05" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.20" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.20"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="64.9546 -3.2021 30.5175" rpy="0.0 0.0 4.6916"/>
+    </static>
+    <static name="MudMound_06" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.00" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.00"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="31.7102 6.2835 30.2103" rpy="0.0 0.0 2.5751"/>
+    </static>
+    <static name="MudMound_07" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.44" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.44"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="40.9885 -1.6937 29.1160" rpy="0.0 0.0 4.3357"/>
+    </static>
+    <static name="MudMound_08" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.20" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.20"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="78.6937 3.0914 29.9174" rpy="0.0 0.0 5.7986"/>
+    </static>
+    <static name="MudMound_09" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.55" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.55"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="23.7782 -5.3890 29.1480" rpy="0.0 0.0 0.6141"/>
+    </static>
+    <static name="MudMound_10" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.99" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="0.99"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="39.7668 8.3004 30.1961" rpy="0.0 0.0 2.9128"/>
+    </static>
+    <static name="MudMound_11" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.71" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.71"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="28.2058 -4.7290 29.1066" rpy="0.0 0.0 5.0411"/>
+    </static>
+    <static name="MudMound_12" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.05" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.05"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="23.6755 4.4499 29.9690" rpy="0.0 0.0 0.8480"/>
+    </static>
+    <static name="MudMound_13" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.02" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/mud_mound.obj" scale="1.02"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="76.2523 -5.8142 29.9729" rpy="0.0 0.0 5.3171"/>
+    </static>
+    <static name="BasaltBoulder_00" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.76" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.76"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="33.4483 6.5551 30.2194" rpy="0.056 0.113 1.325"/>
+    </static>
+    <static name="BasaltBoulder_01" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="2.06" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="2.06"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="81.5511 -13.0071 28.8196" rpy="-0.109 -0.180 5.447"/>
+    </static>
+    <static name="BasaltBoulder_02" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.89" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.89"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="23.4356 10.3038 28.7171" rpy="-0.149 0.112 5.894"/>
+    </static>
+    <static name="BasaltBoulder_03" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="2.12" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="2.12"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="61.7086 -7.2752 28.9814" rpy="0.011 0.098 5.153"/>
+    </static>
+    <static name="BasaltBoulder_04" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.67" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.67"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="66.7611 5.0144 29.4207" rpy="-0.105 0.001 3.173"/>
+    </static>
+    <static name="BasaltBoulder_05" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.95" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.95"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="49.1466 -2.5493 29.4035" rpy="0.165 -0.101 4.625"/>
+    </static>
+    <static name="BasaltBoulder_06" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.81" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.81"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="62.2041 9.0150 28.9763" rpy="0.118 0.184 4.533"/>
+    </static>
+    <static name="BasaltBoulder_07" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.12" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.12"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="81.6950 -14.4524 29.0029" rpy="0.055 -0.010 6.196"/>
+    </static>
+    <static name="BasaltBoulder_08" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="2.11" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="2.11"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="6.6303 7.0949 28.9874" rpy="-0.086 0.115 2.404"/>
+    </static>
+    <static name="BasaltBoulder_09" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.02" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.02"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="83.1715 -13.2493 28.8361" rpy="0.108 -0.065 3.808"/>
+    </static>
+    <static name="BasaltBoulder_10" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.50" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.50"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="61.7931 12.7843 28.9049" rpy="-0.112 0.085 3.539"/>
+    </static>
+    <static name="BasaltBoulder_11" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.11" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.11"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="43.0631 1.9468 30.3363" rpy="0.146 -0.188 2.490"/>
+    </static>
+    <static name="BasaltBoulder_12" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.87" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.87"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="82.0983 2.0983 30.3021" rpy="-0.097 0.147 4.685"/>
+    </static>
+    <static name="BasaltBoulder_13" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.46" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.46"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="78.1598 -6.3051 29.9701" rpy="0.112 -0.102 1.449"/>
+    </static>
+    <static name="BasaltBoulder_14" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.80" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.80"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="2.0000 13.0478 28.5664" rpy="0.054 0.098 3.339"/>
+    </static>
+    <static name="BasaltBoulder_15" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.67" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.67"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="41.4234 -2.4112 28.9767" rpy="-0.119 0.155 5.098"/>
+    </static>
+    <static name="BasaltBoulder_16" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="27.4264 10.9911 28.8803" rpy="0.189 0.161 5.790"/>
+    </static>
+    <static name="BasaltBoulder_17" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.85" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.85"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="29.5676 -2.2833 29.9815" rpy="-0.164 -0.152 0.448"/>
+    </static>
+    <static name="BasaltBoulder_18" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.70" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.70"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="82.0807 2.3503 30.2584" rpy="0.131 0.032 4.863"/>
+    </static>
+    <static name="BasaltBoulder_19" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.66" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.66"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="50.5039 -8.3866 29.0170" rpy="0.009 0.085 2.810"/>
+    </static>
+    <static name="BasaltBoulder_20" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.77" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.77"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="27.4503 9.7398 29.0227" rpy="0.119 -0.096 0.964"/>
+    </static>
+    <static name="BasaltBoulder_21" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.08" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.08"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="21.8751 -11.3310 28.7551" rpy="0.074 0.143 0.488"/>
+    </static>
+    <static name="BasaltBoulder_22" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.86" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.86"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="68.2119 4.8753 29.1699" rpy="0.076 0.164 1.853"/>
+    </static>
+    <static name="BasaltBoulder_23" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.50" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.50"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="48.1918 -1.1287 29.8586" rpy="0.049 0.044 3.916"/>
+    </static>
+    <static name="BasaltBoulder_24" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.73" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.73"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="10.4273 10.1596 28.4744" rpy="0.073 -0.170 2.806"/>
+    </static>
+    <static name="BasaltBoulder_25" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.87" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.87"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="36.1178 0.5295 30.1313" rpy="-0.024 0.097 1.489"/>
+    </static>
+    <static name="BasaltBoulder_26" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.89" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.89"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="72.9728 7.1000 28.2963" rpy="-0.011 -0.000 3.892"/>
+    </static>
+    <static name="BasaltBoulder_27" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.45" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.45"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="82.2485 -9.0337 28.9131" rpy="0.041 0.095 0.451"/>
+    </static>
+    <static name="BasaltBoulder_28" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="2.20" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="2.20"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="44.5232 13.0556 29.0309" rpy="-0.003 -0.013 6.043"/>
+    </static>
+    <static name="BasaltBoulder_29" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.86" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.86"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="40.0745 0.5962 30.0276" rpy="-0.162 -0.200 2.713"/>
+    </static>
+    <static name="BasaltBoulder_30" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.51" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.51"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="69.7111 9.2848 28.3762" rpy="0.028 -0.138 5.910"/>
+    </static>
+    <static name="BasaltBoulder_31" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.07" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.07"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="13.3974 -9.4304 28.6912" rpy="0.057 -0.035 4.771"/>
+    </static>
+    <static name="BasaltBoulder_32" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.40" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.40"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="17.9061 12.6371 28.6515" rpy="0.102 0.140 6.273"/>
+    </static>
+    <static name="BasaltBoulder_33" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.93" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.93"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="19.1925 -5.5282 29.5284" rpy="-0.095 0.033 6.239"/>
+    </static>
+    <static name="BasaltBoulder_34" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.66" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.66"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="81.7365 7.2729 28.9758" rpy="0.144 0.173 1.280"/>
+    </static>
+    <static name="BasaltBoulder_35" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.03" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.03"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="46.3862 -6.4185 28.8657" rpy="-0.024 0.194 6.186"/>
+    </static>
+    <static name="BasaltBoulder_36" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.96" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.96"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="78.8981 10.0429 28.6603" rpy="-0.072 0.019 3.522"/>
+    </static>
+    <static name="BasaltBoulder_37" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.23" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.23"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="44.1940 -4.3555 28.7290" rpy="0.100 -0.067 2.077"/>
+    </static>
+    <static name="BasaltBoulder_38" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="2.07" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="2.07"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="9.7048 4.6570 29.8842" rpy="-0.021 -0.109 4.769"/>
+    </static>
+    <static name="BasaltBoulder_39" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.05" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.05"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="47.5748 2.0434 30.5302" rpy="-0.129 0.062 1.727"/>
+    </static>
+    <static name="BasaltBoulder_40" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.56" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.56"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="3.9751 3.1988 30.0771" rpy="-0.191 0.140 0.976"/>
+    </static>
+    <static name="BasaltBoulder_41" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.29" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="1.29"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="51.1505 -3.6060 29.1729" rpy="-0.171 0.121 5.608"/>
+    </static>
+    <static name="BasaltBoulder_42" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="2.17" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="2.17"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="2.0000 4.5468 29.8690" rpy="0.020 -0.140 1.274"/>
+    </static>
+    <static name="BasaltBoulder_43" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.59" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="1.59"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="53.6265 -7.7983 28.6853" rpy="0.181 -0.002 1.886"/>
+    </static>
+    <static name="BasaltBoulder_44" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.88" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.88"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="41.0351 11.6040 29.1962" rpy="-0.182 -0.059 4.468"/>
+    </static>
+    <static name="BasaltBoulder_45" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.67" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="1.67"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="2.0000 -7.3870 28.7607" rpy="0.044 0.111 5.090"/>
+    </static>
+    <static name="KelpCluster_00" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.08"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="59.8760 4.4189 30.9688" rpy="0.0 0.0 3.789"/>
+    </static>
+    <static name="KelpCluster_01" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.91"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="22.9041 -2.1713 30.0836" rpy="0.0 0.0 2.857"/>
+    </static>
+    <static name="KelpCluster_02" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.33"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="34.5995 7.5775 30.1225" rpy="0.0 0.0 5.813"/>
+    </static>
+    <static name="KelpCluster_03" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.76"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="19.9889 -8.2751 28.5928" rpy="0.0 0.0 5.809"/>
+    </static>
+    <static name="KelpCluster_04" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.28"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="77.3046 1.1854 30.2888" rpy="0.0 0.0 6.093"/>
+    </static>
+    <static name="KelpCluster_05" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.14"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="73.5013 -10.2879 28.9017" rpy="0.0 0.0 0.491"/>
+    </static>
+    <static name="KelpCluster_06" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.18"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="69.5496 5.1590 28.8111" rpy="0.0 0.0 2.620"/>
+    </static>
+    <static name="KelpCluster_07" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.27"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="47.2010 1.4485 30.3864" rpy="0.0 0.0 0.471"/>
+    </static>
+    <static name="KelpCluster_08" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.08"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="63.0336 8.3743 28.9279" rpy="0.0 0.0 3.202"/>
+    </static>
+    <static name="KelpCluster_09" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.26"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="30.2096 -6.6328 28.4285" rpy="0.0 0.0 2.317"/>
+    </static>
+    <static name="KelpCluster_10" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.07"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="16.9843 3.9273 29.9372" rpy="0.0 0.0 5.919"/>
+    </static>
+    <static name="KelpCluster_11" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.35"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="58.8930 -2.8062 30.5237" rpy="0.0 0.0 2.375"/>
+    </static>
+    <static name="KelpCluster_12" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.18"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="69.6197 2.7362 29.9484" rpy="0.0 0.0 5.819"/>
+    </static>
+    <static name="KelpCluster_13" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.44"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="24.3268 -6.2725 28.8140" rpy="0.0 0.0 0.946"/>
+    </static>
+    <static name="KelpCluster_14" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.99"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="10.0722 6.8823 28.9589" rpy="0.0 0.0 0.447"/>
+    </static>
+    <static name="KelpCluster_15" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.95"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="40.6408 -2.3381 28.8714" rpy="0.0 0.0 2.104"/>
+    </static>
+    <static name="KelpCluster_16" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.34"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="69.2014 4.5613 29.1061" rpy="0.0 0.0 2.803"/>
+    </static>
+    <static name="KelpCluster_17" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.83"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="78.0374 -8.0946 29.2717" rpy="0.0 0.0 5.558"/>
+    </static>
+    <static name="KelpCluster_18" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.86"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="41.3789 8.5145 30.2258" rpy="0.0 0.0 4.318"/>
+    </static>
+    <static name="KelpCluster_19" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.85"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="6.7898 -4.3629 29.8115" rpy="0.0 0.0 2.770"/>
+    </static>
+    <static name="KelpCluster_20" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="0.95"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="34.0136 9.7438 29.5687" rpy="0.0 0.0 0.201"/>
+    </static>
+    <static name="KelpCluster_21" type="model">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.5" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/kelp_cluster.obj" scale="1.21"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="kelp_fronds"/>
+        <world_transform xyz="50.1561 -0.7630 30.0858" rpy="0.0 0.0 0.682"/>
+    </static>
+    <static name="DeepCoral_00" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.76" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.76"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="5.0746 4.0649 29.9092" rpy="0.0 0.0 2.475"/>
+    </static>
+    <static name="DeepCoral_01" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="2.03" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="2.03"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="64.4600 -5.3022 29.9395" rpy="0.0 0.0 3.727"/>
+    </static>
+    <static name="DeepCoral_02" type="model">
+        <physical><mesh filename="corals/mesh/tubolar_big.obj" scale="1.48" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar_big.obj" scale="1.48"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral2"/>
+        <world_transform xyz="5.7028 5.6393 29.4012" rpy="0.0 0.0 2.646"/>
+    </static>
+    <static name="DeepCoral_03" type="model">
+        <physical><mesh filename="corals/mesh/sponge.obj" scale="2.20" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/sponge.obj" scale="2.20"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="11.8223 -7.2186 29.0814" rpy="0.0 0.0 0.140"/>
+    </static>
+    <static name="DeepCoral_04" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.78" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.78"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoralTree"/>
+        <world_transform xyz="51.8614 11.2161 29.3387" rpy="0.0 0.0 4.946"/>
+    </static>
+    <static name="DeepCoral_05" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="2.23" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="2.23"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="50.5309 -4.1059 28.9756" rpy="0.0 0.0 0.266"/>
+    </static>
+    <static name="DeepCoral_06" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.65" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.65"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="36.4893 10.3861 29.4770" rpy="0.0 0.0 2.112"/>
+    </static>
+    <static name="DeepCoral_07" type="model">
+        <physical><mesh filename="corals/mesh/tubolar_big.obj" scale="1.56" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar_big.obj" scale="1.56"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral2"/>
+        <world_transform xyz="79.5501 -3.9445 30.3163" rpy="0.0 0.0 5.292"/>
+    </static>
+    <static name="DeepCoral_08" type="model">
+        <physical><mesh filename="corals/mesh/sponge.obj" scale="2.23" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/sponge.obj" scale="2.23"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="27.5238 7.4029 29.6409" rpy="0.0 0.0 2.982"/>
+    </static>
+    <static name="DeepCoral_09" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="2.45" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="2.45"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoralTree"/>
+        <world_transform xyz="14.2117 -2.9052 30.0735" rpy="0.0 0.0 1.669"/>
+    </static>
+    <static name="DeepCoral_10" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.73" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.73"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="42.5635 8.2701 30.2889" rpy="0.0 0.0 5.841"/>
+    </static>
+    <static name="DeepCoral_11" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.76" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.76"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="42.8350 -3.1922 28.8147" rpy="0.0 0.0 3.169"/>
+    </static>
+    <static name="DeepCoral_12" type="model">
+        <physical><mesh filename="corals/mesh/tubolar_big.obj" scale="1.42" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar_big.obj" scale="1.42"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral2"/>
+        <world_transform xyz="69.5664 3.9124 29.4212" rpy="0.0 0.0 5.372"/>
+    </static>
+    <static name="DeepCoral_13" type="model">
+        <physical><mesh filename="corals/mesh/sponge.obj" scale="2.23" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/sponge.obj" scale="2.23"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="35.5478 -1.9081 29.4716" rpy="0.0 0.0 1.171"/>
+    </static>
+    <static name="DeepCoral_14" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.89" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.89"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoralTree"/>
+        <world_transform xyz="26.5667 4.3743 30.2029" rpy="0.0 0.0 1.257"/>
+    </static>
+    <static name="DeepCoral_15" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.96" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.96"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="54.6314 -0.8371 30.6904" rpy="0.0 0.0 1.655"/>
+    </static>
+    <static name="DeepCoral_16" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="2.22" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="2.22"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="30.0844 7.3335 30.0015" rpy="0.0 0.0 2.930"/>
+    </static>
+    <static name="DeepCoral_17" type="model">
+        <physical><mesh filename="corals/mesh/tubolar_big.obj" scale="1.66" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar_big.obj" scale="1.66"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral2"/>
+        <world_transform xyz="33.9276 -4.3485 28.7383" rpy="0.0 0.0 1.343"/>
+    </static>
+    <static name="DeepCoral_18" type="model">
+        <physical><mesh filename="corals/mesh/sponge.obj" scale="1.39" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/sponge.obj" scale="1.39"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="72.7059 3.1794 29.7789" rpy="0.0 0.0 3.106"/>
+    </static>
+    <static name="DeepCoral_19" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="2.25" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="2.25"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoralTree"/>
+        <world_transform xyz="13.6670 -4.0070 29.9729" rpy="0.0 0.0 0.821"/>
+    </static>
+    <static name="DeepCoral_20" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.90" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.90"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="67.3405 7.3333 28.4535" rpy="0.0 0.0 4.461"/>
+    </static>
+    <static name="DeepCoral_21" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.84" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.84"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="55.2643 -6.2566 28.9194" rpy="0.0 0.0 1.023"/>
+    </static>
+    <static name="DeepCoral_22" type="model">
+        <physical><mesh filename="corals/mesh/tubolar_big.obj" scale="1.34" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar_big.obj" scale="1.34"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral2"/>
+        <world_transform xyz="43.6493 10.9207 29.5080" rpy="0.0 0.0 3.850"/>
+    </static>
+    <static name="DeepCoral_23" type="model">
+        <physical><mesh filename="corals/mesh/sponge.obj" scale="1.59" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/sponge.obj" scale="1.59"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="InspCoral1"/>
+        <world_transform xyz="5.1017 -8.0732 28.6349" rpy="0.0 0.0 0.248"/>
+    </static>
+    <static name="SunkenToolBasket" type="model">
+        <physical><mesh filename="seabed_extra/mesh/tool_basket.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/tool_basket.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="18.1988 2.9414 29.9492" rpy="0.12 -0.08 0.505"/>
+    </static>
+    <static name="SunkenDrum_01" type="model">
+        <physical><mesh filename="seabed_extra/mesh/oil_drum.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/oil_drum.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_corrosion"/>
+        <world_transform xyz="31.5434 -0.3191 30.0658" rpy="0.12 -0.08 1.379"/>
+    </static>
+    <static name="SunkenDrum_02" type="model">
+        <physical><mesh filename="seabed_extra/mesh/oil_drum.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="seabed_extra/mesh/oil_drum.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_corrosion"/>
+        <world_transform xyz="62.3251 3.5052 30.5074" rpy="0.12 -0.08 -0.944"/>
+    </static>
+    <dynamic name="MarkerBuoy_Start" type="sphere" physics="submerged" buoyant="true">
+        <dimensions radius="0.24"/>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <material name="BuoyFoam"/>
+        <look name="buoy_orange"/>
+        <world_transform xyz="4.5000 -3.6000 27.3139" rpy="0.0 0.0 0.0"/>
+    </dynamic>
+    <cable name="MarkerBuoy_Start_Tether" physics="submerged" buoyant="false" collisions="false">
+        <geometry diameter="0.024" number_of_segments="16"/>
+        <material name="Kevlar" stretch_factor="0.02"/>
+        <look name="tether_yellow" uv_scale="6.0"/>
+        <first_end position="4.5000 -3.6000 29.9139" anchor="world"/>
+        <second_end position="4.5000 -3.6000 27.5539" anchor="dynamic">
+            <body name="MarkerBuoy_Start"/>
+        </second_end>
+    </cable>
+    <dynamic name="MarkerBuoy_Mid" type="sphere" physics="submerged" buoyant="true">
+        <dimensions radius="0.24"/>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <material name="BuoyFoam"/>
+        <look name="buoy_orange"/>
+        <world_transform xyz="43.2227 8.9584 27.4840" rpy="0.0 0.0 0.0"/>
+    </dynamic>
+    <cable name="MarkerBuoy_Mid_Tether" physics="submerged" buoyant="false" collisions="false">
+        <geometry diameter="0.024" number_of_segments="16"/>
+        <material name="Kevlar" stretch_factor="0.02"/>
+        <look name="tether_yellow" uv_scale="6.0"/>
+        <first_end position="43.2227 8.9584 30.0840" anchor="world"/>
+        <second_end position="43.2227 8.9584 27.7240" anchor="dynamic">
+            <body name="MarkerBuoy_Mid"/>
+        </second_end>
+    </cable>
+</scenario>

@@ -1,0 +1,16 @@
+target_altitude_m: 1.15
+cruise_speed_mps: 0.35
+max_throttle_auto: 0.72
+vision_tracking:
+  roi_top_frac: 0.38
+  roi_bottom_frac: 0.96
+  min_confidence: 0.25
+  kp_sway: 1.1
+  kp_yaw: 1.45
+depth_pid:
+  kp: 1.8
+  kd: 1.1
+defect_detection:
+  merge_radius_m: 0.75
+  min_frames_confirm: 2
+  match_eval_threshold_m: 0.8

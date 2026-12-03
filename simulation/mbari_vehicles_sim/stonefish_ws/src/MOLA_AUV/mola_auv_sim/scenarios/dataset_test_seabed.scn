@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<scenario>
+    <static name="te_SeabedTerrain" type="terrain">
+        <height_map filename="dataset_test/texture/te_height16.png"/>
+        <dimensions scalex="0.50000" scaley="0.50000" height="2.89001"/>
+        <material name="Rock"/>
+        <look name="te_seabed"/>
+        <world_transform xyz="25.691 -0.831 31.412" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="te_Boulder_00" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.407"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="11.582 2.157 30.171" rpy="0.0 0.0 3.188"/>
+    </static>
+    <static name="te_Boulder_01" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.379"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="20.078 -4.991 30.261" rpy="0.0 0.0 0.148"/>
+    </static>
+    <static name="te_Boulder_02" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.496"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="42.193 3.204 30.174" rpy="0.0 0.0 1.851"/>
+    </static>
+    <static name="te_Boulder_03" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.381"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="19.072 -5.516 30.255" rpy="0.0 0.0 3.854"/>
+    </static>
+    <static name="te_Boulder_04" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.853"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="16.685 1.518 30.224" rpy="0.0 0.0 3.322"/>
+    </static>
+    <static name="te_Boulder_05" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.341"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="35.821 -3.957 30.218" rpy="0.0 0.0 2.553"/>
+    </static>
+    <static name="te_Boulder_06" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.566"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="34.703 4.284 30.216" rpy="0.0 0.0 3.860"/>
+    </static>
+    <static name="te_Boulder_07" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.892"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="35.641 -2.085 30.217" rpy="0.0 0.0 3.168"/>
+    </static>
+    <static name="te_Boulder_08" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.469"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="7.621 1.607 30.160" rpy="0.0 0.0 6.068"/>
+    </static>
+    <static name="te_Boulder_09" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.596"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="6.883 -4.793 30.160" rpy="0.0 0.0 4.343"/>
+    </static>
+    <static name="te_Boulder_10" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.479"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="4.106 1.842 30.160" rpy="0.0 0.0 0.709"/>
+    </static>
+    <static name="te_Boulder_11" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.684"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="31.369 -3.299 30.254" rpy="0.0 0.0 3.933"/>
+    </static>
+    <static name="te_Boulder_12" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.605"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="6.823 1.569 30.160" rpy="0.0 0.0 4.845"/>
+    </static>
+    <static name="te_Boulder_13" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.748"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="47.647 -1.055 30.174" rpy="0.0 0.0 1.132"/>
+    </static>
+    <static name="te_Boulder_14" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.495"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="30.217 2.479 30.251" rpy="0.0 0.0 5.075"/>
+    </static>
+    <static name="te_Boulder_15" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.758"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="26.715 -4.877 30.296" rpy="0.0 0.0 0.301"/>
+    </static>
+    <static name="te_Boulder_16" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.614"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="21.562 -0.091 30.269" rpy="0.0 0.0 5.418"/>
+    </static>
+    <static name="te_Boulder_17" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.449"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="46.359 -1.748 30.174" rpy="0.0 0.0 3.548"/>
+    </static>
+    <static name="te_Boulder_18" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.933"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="37.049 4.849 30.199" rpy="0.0 0.0 3.101"/>
+    </static>
+    <static name="te_Boulder_19" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_1.obj" scale="0.825"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="38.130 -2.423 30.200" rpy="0.0 0.0 3.721"/>
+    </static>
+    <static name="te_Boulder_20" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_2.obj" scale="0.661"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="13.981 3.828 30.191" rpy="0.0 0.0 2.017"/>
+    </static>
+    <static name="te_Boulder_21" type="model">
+        <physical><mesh filename="seabed_extra/mesh/boulder_0.obj" scale="0.820"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="boulder_dark"/>
+        <world_transform xyz="21.851 -4.364 30.273" rpy="0.0 0.0 3.443"/>
+    </static>
+    <static name="Mattress_te_00" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="concrete_mattress"/>
+        <world_transform xyz="10.194 -0.048 30.282" rpy="0.0 -0.01047 -0.24435"/>
+    </static>
+    <static name="Mattress_te_01" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="concrete_mattress"/>
+        <world_transform xyz="25.936 -2.445 30.418" rpy="0.0 0.00873 0.24435"/>
+    </static>
+    <static name="Mattress_te_02" type="model">
+        <physical><mesh filename="seabed_extra/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Rock"/><look name="concrete_mattress"/>
+        <world_transform xyz="41.583 0.831 30.294" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+</scenario>

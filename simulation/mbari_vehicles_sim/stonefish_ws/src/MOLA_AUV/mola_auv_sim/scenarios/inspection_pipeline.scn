@@ -1,0 +1,602 @@
+<?xml version="1.0"?>
+<scenario>
+    <!-- 82 m multi-segment subsea pipeline with bends, flanges, anodes, and 16 ground-truth defects -->
+    <static name="PipeSeg_00" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="5.7500 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="PipeSeg_01" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="13.2499 0.0000 29.7327" rpy="0.00000 -0.00873 0.00000"/>
+    </static>
+    <static name="PipeSeg_02" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p0m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p0m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="20.4804 0.3658 29.7960" rpy="0.00000 -0.00873 0.10472"/>
+    </static>
+    <static name="PipeSeg_03" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="27.5653 1.7652 29.8920" rpy="0.00000 -0.01745 0.27925"/>
+    </static>
+    <static name="PipeSeg_04" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_8p0m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_8p0m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="35.0145 3.9012 29.9574" rpy="0.00000 -0.00000 0.27925"/>
+    </static>
+    <static name="PipeSeg_05" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="42.6060 5.1346 30.0556" rpy="0.00000 -0.02618 0.03491"/>
+    </static>
+    <static name="PipeSeg_06" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_8p0m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_8p0m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="50.2323 4.2980 30.2585" rpy="0.00000 -0.02618 -0.24435"/>
+    </static>
+    <static name="PipeSeg_07" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="57.5891 1.9259 30.3632" rpy="0.00000 -0.00000 -0.38397"/>
+    </static>
+    <static name="PipeSeg_08" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p5m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="64.7034 -0.3858 30.2650" rpy="0.00000 0.02618 -0.24435"/>
+    </static>
+    <static name="PipeSeg_09" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p0m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p0m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="71.8381 -1.4148 30.1058" rpy="0.00000 0.01745 -0.03491"/>
+    </static>
+    <static name="PipeSeg_10" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/pipe_seg_7p0m.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/pipe_seg_7p0m.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_clean"/>
+        <world_transform xyz="78.8269 -1.2928 30.0447" rpy="0.00000 -0.00000 0.06981"/>
+    </static>
+    <static name="PipeFlange_00" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="2.0000 0.0000 29.7000" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+    <static name="PipeFlange_01" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="9.5000 0.0000 29.7000" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+    <static name="PipeFlange_02" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="16.9997 0.0000 29.7654" rpy="0.0 -0.00873 0.00000"/>
+    </static>
+    <static name="PipeFlange_03" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="23.9611 0.7317 29.8265" rpy="0.0 -0.00873 0.10472"/>
+    </static>
+    <static name="PipeFlange_04" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="31.1695 2.7986 29.9574" rpy="0.0 -0.01745 0.27925"/>
+    </static>
+    <static name="PipeFlange_05" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="38.8596 5.0037 29.9574" rpy="0.0 -0.00000 0.27925"/>
+    </static>
+    <static name="PipeFlange_06" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="46.3524 5.2654 30.1538" rpy="0.0 -0.02618 0.03491"/>
+    </static>
+    <static name="PipeFlange_07" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="54.1121 3.3307 30.3632" rpy="0.0 -0.02618 -0.24435"/>
+    </static>
+    <static name="PipeFlange_08" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="61.0660 0.5211 30.3632" rpy="0.0 -0.00000 -0.38397"/>
+    </static>
+    <static name="PipeFlange_09" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="68.3407 -1.2927 30.1668" rpy="0.0 0.02618 -0.24435"/>
+    </static>
+    <static name="PipeFlange_10" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="75.3354 -1.5369 30.0447" rpy="0.0 0.01745 -0.03491"/>
+    </static>
+    <static name="PipeFlange_11" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/flange.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_flange"/>
+        <world_transform xyz="82.3184 -1.0486 30.0447" rpy="0.0 -0.00000 0.06981"/>
+    </static>
+    <static name="PipeAnode_00" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_anode"/>
+        <world_transform xyz="8.0000 0.0000 29.7000" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+    <static name="PipeAnode_01" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_anode"/>
+        <world_transform xyz="18.9887 0.2090 29.7829" rpy="0.0 -0.00873 0.10472"/>
+    </static>
+    <static name="PipeAnode_02" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_anode"/>
+        <world_transform xyz="30.6889 2.6608 29.9487" rpy="0.0 -0.01745 0.27925"/>
+    </static>
+    <static name="PipeAnode_03" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_anode"/>
+        <world_transform xyz="43.8548 5.1782 30.0883" rpy="0.0 -0.02618 0.03491"/>
+    </static>
+    <static name="PipeAnode_04" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_anode"/>
+        <world_transform xyz="55.9665 2.5815 30.3632" rpy="0.0 -0.00000 -0.38397"/>
+    </static>
+    <static name="PipeAnode_05" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_anode"/>
+        <world_transform xyz="66.8858 -0.9299 30.2061" rpy="0.0 0.02618 -0.24435"/>
+    </static>
+    <static name="PipeAnode_06" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/anode.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_anode"/>
+        <world_transform xyz="77.8293 -1.3625 30.0447" rpy="0.0 -0.00000 0.06981"/>
+    </static>
+    <static name="Defect_D01_corrosion" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_corrosion"/>
+        <world_transform xyz="6.4350 0.0000 29.7000" rpy="0.01428 -0.00000 0.00000"/>
+    </static>
+    <static name="Defect_D02_crack" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_crack"/>
+        <world_transform xyz="11.2360 0.0000 29.7150" rpy="-0.31347 -0.00873 0.00000"/>
+    </static>
+    <static name="Defect_D03_wear" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_wear"/>
+        <world_transform xyz="15.5260 0.0000 29.7530" rpy="0.43113 -0.00873 0.00000"/>
+    </static>
+    <static name="Defect_D04_corrosion" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_corrosion"/>
+        <world_transform xyz="20.6840 0.3870 29.7980" rpy="-0.48565 -0.00873 0.10472"/>
+    </static>
+    <static name="Defect_D05_crack" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_crack"/>
+        <world_transform xyz="26.9850 1.5990 29.8810" rpy="0.21773 -0.01745 0.27925"/>
+    </static>
+    <static name="Defect_D06_wear" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_wear"/>
+        <world_transform xyz="29.6060 2.3500 29.9290" rpy="-0.35304 -0.01745 0.27925"/>
+    </static>
+    <static name="Defect_D07_corrosion" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_corrosion"/>
+        <world_transform xyz="34.6600 3.8000 29.9570" rpy="0.12596 -0.00000 0.27925"/>
+    </static>
+    <static name="Defect_D08_crack" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_crack"/>
+        <world_transform xyz="40.8320 5.0730 30.0090" rpy="0.68532 -0.02618 0.03491"/>
+    </static>
+    <static name="Defect_D09_wear" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_wear"/>
+        <world_transform xyz="45.2450 5.2270 30.1250" rpy="0.01194 -0.02618 0.03491"/>
+    </static>
+    <static name="Defect_D10_corrosion" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_corrosion"/>
+        <world_transform xyz="49.7060 4.4290 30.2440" rpy="-0.55785 -0.02618 -0.24435"/>
+    </static>
+    <static name="Defect_D11_crack" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_crack"/>
+        <world_transform xyz="54.2850 3.2610 30.3630" rpy="-0.30202 -0.00000 -0.38397"/>
+    </static>
+    <static name="Defect_D12_corrosion" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_corrosion"/>
+        <world_transform xyz="58.8540 1.4150 30.3630" rpy="0.39854 -0.00000 -0.38397"/>
+    </static>
+    <static name="Defect_D13_wear" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_wear"/>
+        <world_transform xyz="63.2330 -0.0190 30.3050" rpy="-0.59034 0.02618 -0.24435"/>
+    </static>
+    <static name="Defect_D14_crack" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_small.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_crack"/>
+        <world_transform xyz="67.3560 -1.0470 30.1930" rpy="0.24619 0.02618 -0.24435"/>
+    </static>
+    <static name="Defect_D15_corrosion" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_medium.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_corrosion"/>
+        <world_transform xyz="72.3560 -1.4330 30.0970" rpy="-0.04928 0.01745 -0.03491"/>
+    </static>
+    <static name="Defect_D16_wear" type="model">
+        <physical>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0" convex="true"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </physical>
+        <visual>
+            <mesh filename="pipeline/mesh/defect_large.obj" scale="1.0"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </visual>
+        <material name="Steel"/>
+        <look name="pipe_wear"/>
+        <world_transform xyz="77.0210 -1.4190 30.0450" rpy="-0.33719 -0.00000 0.06981"/>
+    </static>
+</scenario>

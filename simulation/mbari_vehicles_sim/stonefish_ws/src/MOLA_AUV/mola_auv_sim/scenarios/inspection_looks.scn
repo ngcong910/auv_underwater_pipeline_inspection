@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<scenario>
+    <materials>
+        <material name="Steel" density="7850.0" restitution="0.85"/>
+        <material name="Concrete" density="2400.0" restitution="0.55"/>
+        <material name="Rock" density="2650.0" restitution="0.65"/>
+        <material name="Silt" density="1450.0" restitution="0.15"/>
+        <material name="BuoyFoam" density="180.0" restitution="0.4"/>
+        <material name="Kevlar" density="1350.0" restitution="0.3"/>
+        <friction_table>
+            <friction material1="Neutral" material2="Steel" static="0.5" dynamic="0.25"/>
+            <friction material1="Neutral" material2="Concrete" static="0.6" dynamic="0.35"/>
+            <friction material1="Neutral" material2="Rock" static="0.7" dynamic="0.4"/>
+            <friction material1="Neutral" material2="Silt" static="0.4" dynamic="0.2"/>
+            <friction material1="Steel" material2="Steel" static="0.45" dynamic="0.2"/>
+            <friction material1="Steel" material2="Concrete" static="0.6" dynamic="0.3"/>
+            <friction material1="Polyethylene" material2="Steel" static="0.4" dynamic="0.2"/>
+            <friction material1="Polyethylene" material2="Rock" static="0.5" dynamic="0.3"/>
+            <friction material1="Polyethylene" material2="Silt" static="0.3" dynamic="0.15"/>
+            <friction material1="Polycarbonate" material2="Steel" static="0.4" dynamic="0.2"/>
+            <friction material1="Polycarbonate" material2="Rock" static="0.5" dynamic="0.3"/>
+            <friction material1="BuoyFoam" material2="Neutral" static="0.4" dynamic="0.2"/>
+            <friction material1="Kevlar" material2="Neutral" static="0.5" dynamic="0.25"/>
+        </friction_table>
+    </materials>
+
+    <looks>
+        <!-- Bathymetry & benthic geology -->
+        <look name="seabed_deep" gray="1.0" roughness="0.92" metalness="0.0"
+              texture="seabed_extra/texture/seabed_albedo.png"
+              normal_map="seabed_extra/texture/seabed_normal.png"/>
+        <look name="mud_dark" gray="1.0" roughness="0.96" metalness="0.0"
+              texture="seabed_extra/texture/mud_albedo.png"
+              normal_map="seabed_extra/texture/mud_normal.png"/>
+        <look name="rock_basalt" gray="1.0" roughness="0.88" metalness="0.05"
+              texture="seabed_extra/texture/rock_albedo.png"
+              normal_map="seabed_extra/texture/rock_normal.png"/>
+        <look name="concrete_mattress" gray="1.0" roughness="0.90" metalness="0.0"
+              texture="seabed_extra/texture/concrete_albedo.png"
+              normal_map="seabed_extra/texture/concrete_normal.png"/>
+        <look name="industrial_yellow" gray="1.0" roughness="0.42" metalness="0.35"
+              texture="seabed_extra/texture/industrial_yellow_albedo.png"
+              normal_map="seabed_extra/texture/industrial_yellow_normal.png"/>
+        <look name="kelp_fronds" gray="1.0" roughness="0.78" metalness="0.0"
+              texture="seabed_extra/texture/kelp_albedo.png"
+              normal_map="seabed_extra/texture/kelp_normal.png"/>
+        <look name="buoy_orange" rgb="0.95 0.42 0.06" roughness="0.35" metalness="0.05"/>
+        <look name="tether_yellow" rgb="0.88 0.78 0.12" roughness="0.55" metalness="0.0"/>
+
+        <!-- Pipeline & defects -->
+        <look name="pipe_clean" gray="1.0" roughness="0.52" metalness="0.22"
+              texture="pipeline/texture/pipe_clean_albedo.png"
+              normal_map="pipeline/texture/pipe_clean_normal.png"/>
+        <look name="pipe_flange" gray="1.0" roughness="0.42" metalness="0.82"
+              texture="pipeline/texture/pipe_flange_albedo.png"
+              normal_map="pipeline/texture/pipe_flange_normal.png"/>
+        <look name="pipe_anode" gray="1.0" roughness="0.30" metalness="0.92"
+              texture="pipeline/texture/pipe_anode_albedo.png"
+              normal_map="pipeline/texture/pipe_anode_normal.png"/>
+        <look name="pipe_corrosion" gray="1.0" roughness="0.88" metalness="0.14"
+              texture="pipeline/texture/pipe_corrosion_albedo.png"
+              normal_map="pipeline/texture/pipe_corrosion_normal.png"/>
+        <look name="pipe_crack" gray="1.0" roughness="0.60" metalness="0.22"
+              texture="pipeline/texture/pipe_crack_albedo.png"
+              normal_map="pipeline/texture/pipe_crack_normal.png"/>
+        <look name="pipe_wear" gray="1.0" roughness="0.28" metalness="0.18"
+              texture="pipeline/texture/pipe_wear_albedo.png"
+              normal_map="pipeline/texture/pipe_wear_normal.png"/>
+
+        <!-- Marine life & gas leak bubbles -->
+        <look name="fish_silver" gray="1.0" roughness="0.24" metalness="0.45"
+              texture="fish/texture/fish_silver_albedo.png"
+              normal_map="fish/texture/fish_normal.png"/>
+        <look name="fish_striped" gray="1.0" roughness="0.36" metalness="0.18"
+              texture="fish/texture/fish_striped_albedo.png"
+              normal_map="fish/texture/fish_normal.png"/>
+        <look name="fish_grouper" gray="1.0" roughness="0.52" metalness="0.08"
+              texture="fish/texture/fish_grouper_albedo.png"
+              normal_map="fish/texture/fish_normal.png"/>
+        <look name="manta_skin" gray="1.0" roughness="0.38" metalness="0.12"
+              texture="fish/texture/manta_albedo.png"
+              normal_map="fish/texture/fish_normal.png"/>
+        <look name="shark_skin" gray="1.0" roughness="0.32" metalness="0.22"
+              texture="fish/texture/shark_albedo.png"
+              normal_map="fish/texture/fish_normal.png"/>
+        <look name="gas_bubble" rgb="0.82 0.96 1.0" roughness="0.05" metalness="0.15"/>
+    </looks>
+</scenario>

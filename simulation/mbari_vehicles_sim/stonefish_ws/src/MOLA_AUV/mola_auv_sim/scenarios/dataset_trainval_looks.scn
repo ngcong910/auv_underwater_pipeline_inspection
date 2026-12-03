@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<scenario>
+    <looks>
+        <look name="tv_seabed" gray="1.0" roughness="0.92" metalness="0.0"
+              texture="dataset_trainval/texture/tv_seabed_albedo.png"
+              normal_map="dataset_trainval/texture/tv_seabed_normal.png"/>
+        <look name="tv_pipe_clean" gray="1.0" roughness="0.46" metalness="0.20"
+              texture="dataset_trainval/texture/tv_pipe_clean_albedo.png"
+              normal_map="dataset_trainval/texture/tv_pipe_clean_normal.png"/>
+        <look name="tv_crack_a" gray="1.0" roughness="0.62" metalness="0.16"
+              texture="dataset_trainval/texture/tv_crack_a_albedo.png"
+              normal_map="dataset_trainval/texture/tv_crack_a_normal.png"/>
+        <look name="tv_crack_b" gray="1.0" roughness="0.68" metalness="0.12"
+              texture="dataset_trainval/texture/tv_crack_b_albedo.png"
+              normal_map="dataset_trainval/texture/tv_crack_b_normal.png"/>
+        <look name="tv_corrosion_a" gray="1.0" roughness="0.88" metalness="0.06"
+              texture="dataset_trainval/texture/tv_corrosion_a_albedo.png"
+              normal_map="dataset_trainval/texture/tv_corrosion_a_normal.png"/>
+        <look name="tv_corrosion_b" gray="1.0" roughness="0.84" metalness="0.08"
+              texture="dataset_trainval/texture/tv_corrosion_b_albedo.png"
+              normal_map="dataset_trainval/texture/tv_corrosion_b_normal.png"/>
+    </looks>
+</scenario>

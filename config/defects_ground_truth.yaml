@@ -1,0 +1,279 @@
+seed: 42
+coordinate_frame: NED
+pipeline_total_length_m: 82.0
+pipe_radius_m: 0.25
+defect_count: 16
+counts_by_type:
+  crack: 5
+  corrosion: 6
+  wear: 5
+structures_ned:
+  PLET_Start:
+  - 0.8
+  - 0.0
+  - 30.0
+  ValveSkid_Mid:
+  - 42.36
+  - 5.13
+  - 30.34
+  Manifold_End:
+  - 83.62
+  - -0.96
+  - 30.31
+defects:
+- id: D01
+  type: corrosion
+  size_tier: medium
+  size_m: 0.36
+  s_m: 4.435
+  theta_deg: 0.8
+  position_ned:
+  - 6.435
+  - 0.004
+  - 29.444
+  pipe_center_ned:
+  - 6.435
+  - 0.0
+  - 29.7
+  has_bubble_leak: false
+  segment_tag: start_straight
+- id: D02
+  type: crack
+  size_tier: small
+  size_m: 0.18
+  s_m: 9.237
+  theta_deg: -18.0
+  position_ned:
+  - 11.239
+  - -0.079
+  - 29.472
+  pipe_center_ned:
+  - 11.236
+  - 0.0
+  - 29.715
+  has_bubble_leak: false
+  segment_tag: straight_2
+- id: D03
+  type: wear
+  size_tier: medium
+  size_m: 0.36
+  s_m: 13.526
+  theta_deg: 24.7
+  position_ned:
+  - 15.528
+  - 0.107
+  - 29.52
+  pipe_center_ned:
+  - 15.526
+  - 0.0
+  - 29.753
+  has_bubble_leak: false
+  segment_tag: straight_2
+- id: D04
+  type: corrosion
+  size_tier: large
+  size_m: 0.58
+  s_m: 18.705
+  theta_deg: -27.8
+  position_ned:
+  - 20.699
+  - 0.269
+  - 29.571
+  pipe_center_ned:
+  - 20.684
+  - 0.387
+  - 29.798
+  has_bubble_leak: false
+  segment_tag: gentle_right_1
+- id: D05
+  type: crack
+  size_tier: large
+  size_m: 0.58
+  s_m: 25.146
+  theta_deg: 12.5
+  position_ned:
+  - 26.974
+  - 1.653
+  - 29.632
+  pipe_center_ned:
+  - 26.985
+  - 1.599
+  - 29.881
+  has_bubble_leak: true
+  segment_tag: bend_right_leak
+- id: D06
+  type: wear
+  size_tier: small
+  size_m: 0.18
+  s_m: 27.873
+  theta_deg: -20.2
+  position_ned:
+  - 29.634
+  - 2.266
+  - 29.689
+  pipe_center_ned:
+  - 29.606
+  - 2.35
+  - 29.929
+  has_bubble_leak: false
+  segment_tag: bend_right_leak
+- id: D07
+  type: corrosion
+  size_tier: medium
+  size_m: 0.36
+  s_m: 33.131
+  theta_deg: 7.2
+  position_ned:
+  - 34.651
+  - 3.83
+  - 29.703
+  pipe_center_ned:
+  - 34.66
+  - 3.8
+  - 29.957
+  has_bubble_leak: false
+  segment_tag: buried_section
+- id: D08
+  type: crack
+  size_tier: medium
+  size_m: 0.36
+  s_m: 39.474
+  theta_deg: 39.3
+  position_ned:
+  - 40.832
+  - 5.235
+  - 29.811
+  pipe_center_ned:
+  - 40.832
+  - 5.073
+  - 30.009
+  has_bubble_leak: false
+  segment_tag: mid_valve_approach
+- id: D09
+  type: wear
+  size_tier: large
+  size_m: 0.58
+  s_m: 43.891
+  theta_deg: 0.7
+  position_ned:
+  - 45.251
+  - 5.23
+  - 29.869
+  pipe_center_ned:
+  - 45.245
+  - 5.227
+  - 30.125
+  has_bubble_leak: false
+  segment_tag: mid_valve_approach
+- id: D10
+  type: corrosion
+  size_tier: small
+  size_m: 0.18
+  s_m: 48.457
+  theta_deg: -32.0
+  position_ned:
+  - 49.679
+  - 4.296
+  - 30.027
+  pipe_center_ned:
+  - 49.706
+  - 4.429
+  - 30.244
+  has_bubble_leak: false
+  segment_tag: bend_left_slope
+- id: D11
+  type: crack
+  size_tier: medium
+  size_m: 0.36
+  s_m: 53.187
+  theta_deg: -17.3
+  position_ned:
+  - 54.257
+  - 3.19
+  - 30.119
+  pipe_center_ned:
+  - 54.285
+  - 3.261
+  - 30.363
+  has_bubble_leak: false
+  segment_tag: freespan_section
+- id: D12
+  type: corrosion
+  size_tier: large
+  size_m: 0.58
+  s_m: 58.115
+  theta_deg: 22.8
+  position_ned:
+  - 58.891
+  - 1.507
+  - 30.127
+  pipe_center_ned:
+  - 58.854
+  - 1.415
+  - 30.363
+  has_bubble_leak: false
+  segment_tag: freespan_section
+- id: D13
+  type: wear
+  size_tier: medium
+  size_m: 0.36
+  s_m: 62.734
+  theta_deg: -33.8
+  position_ned:
+  - 63.193
+  - -0.156
+  - 30.092
+  pipe_center_ned:
+  - 63.233
+  - -0.019
+  - 30.305
+  has_bubble_leak: false
+  segment_tag: climb_out
+- id: D14
+  type: crack
+  size_tier: small
+  size_m: 0.18
+  s_m: 66.984
+  theta_deg: 14.1
+  position_ned:
+  - 67.364
+  - -0.985
+  - 29.945
+  pipe_center_ned:
+  - 67.356
+  - -1.047
+  - 30.193
+  has_bubble_leak: false
+  segment_tag: climb_out
+- id: D15
+  type: corrosion
+  size_tier: medium
+  size_m: 0.36
+  s_m: 72.018
+  theta_deg: -2.8
+  position_ned:
+  - 72.351
+  - -1.445
+  - 29.841
+  pipe_center_ned:
+  - 72.356
+  - -1.433
+  - 30.097
+  has_bubble_leak: false
+  segment_tag: bend_back
+- id: D16
+  type: wear
+  size_tier: large
+  size_m: 0.58
+  s_m: 76.689
+  theta_deg: -19.3
+  position_ned:
+  - 77.026
+  - -1.504
+  - 29.803
+  pipe_center_ned:
+  - 77.021
+  - -1.419
+  - 30.045
+  has_bubble_leak: false
+  segment_tag: end_manifold_approach

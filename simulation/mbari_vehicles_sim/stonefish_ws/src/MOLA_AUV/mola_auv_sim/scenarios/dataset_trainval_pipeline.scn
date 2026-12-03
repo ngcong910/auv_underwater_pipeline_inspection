@@ -1,0 +1,198 @@
+<?xml version="1.0"?>
+<scenario>
+    <static name="PipeSeg_tv_00" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="6.0000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="PipeSeg_tv_01" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="13.9901 0.2790 29.7349" rpy="0.00000 -0.00873 0.06981"/>
+    </static>
+    <static name="PipeSeg_tv_02" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="21.8926 1.3896 29.8047" rpy="0.00000 -0.00873 0.20944"/>
+    </static>
+    <static name="PipeSeg_tv_03" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="29.7832 2.6394 29.8396" rpy="0.00000 -0.00000 0.10472"/>
+    </static>
+    <static name="PipeSeg_tv_04" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="37.7222 2.5008 29.8047" rpy="0.00000 0.00873 -0.13963"/>
+    </static>
+    <static name="PipeSeg_tv_05" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="45.5643 0.9765 29.7698" rpy="0.00000 -0.00000 -0.24435"/>
+    </static>
+    <static name="PipeSeg_tv_06" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="53.4234 -0.4093 29.8047" rpy="0.00000 -0.00873 -0.10472"/>
+    </static>
+    <static name="PipeSeg_tv_07" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/pipe_seg_8m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_pipe_clean"/>
+        <world_transform xyz="61.3989 -0.6878 29.8396" rpy="0.00000 -0.00000 0.03491"/>
+    </static>
+    <static name="Flange_tv_00" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="2.0000 0.0000 29.7000" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+    <static name="Flange_tv_01" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="10.0000 0.0000 29.7000" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+    <static name="Flange_tv_02" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="17.9802 0.5580 29.7698" rpy="0.0 -0.00873 0.06981"/>
+    </static>
+    <static name="Flange_tv_03" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="25.8051 2.2213 29.8396" rpy="0.0 -0.00873 0.20944"/>
+    </static>
+    <static name="Flange_tv_04" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="33.7613 3.0575 29.8396" rpy="0.0 -0.00000 0.10472"/>
+    </static>
+    <static name="Flange_tv_05" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="41.6831 1.9441 29.7698" rpy="0.0 0.00873 -0.13963"/>
+    </static>
+    <static name="Flange_tv_06" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="49.4455 0.0088 29.7698" rpy="0.0 -0.00000 -0.24435"/>
+    </static>
+    <static name="Flange_tv_07" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="57.4013 -0.8274 29.8396" rpy="0.0 -0.00873 -0.10472"/>
+    </static>
+    <static name="Flange_tv_08" type="model">
+        <physical><mesh filename="pipeline/mesh/flange.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="65.3965 -0.5482 29.8396" rpy="0.0 -0.00000 0.03491"/>
+    </static>
+    <static name="Anode_tv_00" type="model">
+        <physical><mesh filename="pipeline/mesh/anode.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="zinc_anode"/>
+        <world_transform xyz="4.2000 0.0000 29.7000" rpy="0.0 -0.00000 0.00000"/>
+    </static>
+    <static name="Anode_tv_01" type="model">
+        <physical><mesh filename="pipeline/mesh/anode.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="zinc_anode"/>
+        <world_transform xyz="18.1758 0.5996 29.7716" rpy="0.0 -0.00873 0.20944"/>
+    </static>
+    <static name="Anode_tv_02" type="model">
+        <physical><mesh filename="pipeline/mesh/anode.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="zinc_anode"/>
+        <world_transform xyz="33.9593 3.0297 29.8379" rpy="0.0 0.00873 -0.13963"/>
+    </static>
+    <static name="Anode_tv_03" type="model">
+        <physical><mesh filename="pipeline/mesh/anode.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="zinc_anode"/>
+        <world_transform xyz="49.6444 -0.0121 29.7716" rpy="0.0 -0.00873 -0.10472"/>
+    </static>
+    <static name="Defect_TV01_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_01_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_a"/>
+        <world_transform xyz="6.2000 0.0000 29.7000" rpy="-0.10472 -0.00000 0.00000"/>
+    </static>
+    <static name="Defect_TV02_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_02_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_a"/>
+        <world_transform xyz="8.6000 0.0000 29.7000" rpy="0.24435 -0.00000 0.00000"/>
+    </static>
+    <static name="Defect_TV03_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_03_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_b"/>
+        <world_transform xyz="12.4938 0.1744 29.7218" rpy="0.31416 -0.00873 0.06981"/>
+    </static>
+    <static name="Defect_TV04_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_04_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_b"/>
+        <world_transform xyz="15.5861 0.3906 29.7489" rpy="-0.27925 -0.00873 0.06981"/>
+    </static>
+    <static name="Defect_TV05_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_05_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_a"/>
+        <world_transform xyz="20.1321 1.0154 29.7890" rpy="0.08727 -0.00873 0.20944"/>
+    </static>
+    <static name="Defect_TV06_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_06_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_a"/>
+        <world_transform xyz="23.2620 1.6807 29.8169" rpy="-0.41888 -0.00873 0.20944"/>
+    </static>
+    <static name="Defect_TV07_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_07_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_b"/>
+        <world_transform xyz="27.8936 2.4408 29.8396" rpy="-0.26180 -0.00000 0.10472"/>
+    </static>
+    <static name="Defect_TV08_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_08_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_b"/>
+        <world_transform xyz="31.2750 2.7962 29.8396" rpy="0.38397 -0.00000 0.10472"/>
+    </static>
+    <static name="Defect_TV09_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_09_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_a"/>
+        <world_transform xyz="36.0388 2.7374 29.8196" rpy="0.17453 0.00873 -0.13963"/>
+    </static>
+    <static name="Defect_TV10_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_10_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_a"/>
+        <world_transform xyz="39.1085 2.3060 29.7925" rpy="-0.13963 0.00873 -0.13963"/>
+    </static>
+    <static name="Defect_TV11_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_11_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_b"/>
+        <world_transform xyz="43.4296 1.5087 29.7698" rpy="-0.34907 -0.00000 -0.24435"/>
+    </static>
+    <static name="Defect_TV12_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_12_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_b"/>
+        <world_transform xyz="46.3405 0.7829 29.7698" rpy="0.27925 -0.00000 -0.24435"/>
+    </static>
+    <static name="Defect_TV13_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_13_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_a"/>
+        <world_transform xyz="47.9900 0.3717 29.7698" rpy="0.45379 -0.00000 -0.24435"/>
+    </static>
+    <static name="Defect_TV14_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_14_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_a"/>
+        <world_transform xyz="48.6692 0.2023 29.7698" rpy="-0.20944 -0.00000 -0.24435"/>
+    </static>
+    <static name="Defect_TV15_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_15_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_b"/>
+        <world_transform xyz="52.0311 -0.2630 29.7925" rpy="-0.13963 -0.00873 -0.10472"/>
+    </static>
+    <static name="Defect_TV16_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_16_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_a"/>
+        <world_transform xyz="55.2135 -0.5975 29.8204" rpy="0.31416 -0.00873 -0.10472"/>
+    </static>
+    <static name="Defect_TV17_crack" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_17_crack.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_crack_a"/>
+        <world_transform xyz="59.3002 -0.7611 29.8396" rpy="0.20944 -0.00000 0.03491"/>
+    </static>
+    <static name="Defect_TV18_corrosion" type="model">
+        <physical><mesh filename="dataset_trainval/mesh/tv_defect_18_corrosion.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <material name="Steel"/><look name="tv_corrosion_b"/>
+        <world_transform xyz="62.5982 -0.6459 29.8396" rpy="-0.31416 -0.00000 0.03491"/>
+    </static>
+</scenario>

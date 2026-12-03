@@ -1,0 +1,298 @@
+domain: test
+seed: 202
+coordinate_frame: NED
+pipeline_total_length_m: 48.0
+pipe_radius_m: 0.25
+defect_count: 12
+counts_by_type:
+  crack: 6
+  corrosion: 6
+defects:
+- id: TE01
+  entity_name: Defect_TE01_crack
+  type: crack
+  variant: a
+  split: test
+  size_tier: large
+  size_m: 0.52
+  s_m: 4.0
+  theta_deg: -5.0
+  orientation_deg: 12.0
+  pipe_center_ned:
+  - 6.0
+  - 0.0
+  - 30.0
+  position_ned:
+  - 6.0
+  - -0.0221
+  - 29.748
+  rpy:
+  - -0.08727
+  - -0.0
+  - 0.0
+  mesh_rel: dataset_test/mesh/te_defect_01_crack.obj
+  look_name: te_crack_a
+- id: TE02
+  entity_name: Defect_TE02_corrosion
+  type: corrosion
+  variant: a
+  split: test
+  size_tier: medium
+  size_m: 0.36
+  s_m: 6.5
+  theta_deg: 16.0
+  orientation_deg: 0.0
+  pipe_center_ned:
+  - 8.5
+  - 0.0
+  - 30.0
+  position_ned:
+  - 8.5
+  - 0.0697
+  - 29.7568
+  rpy:
+  - 0.27925
+  - -0.0
+  - 0.0
+  mesh_rel: dataset_test/mesh/te_defect_02_corrosion.obj
+  look_name: te_corrosion_a
+- id: TE03
+  entity_name: Defect_TE03_crack
+  type: crack
+  variant: b
+  split: test
+  size_tier: medium
+  size_m: 0.36
+  s_m: 10.6
+  theta_deg: 20.0
+  orientation_deg: -32.0
+  pipe_center_ned:
+  - 12.5226
+  - -0.629
+  - 30.0272
+  position_ned:
+  - 12.546
+  - -0.5456
+  - 29.7895
+  rpy:
+  - 0.34907
+  - -0.01047
+  - -0.24435
+  mesh_rel: dataset_test/mesh/te_defect_03_crack.obj
+  look_name: te_crack_b
+- id: TE04
+  entity_name: Defect_TE04_corrosion
+  type: corrosion
+  variant: b
+  split: test
+  size_tier: large
+  size_m: 0.54
+  s_m: 13.8
+  theta_deg: -14.0
+  orientation_deg: 0.0
+  pipe_center_ned:
+  - 15.6274
+  - -1.4031
+  - 30.0607
+  position_ned:
+  - 15.6151
+  - -1.4631
+  - 29.8153
+  rpy:
+  - -0.24435
+  - -0.01047
+  - -0.24435
+  mesh_rel: dataset_test/mesh/te_defect_04_corrosion.obj
+  look_name: te_corrosion_b
+- id: TE05
+  entity_name: Defect_TE05_crack
+  type: crack
+  variant: a
+  split: test
+  size_tier: small
+  size_m: 0.2
+  s_m: 18.4
+  theta_deg: -18.0
+  orientation_deg: 68.0
+  pipe_center_ned:
+  - 20.156
+  - -2.1027
+  - 30.1005
+  position_ned:
+  - 20.1523
+  - -2.1808
+  - 29.8599
+  rpy:
+  - -0.31416
+  - -0.00698
+  - -0.06981
+  mesh_rel: dataset_test/mesh/te_defect_05_crack.obj
+  look_name: te_crack_a
+- id: TE06
+  entity_name: Defect_TE06_corrosion
+  type: corrosion
+  variant: a
+  split: test
+  size_tier: small
+  size_m: 0.2
+  s_m: 21.6
+  theta_deg: 24.0
+  orientation_deg: 0.0
+  pipe_center_ned:
+  - 23.3482
+  - -2.3259
+  - 30.1229
+  position_ned:
+  - 23.357
+  - -2.2234
+  - 29.8917
+  rpy:
+  - 0.41888
+  - -0.00698
+  - -0.06981
+  mesh_rel: dataset_test/mesh/te_defect_06_corrosion.obj
+  look_name: te_corrosion_a
+- id: TE07
+  entity_name: Defect_TE07_crack
+  type: crack
+  variant: b
+  split: test
+  size_tier: large
+  size_m: 0.52
+  s_m: 26.2
+  theta_deg: 8.0
+  orientation_deg: -14.0
+  pipe_center_ned:
+  - 27.8768
+  - -1.9611
+  - 30.1204
+  position_ned:
+  - 27.8662
+  - -1.9275
+  - 29.8699
+  rpy:
+  - 0.13963
+  - 0.00873
+  - 0.24435
+  mesh_rel: dataset_test/mesh/te_defect_07_crack.obj
+  look_name: te_crack_b
+- id: TE08
+  entity_name: Defect_TE08_corrosion
+  type: corrosion
+  variant: b
+  split: test
+  size_tier: medium
+  size_m: 0.36
+  s_m: 29.6
+  theta_deg: -22.0
+  orientation_deg: 0.0
+  pipe_center_ned:
+  - 31.1757
+  - -1.1386
+  - 30.0908
+  position_ned:
+  - 31.1966
+  - -1.2311
+  - 29.8562
+  rpy:
+  - -0.38397
+  - 0.00873
+  - 0.24435
+  mesh_rel: dataset_test/mesh/te_defect_08_corrosion.obj
+  look_name: te_corrosion_b
+- id: TE09
+  entity_name: Defect_TE09_crack
+  type: crack
+  variant: a
+  split: test
+  size_tier: medium
+  size_m: 0.36
+  s_m: 34.2
+  theta_deg: -10.0
+  orientation_deg: 26.0
+  pipe_center_ned:
+  - 35.6709
+  - -0.176
+  - 30.0545
+  position_ned:
+  - 35.6768
+  - -0.2196
+  - 29.8053
+  rpy:
+  - -0.17453
+  - 0.00698
+  - 0.17453
+  mesh_rel: dataset_test/mesh/te_defect_09_crack.obj
+  look_name: te_crack_a
+- id: TE10
+  entity_name: Defect_TE10_corrosion
+  type: corrosion
+  variant: a
+  split: test
+  size_tier: large
+  size_m: 0.54
+  s_m: 37.6
+  theta_deg: 12.0
+  orientation_deg: 0.0
+  pipe_center_ned:
+  - 39.0191
+  - 0.4144
+  - 30.0307
+  position_ned:
+  - 39.0083
+  - 0.4659
+  - 29.7833
+  rpy:
+  - 0.20944
+  - 0.00698
+  - 0.17453
+  mesh_rel: dataset_test/mesh/te_defect_10_corrosion.obj
+  look_name: te_corrosion_a
+- id: TE11
+  entity_name: Defect_TE11_crack
+  type: crack
+  variant: b
+  split: test
+  size_tier: small
+  size_m: 0.2
+  s_m: 41.8
+  theta_deg: 15.0
+  orientation_deg: -48.0
+  pipe_center_ned:
+  - 43.1826
+  - 0.8311
+  - 30.014
+  position_ned:
+  - 43.1826
+  - 0.8966
+  - 29.7696
+  rpy:
+  - 0.2618
+  - -0.0
+  - 0.0
+  mesh_rel: dataset_test/mesh/te_defect_11_crack.obj
+  look_name: te_crack_b
+- id: TE12
+  entity_name: Defect_TE12_corrosion
+  type: corrosion
+  variant: b
+  split: test
+  size_tier: medium
+  size_m: 0.36
+  s_m: 44.8
+  theta_deg: -8.0
+  orientation_deg: 0.0
+  pipe_center_ned:
+  - 46.1826
+  - 0.8311
+  - 30.014
+  position_ned:
+  - 46.1826
+  - 0.7959
+  - 29.7634
+  rpy:
+  - -0.13963
+  - -0.0
+  - 0.0
+  mesh_rel: dataset_test/mesh/te_defect_12_corrosion.obj
+  look_name: te_corrosion_b
