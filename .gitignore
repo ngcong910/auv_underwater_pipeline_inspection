@@ -8,8 +8,17 @@ __pycache__/
 .vscode/
 *.swp
 *.swo
-core
-core.*
+/core
+/core.*
+!simulation/Library/include/core/
+!simulation/Library/src/core/
+
+# Large generated image datasets (keep metadata, YAML, and COCO annotations in git; regenerate images via tools/collect_s1_s4_dataset.py)
+datasets/*/train/
+datasets/*/val/
+datasets/*/test/
+datasets/*/test_hard/
+datasets/*/marinapipe_compat/
 
 # Archived Gazebo workspace; this project currently uses Stonefish
 simulation/mbari_vehicles_sim/gazebo_ws/
