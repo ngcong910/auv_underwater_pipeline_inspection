@@ -1,0 +1,18 @@
+path: .
+train: train/images/S2_j45
+val: val/images/S2_j45
+test: test/images/S4_j90
+paired_stages:
+- S1_j15
+- S2_j45
+- S3_j75
+- S4_j90
+hard_test: test_hard/images/S4_hard
+names:
+  0: crack
+  1: corrosion
+segmentation_classes:
+  0: background
+  1: pipe
+  2: crack
+  3: corrosion

@@ -1,0 +1,86 @@
+{
+  "dataset_root": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\datasets\\s1_s4_paired",
+  "classes": {
+    "0": "background",
+    "1": "pipe",
+    "2": "crack",
+    "3": "corrosion"
+  },
+  "yolo_classes": {
+    "0": "crack",
+    "1": "corrosion"
+  },
+  "jerlov_stages": {
+    "S1_j15": 0.15,
+    "S2_j45": 0.45,
+    "S3_j75": 0.75,
+    "S4_j90": 0.9
+  },
+  "splits": {
+    "train": {
+      "poses_or_frames": 31,
+      "images_by_stage": {
+        "S1_j15": 31,
+        "S2_j45": 31,
+        "S3_j75": 31,
+        "S4_j90": 31
+      },
+      "total_rgb_images": 124,
+      "masks_count": 31,
+      "frames_with_crack": 15,
+      "frames_with_corrosion": 16,
+      "total_crack_pixels": 70709,
+      "total_corrosion_pixels": 404451,
+      "total_pipe_pixels": 6624960,
+      "mean_particle_ratio": 0.001754
+    },
+    "val": {
+      "poses_or_frames": 9,
+      "images_by_stage": {
+        "S1_j15": 9,
+        "S2_j45": 9,
+        "S3_j75": 9,
+        "S4_j90": 9
+      },
+      "total_rgb_images": 36,
+      "masks_count": 9,
+      "frames_with_crack": 4,
+      "frames_with_corrosion": 4,
+      "total_crack_pixels": 29127,
+      "total_corrosion_pixels": 142928,
+      "total_pipe_pixels": 1765833,
+      "mean_particle_ratio": 0.002051
+    },
+    "test": {
+      "poses_or_frames": 26,
+      "images_by_stage": {
+        "S1_j15": 26,
+        "S2_j45": 26,
+        "S3_j75": 26,
+        "S4_j90": 26
+      },
+      "total_rgb_images": 104,
+      "masks_count": 26,
+      "frames_with_crack": 12,
+      "frames_with_corrosion": 12,
+      "total_crack_pixels": 64063,
+      "total_corrosion_pixels": 383694,
+      "total_pipe_pixels": 5562014,
+      "mean_particle_ratio": 0.002097
+    },
+    "test_hard": {
+      "poses_or_frames": 52,
+      "images_by_stage": {
+        "S4_hard": 52
+      },
+      "total_rgb_images": 52,
+      "masks_count": 52,
+      "frames_with_crack": 22,
+      "frames_with_corrosion": 18,
+      "total_crack_pixels": 60032,
+      "total_corrosion_pixels": 283037,
+      "total_pipe_pixels": 9583918,
+      "mean_particle_ratio": 0.001158
+    }
+  }
+}
