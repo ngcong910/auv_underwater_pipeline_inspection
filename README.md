@@ -1,0 +1,114 @@
+# MOLA AUV — Mô phỏng Kiểm Tra Đường Ống Biển Sâu & Tạo Bộ Dữ Liệu S1–S4 (Stonefish 1.6)
+
+Dự án mô phỏng tàu lặn tự hành **MOLA AUV** kiểm tra đường ống dầu khí dưới biển sâu trên **Stonefish 1.6** (hỗ trợ cả **Ubuntu Linux — ROS 2 / Standalone** và **Windows Native**, đạt **80–166 FPS** trên RTX 4070 SUPER ở thiết lập `high`).
+
+> Tài liệu chi tiết: [README_INSPECTION.md](README_INSPECTION.md) · Nhật ký nâng cấp & kiểm chứng thật: [CHANGELOG_NANG_CAP.md](CHANGELOG_NANG_CAP.md)
+
+---
+
+## 1. Hình ảnh kiểm chứng thực tế
+
+### Toàn cảnh biển sâu 82 m & Tự hành bám ống + PiP Camera/FLS
+| Toàn cảnh tuyến ống 82 m (ánh sáng cao) | Biển sâu tối đục + Đèn Spotlight + PiP Cam/FLS |
+|---|---|
+| ![Overview 82m](docs/screenshots/02_overview_01_t2_view.png) | ![Mission 82m Deep-Sea](docs/screenshots/mission82m_01_t8_view.png) |
+
+| Tắt đèn (biển sâu tối đen, chỉ thấy đèn hiệu & FLS) | Phát hiện vết nứt rò khí `D05` có cột bọt khí & cá bơi |
+|---|---|
+| ![Lights Off](docs/screenshots/01_lights_off_01_t2_view.png) | ![Gas Leak Crack D05](docs/screenshots/cv_02_crack_gas_leak_D05.png) |
+
+### Bộ ảnh cặp chuẩn S1–S4 (`jerlov = 0.15, 0.45, 0.75, 0.90` + `particles`) & `SegmentationCamera`
+| Train/Val — Vết nứt 3D (S1–S4 + Mask 1:1) | Test (miền tách biệt) — Vết nứt 3D (S1–S4 + Mask 1:1) |
+|---|---|
+| ![Train Crack S1-S4](docs/screenshots/s1_s4_train_crack_closeup.png) | ![Test Crack S1-S4](docs/screenshots/s1_s4_test_crack_closeup.png) |
+
+| Test-Hard (Đèn chiếu xiên gắt 31° + Jerlov 0.90 + Dòng ngang 0.12 m/s) | Bản đồ độ sâu đồng trục `DepthCamera` (1:1 với RGB & SegCam) |
+|---|---|
+| ![Test Hard Grazing Current](docs/screenshots/s4_test_hard_grazing_current.png) | ![Depth Camera Sample](docs/screenshots/rgbd_depth_camera_sample.png) |
+
+---
+
+## 2. Kết quả kiểm chứng tự hành toàn tuyến 82 m
+
+Chạy tự hành hoàn toàn (`--auto`) trên cảnh [pipeline_inspection.scn](simulation/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/scenarios/pipeline_inspection.scn) (đường ống 82 m uốn chữ S, đoạn vùi cát, đoạn treo free-span 1 m, 16 khuyết tật có đáp án, 4 công trình, 3 đèn hiệu nhấp nháy, 2 phao cáp mềm vật lý `<cable>`, 50 cá/cá đuối/cá mập/bọt khí):
+- **Tiến độ khảo sát:** `80.0 / 82.0 m` (`97.6%`), thời gian `264.8 s`, **0 va chạm**, tự dừng tại `END_OF_PIPE`.
+- **Chấm điểm bởi** [tools/evaluate_inspection.py](tools/evaluate_inspection.py) ở ngưỡng khớp 3D NED `0.50 m`:
+
+| Loại khuyết tật | Ground Truth | Phát hiện | TP | FP | FN | Precision | Recall | F1-Score | Sai số 3D TB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `crack` (nứt) | 5 | 9 | 4 | 5 | 1 | 44.4% | 80.0% | 57.1% | `0.034 m` |
+| `corrosion` (ăn mòn/gỉ) | 6 | 7 | 6 | 1 | 0 | 85.7% | 100.0% | 92.3% | `0.046 m` |
+| `wear` (mòn kim loại) | 5 | 8 | 5 | 3 | 0 | 62.5% | 100.0% | 76.9% | `0.137 m` |
+| **TỔNG THỂ (đúng cả lớp)** | **16** | **24** | **15** | **9** | **1** | **62.5%** | **93.8%** | **75.0%** | **`0.073 m` (7.3 cm)** |
+
+---
+
+## 3. Bộ dữ liệu cặp chuẩn S1–S4 (Train/Val & Test tách biệt hoàn toàn)
+
+- **Zero Data Leakage:** Hai bộ texture + `normal_map` PBR và mesh 3D khe nứt/ăn mòn sinh hoàn toàn độc lập bởi [tools/generate_dataset_scenes.py](tools/generate_dataset_scenes.py) (`seed=101` cho Train/Val, `seed=202` cho Test).
+- **Đa cảm biến đồng trục 1:1:** `ColorCamera` (`1200×800`) + `SegmentationCamera` (nhãn `0=bg, 1=pipe, 2=crack, 3=corrosion`) + `DepthCamera` (`depth_camera`).
+- **Tập ảnh đã kiểm chứng** (`316` ảnh RGB + `118` mask + nhãn YOLO + COCO Polygon JSON trong [datasets/s1_s4_paired/annotations/](datasets/s1_s4_paired/annotations/)):
+
+| Split | Pose / Frame | Mức độ đục (`jerlov` + `particles=true`) | Tổng ảnh RGB | Mask `SegCam` | COCO Annotations |
+|---|---:|---|---:|---:|---:|
+| `train` | 31 pose | `S1(0.15)`, `S2(0.45)`, `S3(0.75)`, `S4(0.90)` | 124 | 31 | 272 |
+| `val` | 9 pose | `S1(0.15)`, `S2(0.45)`, `S3(0.75)`, `S4(0.90)` | 36 | 9 | 68 |
+| `test` | 26 pose | `S1(0.15)`, `S2(0.45)`, `S3(0.75)`, `S4(0.90)` | 104 | 26 | 200 |
+| `test_hard` | 52 frame động | `S4_hard` (`jerlov=0.90` + đèn xiên gắt 31° + dòng ngang `0.12 m/s`) | 52 | 52 | 99 |
+
+*(Ảnh PNG thô trong `datasets/s1_s4_paired/{train,val,test,test_hard}` được loại khỏi git để repo nhẹ; chạy lại `python3 tools/collect_s1_s4_dataset.py` trên Linux hoặc Windows sẽ tự thu lại trọn bộ.)*
+
+---
+
+## 4. Hướng dẫn cài đặt & chạy nhanh trên Ubuntu Linux
+
+### Cách A — Chạy Standalone Linux (không cần cài ROS 2, đầy đủ phím lái + AUTO + thu S1–S4)
+```bash
+git clone https://github.com/ngcong910/auv_underwater_pipeline_inspection.git
+cd auv_underwater_pipeline_inspection/simulation
+chmod +x *.sh
+./install_ros2_deps.sh
+./build_standalone_linux.sh
+
+# Mở cảnh biển sâu 82 m (bấm M để tự hành, 1/2/3/4 đổi Jerlov 0.15-0.90, P xem SegmentationCamera):
+./run_standalone_linux.sh inspection high --seg-pip
+
+# Hoặc mở kịch bản Test Khó (đèn xiên gắt 31° + Jerlov 0.90 + dòng chảy ngang):
+./run_standalone_linux.sh test_hard high --seg-pip
+
+# Thu toàn bộ bộ dữ liệu cặp chuẩn S1-S4 + xuất COCO & MarinaPipe:
+python3 ../tools/collect_s1_s4_dataset.py --quality high --only all
+python3 ../tools/export_coco_and_marinapipe.py
+```
+
+### Cách B — Chạy cùng ROS 2 (`stonefish_ros2` + `mola_auv_control`)
+```bash
+cd auv_underwater_pipeline_inspection/simulation
+INSTALL_ROS2=1 ./install_ros2_deps.sh   # bỏ qua nếu máy đã có ROS 2
+./build_native.sh
+
+# Terminal 1: chạy mô phỏng (publish /mola_auv/camera, /mola_auv/segmentation, /mola_auv/depth, /mola_auv/fls)
+./run_mola.sh inspection high           # hoặc: trainval | test | test_hard | pipeline | ocean
+
+# Terminal 2: điều khiển bàn phím W/A/S/D trên ROS 2
+./drive_keyboard.sh
+```
+
+### Phím điều khiển trong trình mô phỏng Standalone
+| Phím | Chức năng |
+|---|---|
+| `W/S`, `A/D`, `Q/E`, `R/F` | Tiến/lùi, quay, trượt ngang, nổi/lặn (6-DOF NED) |
+| `M` | Chuyển **MANUAL ↔ AUTO** (tự bám ống + phát hiện khuyết tật) |
+| `1 / 2 / 3 / 4` | Đổi nóng độ đục **Jerlov `0.15 / 0.45 / 0.75 / 0.90`** |
+| `5` | Bật/tắt mặt trời sáng để quan sát toàn cảnh 3D |
+| `L` · `I / K` | Bật/tắt đèn spotlight · Nghiêng servo đèn |
+| `P` · `O` · `V` · `N` | Đổi PiP `SegCam ↔ FLS` · Ẩn/hiện PiP · Camera theo robot · Chụp ảnh GPU |
+
+---
+
+## 5. Cấu trúc chính
+- `simulation/mola_standalone/` — Ứng dụng C++17 đa nền tảng (Linux + Windows): điều khiển 6-DOF, tự hành CV, phát hiện khuyết tật 3D, thu cặp S1–S4 + `SegmentationCamera` + `DepthCamera`
+- `simulation/mbari_vehicles_sim/.../mola_auv_sim/scenarios/` — Toàn bộ cảnh `.scn` gốc (giữ nguyên) + các cảnh mới (`pipeline_inspection`, `dataset_trainval`, `dataset_test`, `dataset_test_hard`)
+- `simulation/mbari_vehicles_sim/.../mola_auv_control/` — Các node ROS 2 Python (`thruster_allocation.py`, `keyboard_teleop.py`, `ros2_seg_collector.py`)
+- `tools/` — Sinh địa hình/mesh/texture theo seed (`generate_assets.py`, `generate_dataset_scenes.py`), thu dữ liệu S1–S4 (`collect_s1_s4_dataset.py`), xuất COCO/MarinaPipe (`export_coco_and_marinapipe.py`), chấm điểm (`evaluate_inspection.py`)
+- `.github/workflows/build_linux.yml` — GitHub Actions tự động biên dịch kiểm chứng Stonefish 1.6 + `mola_pipeline_sim` trên Ubuntu 24.04
