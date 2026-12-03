@@ -1,0 +1,55 @@
+name: Build Linux Stonefish & MOLA Standalone
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ubuntu:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake ninja-build pkg-config \
+            libglm-dev libsdl2-dev libfreetype6-dev libgl-dev \
+            python3 python3-numpy python3-pil python3-yaml python3-scipy
+
+      - name: Build & install Stonefish 1.6 library (Linux)
+        run: |
+          cmake -S simulation -B simulation/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_TESTS=OFF \
+            -DCMAKE_INSTALL_PREFIX="$PWD/simulation/install" \
+            -DCMAKE_CXX_FLAGS="-include algorithm"
+          cmake --build simulation/build -j "$(nproc)"
+          cmake --install simulation/build
+
+      - name: Build MOLA standalone simulator (Linux ELF)
+        run: |
+          cmake -S simulation/mola_standalone -B simulation/mola_standalone/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$PWD/simulation/install"
+          cmake --build simulation/mola_standalone/build -j "$(nproc)"
+          file simulation/mola_standalone/build/mola_pipeline_sim
+          ldd simulation/mola_standalone/build/mola_pipeline_sim
+
+      - name: Verify Python tools syntax
+        run: |
+          python3 -m py_compile tools/generate_assets.py tools/generate_dataset_scenes.py tools/collect_s1_s4_dataset.py tools/evaluate_inspection.py
+
+      - name: Upload Linux standalone binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mola-pipeline-sim-ubuntu2404
+          path: |
+            simulation/mola_standalone/build/mola_pipeline_sim
+            simulation/install/lib/libStonefish.so*
+            simulation/install/share/Stonefish/shaders/

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Launch standalone Linux MOLA simulator (identical CLI/hotkeys/dataset collector to Windows Native)
+SIM_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SIM_ROOT/.." && pwd)"
+PKG_DIR="$SIM_ROOT/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim"
+BIN="$SIM_ROOT/mola_standalone/build/mola_pipeline_sim"
+
+if [ ! -x "$BIN" ]; then
+    echo "Binary not found: $BIN" >&2
+    echo "Run ./simulation/build_standalone_linux.sh first." >&2
+    exit 1
+fi
+
+SCENE="${1:-inspection}"
+QUALITY="${2:-high}"
+shift $(($# >= 2 ? 2 : $#)) || true
+
+case "$SCENE" in
+    inspection) SCN_PATH="$PKG_DIR/scenarios/pipeline_inspection.scn" ;;
+    trainval)   SCN_PATH="$PKG_DIR/scenarios/dataset_trainval.scn" ;;
+    test)       SCN_PATH="$PKG_DIR/scenarios/dataset_test.scn" ;;
+    test_hard)  SCN_PATH="$PKG_DIR/scenarios/dataset_test_hard.scn" ;;
+    pipeline)   SCN_PATH="$PKG_DIR/scenarios/pipeline.scn" ;;
+    ocean)      SCN_PATH="$PKG_DIR/scenarios/ocean.scn" ;;
+    *)
+        if [ -f "$SCENE" ]; then SCN_PATH="$SCENE"
+        else SCN_PATH="$PKG_DIR/scenarios/$SCENE.scn"
+        fi
+        ;;
+esac
+
+EXTRA_ARGS=("$@")
+JOINED=" ${EXTRA_ARGS[*]:-} "
+WP_FILE=""
+case "$SCENE" in
+    inspection) WP_FILE="$REPO_ROOT/config/pipeline_waypoints.csv" ;;
+    trainval)   WP_FILE="$REPO_ROOT/config/dataset_trainval_waypoints.csv" ;;
+    test|test_hard) WP_FILE="$REPO_ROOT/config/dataset_test_waypoints.csv" ;;
+esac
+if [ -n "$WP_FILE" ] && [ -f "$WP_FILE" ] && [[ "$JOINED" != *" --waypoints "* ]]; then
+    EXTRA_ARGS+=("--waypoints" "$WP_FILE")
+fi
+if [ "$SCENE" = "inspection" ] && [[ "$JOINED" != *" --report-dir "* ]]; then
+    EXTRA_ARGS+=("--report-dir" "$REPO_ROOT/reports")
+fi
+
+if [ "${USE_PRIME:-0}" = "1" ]; then
+    export __NV_PRIME_RENDER_OFFLOAD=1
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+fi
+export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-x11}"
+export LD_LIBRARY_PATH="$SIM_ROOT/install/lib:${LD_LIBRARY_PATH:-}"
+
+exec "$BIN" "$PKG_DIR" "$SCN_PATH" "$QUALITY" "${EXTRA_ARGS[@]}"

@@ -28,6 +28,8 @@ setup(
             'mola_auv_joint_states = mola_auv_control.mola_auv_joint_states:main',
             'mola_auv_joint_states_simple = mola_auv_control.mola_auv_joint_states_simple:main',
             'mola_auv_joy_teleop = mola_auv_control.mola_auv_joy_teleop:main',
+            'mola_auv_keyboard_teleop = mola_auv_control.keyboard_teleop:main',
+            'mola_auv_ros2_collector = mola_auv_control.ros2_seg_collector:main',
         ],
     },
 )
