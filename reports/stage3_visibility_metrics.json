@@ -1,0 +1,76 @@
+{
+  "matrix": [
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_off\\m3\\images\\S1_j15\\matrix_pose.png",
+      "jerlov": 0.15,
+      "lights_on": false,
+      "mean_brightness_0_255": 3.64,
+      "max_visible_pipe_m": 0.0,
+      "preset": "clear",
+      "particles": "low"
+    },
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_on\\m3\\images\\S1_j15\\matrix_pose.png",
+      "jerlov": 0.15,
+      "lights_on": true,
+      "mean_brightness_0_255": 32.44,
+      "max_visible_pipe_m": 4.9,
+      "preset": "clear",
+      "particles": "low"
+    },
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_off\\m3\\images\\S2_j45\\matrix_pose.png",
+      "jerlov": 0.45,
+      "lights_on": false,
+      "mean_brightness_0_255": 0.0,
+      "max_visible_pipe_m": 0.0,
+      "preset": "moderate",
+      "particles": "med"
+    },
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_on\\m3\\images\\S2_j45\\matrix_pose.png",
+      "jerlov": 0.45,
+      "lights_on": true,
+      "mean_brightness_0_255": 34.19,
+      "max_visible_pipe_m": 3.76,
+      "preset": "moderate",
+      "particles": "med"
+    },
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_off\\m3\\images\\S3_j78\\matrix_pose.png",
+      "jerlov": 0.78,
+      "lights_on": false,
+      "mean_brightness_0_255": 0.46,
+      "max_visible_pipe_m": 0.0,
+      "preset": "heavy",
+      "particles": "high"
+    },
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_on\\m3\\images\\S3_j78\\matrix_pose.png",
+      "jerlov": 0.78,
+      "lights_on": true,
+      "mean_brightness_0_255": 39.71,
+      "max_visible_pipe_m": 2.0,
+      "preset": "heavy",
+      "particles": "high"
+    },
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_off\\m3\\images\\S4_j96\\matrix_pose.png",
+      "jerlov": 0.96,
+      "lights_on": false,
+      "mean_brightness_0_255": 0.71,
+      "max_visible_pipe_m": 0.0,
+      "preset": "storm",
+      "particles": "storm"
+    },
+    {
+      "image": "C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage3_matrix_on\\m3\\images\\S4_j96\\matrix_pose.png",
+      "jerlov": 0.96,
+      "lights_on": true,
+      "mean_brightness_0_255": 54.42,
+      "max_visible_pipe_m": 1.37,
+      "preset": "storm",
+      "particles": "storm"
+    }
+  ]
+}

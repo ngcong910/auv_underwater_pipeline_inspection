@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<scenario>
+    <looks>
+        <look name="net_pipe_main" gray="1.0" roughness="0.50" metalness="0.22"
+              texture="network/texture/pipe_main_albedo.png"
+              normal_map="network/texture/pipe_main_normal.png"/>
+        <look name="net_pipe_branch" gray="1.0" roughness="0.48" metalness="0.26"
+              texture="network/texture/pipe_branch_albedo.png"
+              normal_map="network/texture/pipe_branch_normal.png"/>
+        <look name="net_steel_forged" gray="1.0" roughness="0.38" metalness="0.82"
+              texture="network/texture/steel_forged_albedo.png"
+              normal_map="network/texture/steel_forged_normal.png"/>
+        <look name="net_spall_rebar" gray="1.0" roughness="0.82" metalness="0.35"
+              texture="network/texture/spall_rebar_albedo.png"
+              normal_map="network/texture/spall_rebar_normal.png"/>
+        <look name="net_rope_green" gray="1.0" roughness="0.88" metalness="0.0"
+              texture="network/texture/net_rope_albedo.png"/>
+        <look name="net_barnacles" gray="1.0" roughness="0.90" metalness="0.0"
+              texture="network/texture/barnacle_albedo.png"
+              normal_map="network/texture/barnacle_normal.png"/>
+        <look name="net_rubber_dark" gray="1.0" roughness="0.92" metalness="0.02"
+              texture="network/texture/rubber_dark_albedo.png"/>
+    </looks>
+</scenario>

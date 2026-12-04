@@ -1,0 +1,29 @@
+{
+  "collision_test": {
+    "started": true,
+    "completed": true,
+    "fish_mass_kg": 15.0,
+    "target_rel_speed_mps": 2.05,
+    "mola_augmented_mass_kg": 113.9328,
+    "impulse_Ns": 39.6978,
+    "predicted_dv_momentum_mps": 0.4102,
+    "measured_dv_mps": 0.3484,
+    "theory_rel_error_pct": 15.0604,
+    "max_roll_deg": 4.0909,
+    "max_yaw_deg": 0.8162,
+    "max_displacement_m": 0.1099,
+    "recovery_time_s": 1.68
+  },
+  "fps_samples": [
+    107,
+    129,
+    129,
+    121,
+    131,
+    121,
+    131,
+    123
+  ],
+  "avg_fps": 124.0,
+  "boids_summary": "[FISH] Boids avg=0.188 ms/step | collisions=0 | csv=C:\\Users\\admin\\OneDrive\\Documents\\Desktop\\project1\\auv_underwater_pipeline_inspection\\reports\\stage4_auto_bench/collisions_20261204_023558.csv"
+}

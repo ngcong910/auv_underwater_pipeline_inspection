@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MOLA Pipeline v2 Per-Image Label Schema",
+  "type": "object",
+  "required": [
+    "image", "width", "height", "source", "scene", "seed", "review",
+    "camera", "environment", "pipes", "defects", "distractors", "others"
+  ],
+  "properties": {
+    "image": { "type": "string", "minLength": 1 },
+    "width": { "type": "integer", "minimum": 16 },
+    "height": { "type": "integer", "minimum": 16 },
+    "source": { "type": "string", "enum": ["sim", "real", "real_proxy", "imported"] },
+    "scene": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "review": { "type": "string", "enum": ["auto", "auto_unreviewed", "reviewed"] },
+    "camera": {
+      "type": "object",
+      "required": ["position_ned", "rpy_deg", "hfov_deg"],
+      "properties": {
+        "position_ned": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "rpy_deg": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "hfov_deg": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["jerlov", "depth_m", "lights", "sun_elev_deg"],
+      "properties": {
+        "jerlov": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "depth_m": { "type": "number" },
+        "lights": { "type": "string", "enum": ["off", "on_low", "on_med", "on_high"] },
+        "sun_elev_deg": { "type": "number" },
+        "mud_density": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "particles": { "type": "string" }
+      }
+    },
+    "pipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pipe_id", "diameter_m", "bbox", "segmentation",
+          "centerline", "edges", "diameter_px", "orientation_deg",
+          "chainage_m", "distance_m", "visible_ratio"
+        ],
+        "properties": {
+          "pipe_id": { "type": "string" },
+          "diameter_m": { "type": "number", "exclusiveMinimum": 0 },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "segmentation": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": { "type": "array", "items": { "type": "number" }, "minItems": 6 }
+              },
+              {
+                "type": "object",
+                "required": ["counts", "size"],
+                "properties": {
+                  "counts": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+                  "size": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+                }
+              }
+            ]
+          },
+          "centerline": {
+            "type": "array",
+            "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          },
+          "edges": {
+            "type": "object",
+            "required": ["top", "bottom"],
+            "properties": {
+              "top": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+              "bottom": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } }
+            }
+          },
+          "diameter_px": { "type": "number", "minimum": 0 },
+          "orientation_deg": { "type": "number" },
+          "chainage_m": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "distance_m": { "type": "number", "minimum": 0 },
+          "visible_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "defect_id", "type", "subtype", "severity",
+          "pipe_id", "chainage_m", "clock_position",
+          "bbox", "segmentation", "length_m", "width_m",
+          "occluded_ratio", "position_ned"
+        ],
+        "properties": {
+          "defect_id": { "type": "string", "minLength": 1 },
+          "type": {
+            "type": "string",
+            "enum": ["crack", "corrosion", "mechanical", "coating", "joint_anode", "leak", "biofouling", "combined"]
+          },
+          "subtype": { "type": "string" },
+          "severity": { "type": "string", "enum": ["minor", "moderate", "severe"] },
+          "pipe_id": { "type": "string" },
+          "chainage_m": { "type": "number" },
+          "clock_position": { "type": "string" },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "segmentation": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": { "type": "array", "items": { "type": "number" }, "minItems": 6 }
+              },
+              {
+                "type": "object",
+                "required": ["counts", "size"],
+                "properties": {
+                  "counts": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+                  "size": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+                }
+              }
+            ]
+          },
+          "length_m": { "type": "number", "minimum": 0 },
+          "width_m": { "type": "number", "minimum": 0 },
+          "occluded_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "position_ned": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "tiny": { "type": "boolean" }
+        }
+      }
+    },
+    "distractors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "bbox"],
+        "properties": {
+          "type": { "type": "string" },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+        }
+      }
+    },
+    "others": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "bbox"],
+        "properties": {
+          "type": { "type": "string" },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+        }
+      }
+    }
+  }
+}

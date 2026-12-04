@@ -13,11 +13,13 @@ if [ ! -x "$BIN" ]; then
     exit 1
 fi
 
-SCENE="${1:-inspection}"
+SCENE="${1:-network}"
 QUALITY="${2:-high}"
 shift $(($# >= 2 ? 2 : $#)) || true
 
 case "$SCENE" in
+    network)    SCN_PATH="$PKG_DIR/scenarios/pipeline_network.scn" ;;
+    gallery)    SCN_PATH="$PKG_DIR/scenarios/defect_gallery.scn" ;;
     inspection) SCN_PATH="$PKG_DIR/scenarios/pipeline_inspection.scn" ;;
     trainval)   SCN_PATH="$PKG_DIR/scenarios/dataset_trainval.scn" ;;
     test)       SCN_PATH="$PKG_DIR/scenarios/dataset_test.scn" ;;
@@ -35,6 +37,7 @@ EXTRA_ARGS=("$@")
 JOINED=" ${EXTRA_ARGS[*]:-} "
 WP_FILE=""
 case "$SCENE" in
+    network)    WP_FILE="$REPO_ROOT/config/network_waypoints.csv" ;;
     inspection) WP_FILE="$REPO_ROOT/config/pipeline_waypoints.csv" ;;
     trainval)   WP_FILE="$REPO_ROOT/config/dataset_trainval_waypoints.csv" ;;
     test|test_hard) WP_FILE="$REPO_ROOT/config/dataset_test_waypoints.csv" ;;
@@ -42,8 +45,14 @@ esac
 if [ -n "$WP_FILE" ] && [ -f "$WP_FILE" ] && [[ "$JOINED" != *" --waypoints "* ]]; then
     EXTRA_ARGS+=("--waypoints" "$WP_FILE")
 fi
-if [ "$SCENE" = "inspection" ] && [[ "$JOINED" != *" --report-dir "* ]]; then
+if [ "$SCENE" = "network" ] && [[ "$JOINED" != *" --turbidity-zones "* ]] && [ -f "$REPO_ROOT/config/turbidity_zones.json" ]; then
+    EXTRA_ARGS+=("--turbidity-zones" "$REPO_ROOT/config/turbidity_zones.json")
+fi
+if { [ "$SCENE" = "inspection" ] || [ "$SCENE" = "network" ]; } && [[ "$JOINED" != *" --report-dir "* ]]; then
     EXTRA_ARGS+=("--report-dir" "$REPO_ROOT/reports")
+fi
+if [ "$SCENE" = "gallery" ] && [[ "$JOINED" != *" --free-cam "* ]]; then
+    EXTRA_ARGS+=("--free-cam")
 fi
 
 if [ "${USE_PRIME:-0}" = "1" ]; then

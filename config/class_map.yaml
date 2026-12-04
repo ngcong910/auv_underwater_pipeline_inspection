@@ -1,0 +1,92 @@
+# External Dataset Label Mapping Rules -> Canonical MOLA Classes (Stage 5B)
+# Any unmapped label is dropped and logged in BAO_CAO_NHAP.md (never guessed).
+version: 1
+canonical_classes:
+  - pipe
+  - crack
+  - corrosion
+  - mechanical
+  - coating
+  - joint_anode
+  - leak
+  - biofouling
+  - combined
+
+mappings:
+  # Pipe body
+  pipe: pipe
+  pipeline: pipe
+  subsea_pipe: pipe
+  cable: pipe
+  conduit: pipe
+
+  # Cracks
+  crack: crack
+  cracks: crack
+  fissure: crack
+  fracture: crack
+  pavement_crack: crack
+  concrete_crack: crack
+  crazing: crack
+  weld_crack: crack
+  hairline_crack: crack
+
+  # Corrosion / rust / pitting
+  corrosion: corrosion
+  rust: corrosion
+  pitting: corrosion
+  oxidation: corrosion
+  pitted_surface: corrosion
+  red_rust: corrosion
+  heavy_rust: corrosion
+
+  # Mechanical wear / scratches / dents
+  mechanical: mechanical
+  wear: mechanical
+  dent: mechanical
+  scratch: mechanical
+  scratches: mechanical
+  gouge: mechanical
+  abrasion: mechanical
+  rolled-in_scale: coating
+  inclusion: mechanical
+  patches: coating
+
+  # Coating damage
+  coating: coating
+  spalling: coating
+  peeling: coating
+  delamination: coating
+  blister: coating
+  concrete_spall: coating
+  coating_damage: coating
+
+  # Joints / anodes / fasteners
+  joint_anode: joint_anode
+  anode: joint_anode
+  sacrificial_anode: joint_anode
+  flange: joint_anode
+  missing_bolt: joint_anode
+  bolt_defect: joint_anode
+  clamp_broken: joint_anode
+
+  # Leaks
+  leak: leak
+  gas_leak: leak
+  bubble_plume: leak
+  oil_leak: leak
+  oil_spill: leak
+
+  # Biofouling / marine growth / debris
+  biofouling: biofouling
+  barnacle: biofouling
+  barnacles: biofouling
+  algae: biofouling
+  fouling: biofouling
+  marine_growth: biofouling
+  net: biofouling
+  fishing_net: biofouling
+
+  # Combined
+  combined: combined
+  multi_defect: combined

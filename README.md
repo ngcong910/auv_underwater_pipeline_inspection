@@ -8,6 +8,19 @@ Dự án mô phỏng tàu lặn tự hành **MOLA AUV** kiểm tra đường ố
 
 ## 1. Hình ảnh kiểm chứng thực tế
 
+### Nâng cấp Đợt 2: Mạng đường ống 292.7 m, 1.200 khuyết tật, 4 mức độ đục + bão bùn & 264 cá va chạm vật lý
+| Mạng ống 292.7 m (ngã T/Y, song song, cầu vượt) | 8 nhóm / 24 tình huống khuyết tật (360 mạng + 1.200 gallery) |
+|---|---|
+| ![Network 3D Overview](docs/screenshots/stage1_aerial_overview_3d.png) | ![Defect Types Grid](docs/screenshots/stage2_defect_types_grid.png) |
+
+| Ma trận độ đục (Trong → Đục vừa → Đục nặng → Bão bùn) | Đàn 264 cá (5 loài) hướng sáng + va chạm vật lý thật |
+|---|---|
+| ![Turbidity Matrix](docs/screenshots/stage3_turbidity_8matrix.png) | ![Fish Swarm](docs/screenshots/stage4_fish_light_swarm.png) |
+
+| Chế độ Camera Bay Tự Do (`V` + `WASD`/`Space`/`Shift` + Kéo chuột) + Mini-Map 2D | Bản đồ 2D toàn tuyến mạng đường ống 292.71 m |
+|---|---|
+| ![Free Cam HUD](docs/screenshots/freecam_smoke_01_t4_view.png) | ![Network Topdown Map](docs/screenshots/stage1_network_topdown_map.png) |
+
 ### Toàn cảnh biển sâu 82 m & Tự hành bám ống + PiP Camera/FLS
 | Toàn cảnh tuyến ống 82 m (ánh sáng cao) | Biển sâu tối đục + Đèn Spotlight + PiP Cam/FLS |
 |---|---|
@@ -62,24 +75,28 @@ Chạy tự hành hoàn toàn (`--auto`) trên cảnh [pipeline_inspection.scn](
 
 ## 4. Hướng dẫn cài đặt & chạy nhanh trên Ubuntu Linux
 
-### Cách A — Chạy Standalone Linux (không cần cài ROS 2, đầy đủ phím lái + AUTO + thu S1–S4)
+### Cách A — Chạy Standalone Linux (không cần cài ROS 2, có đầy đủ mạng 292.7 m, 264 cá, Camera Bay Tự Do & AUTO)
 ```bash
 git clone https://github.com/ngcong910/auv_underwater_pipeline_inspection.git
 cd auv_underwater_pipeline_inspection/simulation
 chmod +x *.sh
 ./install_ros2_deps.sh
-./build_standalone_linux.sh
+./build_standalone_linux.sh     # Tự build Stonefish 1.6 + mola_pipeline_sim + tự sinh mesh/texture Đợt 2
 
-# Mở cảnh biển sâu 82 m (bấm M để tự hành, 1/2/3/4 đổi Jerlov 0.15-0.90, P xem SegmentationCamera):
+# 1) Mở mạng đường ống 292.7 m (mặc định MANUAL 6-DOF; bấm V để bay camera tự do, M để bật AUTO):
+./run_standalone_linux.sh network high
+
+# 2) Mở mạng đường ống 292.7 m ở chế độ Tự hành + Camera bay tự do quan sát:
+./run_standalone_linux.sh network high --auto --free-cam --speed 0.75
+
+# 3) Mở phòng trưng bày 1.200 khuyết tật (bay tự do WASD):
+./run_standalone_linux.sh gallery high --free-cam
+
+# 4) Mở cảnh tuyến ống đơn 82 m (bản gốc Đợt 1):
 ./run_standalone_linux.sh inspection high --seg-pip
-
-# Hoặc mở kịch bản Test Khó (đèn xiên gắt 31° + Jerlov 0.90 + dòng chảy ngang):
-./run_standalone_linux.sh test_hard high --seg-pip
-
-# Thu toàn bộ bộ dữ liệu cặp chuẩn S1-S4 + xuất COCO & MarinaPipe:
-python3 ../tools/collect_s1_s4_dataset.py --quality high --only all
-python3 ../tools/export_coco_and_marinapipe.py
 ```
+
+> **Lưu ý về ONNX AI trên Linux:** `build_standalone_linux.sh` tự biên dịch sạch ngay cả khi máy chưa cài ONNX Runtime C++ SDK (tự fallback sang Classic CV). Nếu muốn bật AI ONNX (`--detector ai --pipe-tracker ai`), tải `onnxruntime-linux-x64` rồi chạy `ONNXRUNTIME_ROOT=/path/to/onnxruntime ./build_standalone_linux.sh`.
 
 ### Cách B — Chạy cùng ROS 2 (`stonefish_ros2` + `mola_auv_control`)
 ```bash
@@ -94,15 +111,18 @@ INSTALL_ROS2=1 ./install_ros2_deps.sh   # bỏ qua nếu máy đã có ROS 2
 ./drive_keyboard.sh
 ```
 
-### Phím điều khiển trong trình mô phỏng Standalone
+### Phím điều khiển trong trình mô phỏng Standalone (Linux & Windows)
 | Phím | Chức năng |
 |---|---|
-| `W/S`, `A/D`, `Q/E`, `R/F` | Tiến/lùi, quay, trượt ngang, nổi/lặn (6-DOF NED) |
-| `M` | Chuyển **MANUAL ↔ AUTO** (tự bám ống + phát hiện khuyết tật) |
-| `1 / 2 / 3 / 4` | Đổi nóng độ đục **Jerlov `0.15 / 0.45 / 0.75 / 0.90`** |
-| `5` | Bật/tắt mặt trời sáng để quan sát toàn cảnh 3D |
-| `L` · `I / K` | Bật/tắt đèn spotlight · Nghiêng servo đèn |
-| `P` · `O` · `V` · `N` | Đổi PiP `SegCam ↔ FLS` · Ẩn/hiện PiP · Camera theo robot · Chụp ảnh GPU |
+| `V` | Chuyển đổi **Camera BÁM ROBOT ↔ BAY TỰ DO** |
+| **Khi BÁM ROBOT (`MANUAL`)**: `W/S`, `A/D`, `Q/E`, `R/F` | Lái AUV 6-DOF: tiến/lùi, xoay trái/phải, trượt ngang, lặn/nổi |
+| **Khi BAY TỰ DO (`V` / `--free-cam`)**: `W/A/S/D` (hoặc mũi tên) | Bay camera 60 FPS tới/lui/trái/phải theo hướng nhìn |
+| **Khi BAY TỰ DO**: `Space`/`R`/`E` · `F`/`C`/`Q` · `Shift` | Bay lên · Bay xuống · Giữ `Shift` bay nhanh x3.5 |
+| **Chuột** | Kéo **chuột trái** hoặc **chuột phải** xoay góc nhìn · Cuộn chuột zoom |
+| `M` · `J` | Chuyển **MANUAL ↔ AUTO** · Chuyển bộ phát hiện **Classic ↔ AI-ONNX ↔ Both** |
+| `1 / 2 / 3 / 4` · `5` | Đổi độ đục (**Trong / Đục vừa / Đục nặng / Bão bùn**) · Bật/tắt mặt trời sáng |
+| `L` · `B` · `I / K` | Bật/tắt đèn spotlight · Đổi mức sáng · Nghiêng servo đèn |
+| `P` · `O` · `N` · `Esc` | Đổi PiP `SegCam ↔ FLS` · Ẩn/hiện PiP · Chụp ảnh GPU · Thoát |
 
 ---
 

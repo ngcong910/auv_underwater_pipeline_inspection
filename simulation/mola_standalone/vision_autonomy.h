@@ -47,6 +47,7 @@ struct FlsTrackResult
     double confidence = 0.0;
     double bearingRad = 0.0;      // + = target to starboard (right)
     double rangeM = 0.0;
+    double minObsM = 99.0;        // closest strong FLS return in [0.25 .. 1.8] m for VFH obstacle avoidance
 };
 
 struct RawDetection
@@ -650,6 +651,28 @@ public:
             out.bearingRad = frac * (hfovDeg * M_PI / 180.0);
             out.rangeM = 4.0;
         }
+        // Scan close-range bins [0.25..1.8] m for VFH obstacle / fish school avoidance impulse
+        int ob0 = std::clamp(int((0.25 - rMin) / std::max(0.1, rMax - rMin) * bins), 0, bins - 2);
+        int ob1 = std::clamp(int((1.80 - rMin) / std::max(0.1, rMax - rMin) * bins), ob0 + 1, bins - 1);
+        for (int r = ob0; r <= ob1; ++r)
+        {
+            int hits = 0;
+            double sumBear = 0.0;
+            for (int c = col0; c < col1; ++c)
+            {
+                if (data[r * beams + c] > 145)
+                {
+                    ++hits;
+                    sumBear += ((double(c) / double(beams - 1)) - 0.5) * (hfovDeg * M_PI / 180.0);
+                }
+            }
+            if (hits >= 3)
+            {
+                out.minObsM = rMin + (double(r) / double(bins)) * std::max(0.1, rMax - rMin);
+                if (!out.valid) out.bearingRad = sumBear / hits;
+                break;
+            }
+        }
         return out;
     }
 
@@ -742,14 +765,16 @@ public:
     {
         if (!rgb || w <= 0 || h <= 0) return false;
         std::vector<uint8_t> img(rgb, rgb + size_t(w) * h * 3);
-        const int ds = (track.dw > 0) ? (w / track.dw) : 4;
-        if (track.valid)
+        const double sx = (track.dw > 0) ? (double(w) / double(track.dw)) : 4.0;
+        const double sy = (track.dh > 0) ? (double(h) / double(track.dh)) : 4.0;
+        if (track.valid && !track.rowValid.empty() && int(track.rowLeft.size()) >= track.dh && int(track.rowRight.size()) >= track.dh)
         {
             int prevY = -1, prevL = 0, prevR = 0, prevC = 0;
-            for (int y = 0; y < track.dh; y += 3)
+            for (int y = 0; y < track.dh && y < int(track.rowValid.size()); y += 3)
             {
                 if (!track.rowValid[y]) continue;
-                int fy = y * ds, fl = track.rowLeft[y] * ds, fr = track.rowRight[y] * ds, fc = (fl + fr) / 2;
+                int fy = int(std::round(y * sy)), fl = int(std::round(track.rowLeft[y] * sx)),
+                    fr = int(std::round(track.rowRight[y] * sx)), fc = (fl + fr) / 2;
                 if (prevY >= 0)
                 {
                     DrawLine(img, w, h, prevL, prevY, fl, fy, 40, 235, 90, 2);
@@ -758,6 +783,9 @@ public:
                 }
                 prevY = fy; prevL = fl; prevR = fr; prevC = fc;
             }
+        }
+        if (track.valid)
+        {
             char hdr[96];
             std::snprintf(hdr, sizeof hdr, "PIPE LOCK %.0f%%  OFF %.2f  ANG %.0f",
                           track.confidence * 100.0, track.centerNorm, track.angleRad * 180.0 / M_PI);
@@ -767,9 +795,14 @@ public:
         for (const auto& d : dets)
         {
             uint8_t r = 255, g = 180, b = 40;
-            if (d.type == "crack")     { r = 255; g = 55;  b = 55;  }
-            if (d.type == "corrosion") { r = 255; g = 145; b = 30;  }
-            if (d.type == "wear")      { r = 60;  g = 225; b = 255; }
+            if (d.type == "crack")            { r = 255; g = 55;  b = 55;  }
+            else if (d.type == "corrosion")   { r = 255; g = 145; b = 30;  }
+            else if (d.type == "wear" || d.type == "mechanical") { r = 60; g = 225; b = 255; }
+            else if (d.type == "coating")     { r = 255; g = 215; b = 50;  }
+            else if (d.type == "joint_anode") { r = 180; g = 120; b = 255; }
+            else if (d.type == "leak")        { r = 255; g = 60;  b = 210; }
+            else if (d.type == "biofouling")  { r = 80;  g = 245; b = 120; }
+            else if (d.type == "combined")    { r = 255; g = 90;  b = 140; }
             DrawRect(img, w, h, d.x0, d.y0, d.x1, d.y1, r, g, b, 3);
             char lbl[64];
             std::snprintf(lbl, sizeof lbl, "%s %.0f%%", d.type.c_str(), d.conf * 100.0);

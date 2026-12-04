@@ -43,7 +43,7 @@ jobs:
 
       - name: Verify Python tools syntax
         run: |
-          python3 -m py_compile tools/generate_assets.py tools/generate_dataset_scenes.py tools/collect_s1_s4_dataset.py tools/evaluate_inspection.py
+          python3 -m py_compile tools/generate_assets.py tools/generate_dataset_scenes.py tools/collect_s1_s4_dataset.py tools/evaluate_inspection.py tools/gen_pipeline_network.py tools/gen_defects.py tools/gen_fish_assets.py tools/validate_labels.py tools/import_dataset.py tools/render_html_report.py
 
       - name: Upload Linux standalone binary artifact
         uses: actions/upload-artifact@v4

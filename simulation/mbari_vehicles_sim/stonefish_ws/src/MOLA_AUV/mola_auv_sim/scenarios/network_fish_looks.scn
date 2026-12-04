@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<scenario>
+    <looks>
+        <look name="look_fish_anchovy" gray="1.0" roughness="0.35" metalness="0.35" texture="fish_v2/texture/anchovy_albedo.png" normal_map="fish_v2/texture/fish_v2_normal.png"/>
+        <look name="look_fish_snapper" gray="1.0" roughness="0.35" metalness="0.08" texture="fish_v2/texture/snapper_albedo.png" normal_map="fish_v2/texture/fish_v2_normal.png"/>
+        <look name="look_fish_grouper" gray="1.0" roughness="0.35" metalness="0.08" texture="fish_v2/texture/grouper_albedo.png" normal_map="fish_v2/texture/fish_v2_normal.png"/>
+        <look name="look_fish_flounder" gray="1.0" roughness="0.35" metalness="0.08" texture="fish_v2/texture/flounder_albedo.png" normal_map="fish_v2/texture/fish_v2_normal.png"/>
+        <look name="look_fish_jellyfish" gray="1.0" roughness="0.22" metalness="0.08" texture="fish_v2/texture/jellyfish_albedo.png" normal_map="fish_v2/texture/fish_v2_normal.png"/>
+    </looks>
+</scenario>

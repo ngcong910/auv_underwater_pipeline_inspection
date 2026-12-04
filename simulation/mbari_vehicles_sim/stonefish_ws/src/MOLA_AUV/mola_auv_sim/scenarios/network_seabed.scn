@@ -1,0 +1,937 @@
+<?xml version="1.0"?>
+<scenario>
+    <looks>
+        <look name="NetCoral1" gray="1.0" roughness="0.95" metalness="0.0" texture="corals/texture/corals0.png" normal_map="corals/texture/corals_normal.png"/>
+        <look name="NetCoral2" gray="1.0" roughness="0.95" metalness="0.0" texture="corals/texture/corals1.png" normal_map="corals/texture/corals_normal.png"/>
+        <look name="NetCoralTree" gray="1.0" roughness="0.95" metalness="0.0" texture="corals/texture/coralsTree.png" normal_map="corals/texture/coralsTree_normal.png"/>
+    </looks>
+    <static name="NetworkSeabedTerrain" type="terrain">
+        <height_map filename="network/texture/network_height16.png"/>
+        <dimensions scalex="0.467382" scaley="0.467382" height="3.6295"/>
+        <material name="Silt"/>
+        <look name="seabed_deep" uv_scale="24.0"/>
+        <world_transform xyz="79.6498 9.7953 31.8377" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="Net_PLET_Start" type="model">
+        <physical><mesh filename="network/mesh/plet_manifold.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/plet_manifold.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="0.8005 -0.0344 30.0029" rpy="0.0 0.0 0.02869"/>
+    </static>
+    <light name="Net_Beacon_Start_Green">
+        <specs radius="0.07" illuminance="180.0"/>
+        <color rgb="0.15 1.0 0.35"/>
+        <world_transform xyz="2.0000 0.9000 28.0729" rpy="0 0 0"/>
+    </light>
+    <static name="Net_Manifold_End" type="model">
+        <physical><mesh filename="network/mesh/end_manifold.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/end_manifold.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="158.5918 8.6525 30.0359" rpy="0.0 0.0 -0.10967"/>
+    </static>
+    <light name="Net_Beacon_End_Red">
+        <specs radius="0.08" illuminance="210.0"/>
+        <color rgb="1.0 0.18 0.12"/>
+        <world_transform xyz="159.0888 8.5978 27.1059" rpy="0 0 0"/>
+    </light>
+    <static name="NetMattress_01" type="model">
+        <physical><mesh filename="network/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="11.9959 0.2868 29.9500" rpy="0.0 -0.00000 0.02869"/>
+    </static>
+    <static name="NetMattress_02" type="model">
+        <physical><mesh filename="network/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="23.4130 3.7059 29.9939" rpy="0.0 -0.00439 0.34285"/>
+    </static>
+    <static name="NetMattress_03" type="model">
+        <physical><mesh filename="network/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="45.0637 5.7229 30.0040" rpy="0.0 0.00101 0.00000"/>
+    </static>
+    <static name="NetMattress_04" type="model">
+        <physical><mesh filename="network/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="69.6619 12.2694 30.2256" rpy="0.0 -0.00532 0.00000"/>
+    </static>
+    <static name="NetMattress_05" type="model">
+        <physical><mesh filename="network/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="116.2283 5.6508 30.1700" rpy="0.0 0.00222 0.00000"/>
+    </static>
+    <static name="NetMattress_06" type="model">
+        <physical><mesh filename="network/mesh/mattress.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mattress.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="149.3454 9.6707 30.0245" rpy="0.0 0.00682 -0.10967"/>
+    </static>
+    <static name="NetBurialMound_0_0" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="53.5173 6.7883 29.9645" rpy="0 0 0.4215"/>
+    </static>
+    <static name="NetBurialMound_0_2" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="52.8217 8.3395 29.9645" rpy="0 0 0.4215"/>
+    </static>
+    <static name="NetBurialMound_1_0" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="56.7107 8.2203 30.0068" rpy="0 0 0.4215"/>
+    </static>
+    <static name="NetBurialMound_1_2" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="56.0151 9.7715 30.0068" rpy="0 0 0.4215"/>
+    </static>
+    <static name="NetBurialMound_2_0" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="59.9041 9.6522 30.0492" rpy="0 0 0.4215"/>
+    </static>
+    <static name="NetBurialMound_2_2" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="59.2085 11.2034 30.0492" rpy="0 0 0.4215"/>
+    </static>
+    <static name="NetRock_013" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.54" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.54"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="145.611 5.736 30.180" rpy="-0.008 0.121 0.498"/>
+    </static>
+    <static name="NetRock_014" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.77" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.77"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="90.022 5.043 30.504" rpy="0.054 0.137 2.269"/>
+    </static>
+    <static name="NetRock_015" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.75" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.75"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="69.211 -9.431 31.039" rpy="0.019 0.139 -0.910"/>
+    </static>
+    <static name="NetRock_016" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.17" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.17"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="98.494 -3.006 30.254" rpy="0.099 -0.061 -0.115"/>
+    </static>
+    <static name="NetRock_017" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.98" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.98"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="137.588 17.817 29.953" rpy="0.072 -0.066 2.750"/>
+    </static>
+    <static name="NetRock_018" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.65" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.65"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="109.723 -3.271 29.454" rpy="-0.098 -0.067 -2.750"/>
+    </static>
+    <static name="NetRock_019" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="0.68" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="0.68"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="45.960 0.835 30.891" rpy="0.118 -0.031 0.947"/>
+    </static>
+    <static name="NetRock_020" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.71" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.71"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="72.812 -3.293 30.748" rpy="0.144 -0.075 -0.602"/>
+    </static>
+    <static name="NetRock_021" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.58" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.58"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="36.052 -1.531 30.282" rpy="-0.007 0.051 -1.475"/>
+    </static>
+    <static name="NetRock_022" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.11" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.11"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="12.533 8.335 30.570" rpy="-0.137 0.099 -0.656"/>
+    </static>
+    <static name="NetRock_023" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="1.53" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="1.53"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="136.624 23.841 29.714" rpy="-0.016 0.128 -1.858"/>
+    </static>
+    <static name="NetRock_024" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.99" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.99"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="101.598 -0.324 30.048" rpy="-0.012 -0.149 2.108"/>
+    </static>
+    <static name="NetRock_025" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="0.68" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="0.68"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="4.501 -3.367 29.843" rpy="-0.095 -0.067 -1.265"/>
+    </static>
+    <static name="NetRock_026" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.70" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.70"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="58.110 3.979 30.902" rpy="0.082 0.034 0.590"/>
+    </static>
+    <static name="NetRock_027" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.84" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.84"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="143.127 30.720 30.104" rpy="0.110 -0.101 -1.044"/>
+    </static>
+    <static name="NetRock_028" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="0.78" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="0.78"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="150.339 18.346 30.192" rpy="0.140 0.044 1.027"/>
+    </static>
+    <static name="NetRock_029" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.57" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.57"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="77.622 15.168 30.403" rpy="-0.085 -0.139 1.942"/>
+    </static>
+    <static name="NetRock_030" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.86" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.86"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="109.054 -4.492 29.416" rpy="-0.087 0.122 -1.087"/>
+    </static>
+    <static name="NetRock_031" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="0.60" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="0.60"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="47.848 -1.972 30.430" rpy="0.064 0.016 0.763"/>
+    </static>
+    <static name="NetRock_032" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.77" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.77"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="57.016 -0.447 30.233" rpy="0.003 0.067 -2.143"/>
+    </static>
+    <static name="NetRock_033" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.78" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.78"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="131.699 12.977 30.123" rpy="-0.005 0.010 -1.212"/>
+    </static>
+    <static name="NetRock_034" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.49" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.49"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="149.944 17.588 30.205" rpy="0.080 -0.008 1.127"/>
+    </static>
+    <static name="NetRock_035" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.93" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.93"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="9.691 -7.142 29.777" rpy="0.030 -0.093 -1.324"/>
+    </static>
+    <static name="NetRock_036" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="1.47" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="1.47"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="51.307 0.895 30.884" rpy="0.084 0.025 -0.958"/>
+    </static>
+    <static name="NetRock_037" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="0.70" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="0.70"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="154.483 13.744 30.436" rpy="-0.067 -0.112 -3.069"/>
+    </static>
+    <static name="NetRock_038" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.71" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.71"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="113.588 1.608 30.039" rpy="0.061 0.045 0.685"/>
+    </static>
+    <static name="NetRock_039" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="1.14" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="1.14"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="117.006 2.384 30.111" rpy="-0.113 0.021 1.002"/>
+    </static>
+    <static name="NetRock_040" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.40" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.40"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="64.477 -5.226 30.341" rpy="0.070 0.088 -1.528"/>
+    </static>
+    <static name="NetRock_041" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.98" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.98"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="55.878 -12.746 31.149" rpy="-0.078 -0.065 -2.331"/>
+    </static>
+    <static name="NetRock_042" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="1.28" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="1.28"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="71.892 -10.124 30.845" rpy="-0.074 0.133 -0.876"/>
+    </static>
+    <static name="NetRock_043" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.50" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.50"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="47.585 0.510 31.041" rpy="-0.028 0.088 1.748"/>
+    </static>
+    <static name="NetRock_044" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="1.41" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="1.41"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="49.929 -10.231 30.528" rpy="0.036 0.034 -2.196"/>
+    </static>
+    <static name="NetRock_045" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.99" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.99"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="138.832 21.404 29.799" rpy="0.092 0.046 1.147"/>
+    </static>
+    <static name="NetRock_046" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.54" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.54"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="116.358 -3.817 29.165" rpy="-0.081 0.075 0.120"/>
+    </static>
+    <static name="NetRock_047" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="1.46" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="1.46"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="98.986 10.635 29.809" rpy="0.144 0.009 3.017"/>
+    </static>
+    <static name="NetRock_048" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="1.30" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="1.30"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="65.285 3.668 29.906" rpy="0.011 -0.051 1.111"/>
+    </static>
+    <static name="NetRock_049" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="0.89" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="0.89"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="114.059 -3.732 28.935" rpy="-0.096 0.004 2.880"/>
+    </static>
+    <static name="NetRock_050" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="1.40" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="1.40"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="117.080 1.070 29.785" rpy="0.123 -0.010 0.626"/>
+    </static>
+    <static name="NetRock_051" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.94" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.94"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="133.650 14.769 30.171" rpy="0.142 -0.008 1.308"/>
+    </static>
+    <static name="NetRock_052" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.40" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.40"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="31.847 -3.889 31.115" rpy="-0.073 -0.140 2.199"/>
+    </static>
+    <static name="NetRock_053" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.98" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.98"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="136.310 23.049 29.767" rpy="0.144 0.101 -1.508"/>
+    </static>
+    <static name="NetRock_054" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="1.21" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="1.21"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="104.770 13.191 29.807" rpy="-0.098 -0.100 3.130"/>
+    </static>
+    <static name="NetRock_055" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.45" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.45"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="104.874 -0.997 30.128" rpy="0.088 0.057 -2.987"/>
+    </static>
+    <static name="NetRock_056" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="1.15" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="1.15"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="58.327 -0.937 29.974" rpy="-0.131 0.038 0.778"/>
+    </static>
+    <static name="NetRock_057" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="1.15" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="1.15"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="81.569 8.892 30.512" rpy="-0.149 0.084 -2.353"/>
+    </static>
+    <static name="NetRock_058" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="0.61" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="0.61"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="45.970 -2.346 30.335" rpy="0.005 0.098 -2.078"/>
+    </static>
+    <static name="NetRock_059" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="1.44" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="1.44"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="67.508 19.833 30.016" rpy="-0.102 0.101 -2.843"/>
+    </static>
+    <static name="NetRock_060" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="1.32" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="1.32"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="128.714 16.793 29.922" rpy="0.065 0.135 -0.267"/>
+    </static>
+    <static name="NetRock_061" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.32" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.32"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="131.925 20.539 29.797" rpy="0.138 0.134 1.206"/>
+    </static>
+    <static name="NetRock_062" type="model">
+        <physical><mesh filename="network/mesh/boulder_1.obj" scale="0.95" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_1.obj" scale="0.95"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="71.928 24.085 30.051" rpy="-0.115 -0.044 0.279"/>
+    </static>
+    <static name="NetRock_063" type="model">
+        <physical><mesh filename="network/mesh/boulder_2.obj" scale="0.68" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_2.obj" scale="0.68"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="110.769 10.201 30.159" rpy="-0.049 -0.058 -2.946"/>
+    </static>
+    <static name="NetRock_064" type="model">
+        <physical><mesh filename="network/mesh/boulder_0.obj" scale="1.01" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/boulder_0.obj" scale="1.01"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="rock_basalt"/>
+        <world_transform xyz="109.951 12.749 30.087" rpy="0.134 -0.091 -2.077"/>
+    </static>
+    <static name="NetMud_065" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="1.28" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="1.28"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="55.504 13.209 30.320" rpy="-0.015 -0.045 -3.073"/>
+    </static>
+    <static name="NetMud_066" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.71" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.71"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="110.206 12.417 30.018" rpy="0.014 -0.043 1.093"/>
+    </static>
+    <static name="NetMud_067" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="1.14" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="1.14"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="74.940 0.750 29.739" rpy="-0.012 0.036 -2.005"/>
+    </static>
+    <static name="NetMud_068" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.90" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.90"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="113.540 -2.915 28.952" rpy="-0.051 -0.068 2.747"/>
+    </static>
+    <static name="NetMud_069" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.76" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.76"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="43.090 9.026 30.475" rpy="-0.062 0.135 -2.270"/>
+    </static>
+    <static name="NetMud_070" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.77" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.77"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="85.829 6.783 30.654" rpy="0.123 -0.069 1.360"/>
+    </static>
+    <static name="NetMud_071" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.82" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.82"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="50.224 -0.859 30.633" rpy="-0.041 0.113 -0.475"/>
+    </static>
+    <static name="NetMud_072" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="1.19" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="1.19"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="150.200 15.464 30.226" rpy="-0.001 0.079 -0.343"/>
+    </static>
+    <static name="NetMud_073" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.92" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.92"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="95.956 0.776 29.940" rpy="0.026 -0.007 -2.894"/>
+    </static>
+    <static name="NetMud_074" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.80" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.80"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="42.437 -14.271 30.755" rpy="-0.005 0.068 0.663"/>
+    </static>
+    <static name="NetMud_075" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="1.24" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="1.24"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="13.053 5.814 30.394" rpy="-0.127 -0.023 0.810"/>
+    </static>
+    <static name="NetMud_076" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="1.06" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="1.06"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="113.755 12.147 29.976" rpy="-0.042 0.133 -2.088"/>
+    </static>
+    <static name="NetMud_077" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="1.04" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="1.04"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="131.863 13.010 30.037" rpy="0.123 -0.048 1.430"/>
+    </static>
+    <static name="NetMud_078" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="1.06" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="1.06"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="4.248 -3.792 29.689" rpy="-0.094 -0.005 0.336"/>
+    </static>
+    <static name="NetMud_079" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.95" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.95"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="130.279 17.313 29.756" rpy="0.099 0.114 -0.337"/>
+    </static>
+    <static name="NetMud_080" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.95" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.95"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="126.114 10.186 30.107" rpy="0.115 -0.145 -0.409"/>
+    </static>
+    <static name="NetMud_081" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.92" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.92"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="134.978 15.463 30.027" rpy="-0.095 0.033 -0.688"/>
+    </static>
+    <static name="NetMud_082" type="model">
+        <physical><mesh filename="network/mesh/mud_mound.obj" scale="0.71" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/mud_mound.obj" scale="0.71"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="mud_dark"/>
+        <world_transform xyz="76.198 17.766 29.516" rpy="-0.125 -0.140 -0.454"/>
+    </static>
+    <static name="NetKelp_083" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.89" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.89"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="108.073 2.846 30.194" rpy="0.105 -0.118 -1.259"/>
+    </static>
+    <static name="NetKelp_084" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.06" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.06"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="136.867 16.840 29.867" rpy="0.066 0.007 1.385"/>
+    </static>
+    <static name="NetKelp_085" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.83" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.83"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="93.789 12.548 30.151" rpy="0.122 0.068 -1.128"/>
+    </static>
+    <static name="NetKelp_086" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.87" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.87"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="119.311 -1.839 29.158" rpy="0.143 -0.014 0.709"/>
+    </static>
+    <static name="NetKelp_087" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.99" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.99"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="15.029 4.127 30.188" rpy="-0.095 0.086 1.344"/>
+    </static>
+    <static name="NetKelp_088" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.04" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.04"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="117.440 13.452 30.056" rpy="-0.134 0.092 0.730"/>
+    </static>
+    <static name="NetKelp_089" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.68" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.68"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="126.968 -1.752 29.115" rpy="-0.003 -0.055 -2.851"/>
+    </static>
+    <static name="NetKelp_090" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.80" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.80"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="55.753 -2.548 29.977" rpy="0.057 -0.084 1.999"/>
+    </static>
+    <static name="NetKelp_091" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.95" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.95"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="112.902 14.072 29.976" rpy="0.002 -0.107 1.775"/>
+    </static>
+    <static name="NetKelp_092" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.77" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.77"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="117.396 2.693 30.071" rpy="0.045 0.124 2.165"/>
+    </static>
+    <static name="NetKelp_093" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.02" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.02"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="59.456 -7.887 30.328" rpy="0.017 0.018 1.842"/>
+    </static>
+    <static name="NetKelp_094" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.00" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.00"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="139.370 20.034 29.731" rpy="0.038 -0.055 1.376"/>
+    </static>
+    <static name="NetKelp_095" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.89" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.89"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="43.212 -9.460 30.208" rpy="0.077 0.149 -1.004"/>
+    </static>
+    <static name="NetKelp_096" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.90" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.90"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="145.402 6.631 30.100" rpy="0.020 -0.147 2.711"/>
+    </static>
+    <static name="NetKelp_097" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.12" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.12"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="138.835 20.766 29.712" rpy="0.007 -0.122 -0.125"/>
+    </static>
+    <static name="NetKelp_098" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.14" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.14"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="114.103 10.314 30.062" rpy="-0.014 -0.130 2.690"/>
+    </static>
+    <static name="NetKelp_099" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.07" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.07"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="128.561 14.307 30.035" rpy="-0.088 0.083 1.089"/>
+    </static>
+    <static name="NetKelp_100" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="82.979 21.140 29.989" rpy="-0.073 -0.017 -1.863"/>
+    </static>
+    <static name="NetKelp_101" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.16" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.16"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="141.653 22.906 29.899" rpy="0.044 -0.145 2.620"/>
+    </static>
+    <static name="NetKelp_102" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.67" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.67"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="81.779 20.523 29.986" rpy="0.006 0.080 2.344"/>
+    </static>
+    <static name="NetKelp_103" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.88" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.88"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="83.507 15.729 30.356" rpy="-0.074 0.087 2.740"/>
+    </static>
+    <static name="NetKelp_104" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.78" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.78"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="153.939 3.232 30.410" rpy="0.122 -0.065 0.641"/>
+    </static>
+    <static name="NetKelp_105" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="109.540 9.787 30.099" rpy="0.076 0.138 2.697"/>
+    </static>
+    <static name="NetKelp_106" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.03" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.03"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="49.964 -0.577 30.719" rpy="-0.089 -0.120 -2.390"/>
+    </static>
+    <static name="NetKelp_107" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.76" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.76"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="20.124 6.875 30.533" rpy="0.143 -0.120 -0.094"/>
+    </static>
+    <static name="NetKelp_108" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.81" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.81"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="152.697 1.374 30.248" rpy="0.031 -0.140 -1.565"/>
+    </static>
+    <static name="NetKelp_109" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="1.06" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="1.06"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="45.525 0.516 30.821" rpy="-0.058 -0.094 2.138"/>
+    </static>
+    <static name="NetKelp_110" type="model">
+        <physical><mesh filename="network/mesh/kelp_cluster.obj" scale="0.77" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/kelp_cluster.obj" scale="0.77"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Silt"/><look name="kelp_fronds"/>
+        <world_transform xyz="150.339 13.802 30.172" rpy="-0.140 -0.088 -1.619"/>
+    </static>
+    <static name="NetCoral_111" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.89" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.89"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="26.887 -2.415 31.062" rpy="0.048 -0.116 -2.464"/>
+    </static>
+    <static name="NetCoral_112" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.77" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.77"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="103.804 13.135 29.622" rpy="-0.073 0.059 2.914"/>
+    </static>
+    <static name="NetCoral_113" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.55" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.55"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="107.137 12.838 29.892" rpy="-0.128 -0.102 1.634"/>
+    </static>
+    <static name="NetCoral_114" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.73" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.73"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="108.556 2.357 30.165" rpy="-0.079 0.037 -0.509"/>
+    </static>
+    <static name="NetCoral_115" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="67.355 5.683 29.890" rpy="0.016 -0.036 1.989"/>
+    </static>
+    <static name="NetCoral_116" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.66" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.66"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="114.863 1.066 29.795" rpy="-0.017 0.059 -3.078"/>
+    </static>
+    <static name="NetCoral_117" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.63" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.63"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="115.269 -1.452 29.227" rpy="-0.025 -0.134 -2.817"/>
+    </static>
+    <static name="NetCoral_118" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.40" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.40"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="17.946 -6.888 30.509" rpy="-0.072 0.003 1.950"/>
+    </static>
+    <static name="NetCoral_119" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.66" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.66"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="155.198 21.037 30.454" rpy="-0.118 -0.013 -3.052"/>
+    </static>
+    <static name="NetCoral_120" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.62" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.62"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="36.284 0.926 30.181" rpy="-0.115 0.103 0.175"/>
+    </static>
+    <static name="NetCoral_121" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="10.918 -5.842 29.781" rpy="0.107 -0.119 -2.344"/>
+    </static>
+    <static name="NetCoral_122" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.28" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.28"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="91.093 2.074 30.047" rpy="0.032 -0.104 -0.097"/>
+    </static>
+    <static name="NetCoral_123" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.94" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.94"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="128.709 14.904 30.030" rpy="0.107 -0.073 1.058"/>
+    </static>
+    <static name="NetCoral_124" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="91.602 12.036 30.702" rpy="-0.044 -0.007 -2.425"/>
+    </static>
+    <static name="NetCoral_125" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.34" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.34"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="143.027 2.716 30.080" rpy="-0.069 0.125 2.832"/>
+    </static>
+    <static name="NetCoral_126" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.93" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.93"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="43.205 -0.317 30.526" rpy="0.105 -0.059 0.309"/>
+    </static>
+    <static name="NetCoral_127" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.71" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.71"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="62.894 2.238 29.872" rpy="0.092 -0.091 -0.986"/>
+    </static>
+    <static name="NetCoral_128" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.26" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.26"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="108.937 15.514 30.010" rpy="0.006 0.080 1.149"/>
+    </static>
+    <static name="NetCoral_129" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.61" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.61"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="136.315 14.331 30.060" rpy="0.075 0.051 -2.565"/>
+    </static>
+    <static name="NetCoral_130" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.49" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.49"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="153.983 21.945 30.208" rpy="0.002 0.036 1.109"/>
+    </static>
+    <static name="NetCoral_131" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.51" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.51"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="131.836 12.019 30.072" rpy="-0.137 -0.094 -0.633"/>
+    </static>
+    <static name="NetCoral_132" type="model">
+        <physical><mesh filename="corals/mesh/brain.obj" scale="1.72" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/brain.obj" scale="1.72"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral1"/>
+        <world_transform xyz="46.937 -0.800 30.727" rpy="0.062 -0.048 0.831"/>
+    </static>
+    <static name="NetCoral_133" type="model">
+        <physical><mesh filename="corals/mesh/tubolar.obj" scale="1.79" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tubolar.obj" scale="1.79"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoral2"/>
+        <world_transform xyz="15.083 8.054 30.568" rpy="0.133 -0.086 -0.268"/>
+    </static>
+    <static name="NetCoral_134" type="model">
+        <physical><mesh filename="corals/mesh/tree.obj" scale="1.78" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="corals/mesh/tree.obj" scale="1.78"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="NetCoralTree"/>
+        <world_transform xyz="147.952 14.878 30.135" rpy="-0.141 -0.054 2.105"/>
+    </static>
+    <static name="NetDebris_Drum_135" type="model">
+        <physical><mesh filename="network/mesh/oil_drum.obj" scale="0.97" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/oil_drum.obj" scale="0.97"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_spall_rebar"/>
+        <world_transform xyz="120.608 1.505 29.597" rpy="0.054 0.026 -0.538"/>
+    </static>
+    <static name="NetDebris_Drum_136" type="model">
+        <physical><mesh filename="network/mesh/oil_drum.obj" scale="1.03" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/oil_drum.obj" scale="1.03"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_spall_rebar"/>
+        <world_transform xyz="75.862 16.607 29.082" rpy="0.135 0.108 1.655"/>
+    </static>
+    <static name="NetDebris_Drum_137" type="model">
+        <physical><mesh filename="network/mesh/oil_drum.obj" scale="1.03" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/oil_drum.obj" scale="1.03"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_spall_rebar"/>
+        <world_transform xyz="48.436 -2.330 29.984" rpy="0.146 -0.019 -0.974"/>
+    </static>
+    <static name="NetDebris_Drum_138" type="model">
+        <physical><mesh filename="network/mesh/oil_drum.obj" scale="1.01" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/oil_drum.obj" scale="1.01"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_spall_rebar"/>
+        <world_transform xyz="99.363 0.482 29.618" rpy="-0.077 -0.027 -1.223"/>
+    </static>
+    <static name="NetDebris_Drum_139" type="model">
+        <physical><mesh filename="network/mesh/oil_drum.obj" scale="0.97" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/oil_drum.obj" scale="0.97"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_spall_rebar"/>
+        <world_transform xyz="152.637 20.847 29.884" rpy="0.103 0.039 -0.673"/>
+    </static>
+    <static name="NetDebris_Drum_140" type="model">
+        <physical><mesh filename="network/mesh/oil_drum.obj" scale="1.00" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/oil_drum.obj" scale="1.00"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_spall_rebar"/>
+        <world_transform xyz="41.788 0.606 29.920" rpy="0.126 0.022 0.242"/>
+    </static>
+    <static name="NetDebris_Tire_141" type="model">
+        <physical><mesh filename="network/mesh/rubber_tire.obj" scale="1.02" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/rubber_tire.obj" scale="1.02"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rubber_dark"/>
+        <world_transform xyz="43.726 -1.796 30.351" rpy="0.081 0.009 2.272"/>
+    </static>
+    <static name="NetDebris_Tire_142" type="model">
+        <physical><mesh filename="network/mesh/rubber_tire.obj" scale="1.12" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/rubber_tire.obj" scale="1.12"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rubber_dark"/>
+        <world_transform xyz="30.280 0.050 31.012" rpy="-0.017 0.072 -0.398"/>
+    </static>
+    <static name="NetDebris_Tire_143" type="model">
+        <physical><mesh filename="network/mesh/rubber_tire.obj" scale="0.86" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/rubber_tire.obj" scale="0.86"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rubber_dark"/>
+        <world_transform xyz="78.985 9.372 30.316" rpy="0.100 0.035 0.644"/>
+    </static>
+    <static name="NetDebris_Tire_144" type="model">
+        <physical><mesh filename="network/mesh/rubber_tire.obj" scale="1.14" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/rubber_tire.obj" scale="1.14"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rubber_dark"/>
+        <world_transform xyz="116.165 10.775 29.838" rpy="-0.056 0.139 -0.374"/>
+    </static>
+    <static name="NetDebris_Tire_145" type="model">
+        <physical><mesh filename="network/mesh/rubber_tire.obj" scale="0.94" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/rubber_tire.obj" scale="0.94"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rubber_dark"/>
+        <world_transform xyz="75.262 0.673 29.646" rpy="-0.100 0.062 2.204"/>
+    </static>
+    <static name="NetDebris_Tire_146" type="model">
+        <physical><mesh filename="network/mesh/rubber_tire.obj" scale="1.01" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/rubber_tire.obj" scale="1.01"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rubber_dark"/>
+        <world_transform xyz="146.167 4.897 29.999" rpy="-0.060 -0.019 3.038"/>
+    </static>
+    <static name="NetDebris_Basket_147" type="model">
+        <physical><mesh filename="network/mesh/tool_basket.obj" scale="1.02" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/tool_basket.obj" scale="1.02"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="55.525 5.153 30.248" rpy="-0.134 -0.027 -0.585"/>
+    </static>
+    <static name="NetDebris_Basket_148" type="model">
+        <physical><mesh filename="network/mesh/tool_basket.obj" scale="1.02" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/tool_basket.obj" scale="1.02"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="52.041 0.254 30.703" rpy="0.113 -0.079 -1.869"/>
+    </static>
+    <static name="NetDebris_Basket_149" type="model">
+        <physical><mesh filename="network/mesh/tool_basket.obj" scale="1.03" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/tool_basket.obj" scale="1.03"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="99.050 8.940 30.007" rpy="0.027 0.006 -0.769"/>
+    </static>
+    <static name="NetDebris_Basket_150" type="model">
+        <physical><mesh filename="network/mesh/tool_basket.obj" scale="1.00" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/tool_basket.obj" scale="1.00"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="120.105 1.589 29.842" rpy="-0.051 0.137 -1.244"/>
+    </static>
+</scenario>

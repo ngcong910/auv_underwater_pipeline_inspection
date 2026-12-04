@@ -1,0 +1,42 @@
+{
+  "decal_before": {
+    "ready_s": 21.175362099999802,
+    "fps": [
+      172,
+      196,
+      200,
+      200,
+      206,
+      204,
+      202
+    ],
+    "avg_fps": 197.14285714285714,
+    "seg": "[SEG] Mapped 735 entities (pipe=76, crack=105, corrosion=75)"
+  },
+  "atlas_after": {
+    "ready_s": 11.237200599999596,
+    "fps": [
+      193,
+      222,
+      224,
+      227,
+      226,
+      224,
+      226
+    ],
+    "avg_fps": 220.28571428571428,
+    "seg": "[SEG] Mapped 375 entities (pipe=76, crack=0, corrosion=0)"
+  },
+  "gallery_1200": {
+    "ready_s": 11.405124199999591,
+    "fps": [
+      240,
+      240,
+      240,
+      240,
+      240
+    ],
+    "avg_fps": 240.0,
+    "seg": "[SEG] Mapped 156 entities (pipe=150, crack=0, corrosion=0)"
+  }
+}

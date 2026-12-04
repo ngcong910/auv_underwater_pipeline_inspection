@@ -1,0 +1,35 @@
+# Training Configuration for MOLA AUV Pipeline Inspection Models (Stage 5.1 & 5C.5)
+# Trained from scratch on NVIDIA GeForce RTX 4070 SUPER (no downloaded pretrained weights).
+device: cuda
+seed: 42
+
+pipe_segmentation:
+  input_width: 384
+  input_height: 256
+  epochs: 16
+  batch_size: 16
+  lr: 0.0014
+  weight_decay: 0.0001
+  onnx_path: ai/models/pipe_seg.onnx
+
+defect_detector:
+  input_width: 480
+  input_height: 320
+  strides: [4, 8, 16, 32]
+  num_classes: 8
+  class_names:
+    - crack
+    - corrosion
+    - mechanical
+    - coating
+    - joint_anode
+    - leak
+    - biofouling
+    - combined
+  epochs: 28
+  batch_size: 32
+  lr: 0.0018
+  weight_decay: 0.0002
+  conf_threshold: 0.28
+  nms_iou_threshold: 0.45
+  onnx_path: ai/models/defect_detector.onnx

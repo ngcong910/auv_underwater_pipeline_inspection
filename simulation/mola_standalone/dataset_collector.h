@@ -82,18 +82,28 @@ inline bool LoadCapturePoses(const std::string& csvPath, std::vector<CapturePose
 inline uint8_t ClassifyEntityName(const std::string& name)
 {
     auto has = [&](const char* sub) { return name.find(sub) != std::string::npos; };
-    if (has("Defect_") || has("defect_"))
+    if (has("Defect_") || has("defect_") || has("NetDef_"))
     {
         if (has("crack")) return 2;
-        if (has("corrosion")) return 3;
-        if (has("wear")) return 4;
+        if (has("corrosion") || has("rust") || has("pitting") || has("mic")) return 3;
+        if (has("wear") || has("scratch") || has("dent") || has("oval") || has("buckle") || has("gouge")) return 4;
+        if (has("coating") || has("peel") || has("blister") || has("spall")) return 7;
+        if (has("joint") || has("bolt") || has("flange_gap") || has("gasket") || has("clamp") || has("saddle") || has("anode_dep")) return 5;
+        if (has("leak") || has("plume") || has("oil") || has("bubble")) return 8;
+        if (has("bio") || has("barnacle") || has("kelp") || has("net") || has("mud") || has("rope")) return 9;
+        if (has("combined") || has("combo")) return 10;
     }
-    if (name.rfind("PipeSeg_", 0) == 0 || has("PipeSeg")) return 1;
+    if (name.rfind("PipeSeg_", 0) == 0 || has("PipeSeg") || name.rfind("NetPipe_", 0) == 0 || has("NetPipe_") ||
+        has("NetJunction_") || has("GalleryPipe_"))
+        return 1;
     if (name.rfind("Flange_", 0) == 0 || name.rfind("Anode_", 0) == 0 ||
-        name.rfind("Mattress_", 0) == 0 || has("PLET") || has("ValveSkid") ||
-        has("Jumper") || has("Manifold"))
+        name.rfind("Mattress_", 0) == 0 || name.rfind("NetFlange_", 0) == 0 ||
+        name.rfind("NetAnode_", 0) == 0 || name.rfind("NetWeld_", 0) == 0 ||
+        name.rfind("NetSaddle_", 0) == 0 || name.rfind("NetClamp_", 0) == 0 ||
+        name.rfind("NetMattress_", 0) == 0 || name.rfind("NetValve_", 0) == 0 ||
+        has("PLET") || has("ValveSkid") || has("Jumper") || has("Manifold"))
         return 5;
-    if (name.rfind("Fish", 0) == 0 || has("Manta") || has("Shark") || has("Bubble"))
+    if (name.rfind("Fish", 0) == 0 || name.rfind("NetFish_", 0) == 0 || has("Manta") || has("Shark") || has("Jelly") || has("Bubble"))
         return 6;
     return 0;
 }

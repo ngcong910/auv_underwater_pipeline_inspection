@@ -1,0 +1,903 @@
+<?xml version="1.0"?>
+<scenario>
+    <static name="GalleryPipe_000" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_000"/>
+        <world_transform xyz="6.000 -63.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_001" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_001"/>
+        <world_transform xyz="10.000 -63.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_002" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_002"/>
+        <world_transform xyz="14.000 -63.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_003" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_003"/>
+        <world_transform xyz="18.000 -63.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_004" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_004"/>
+        <world_transform xyz="22.000 -63.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_005" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_005"/>
+        <world_transform xyz="6.000 -58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_006" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_006"/>
+        <world_transform xyz="10.000 -58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_007" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_007"/>
+        <world_transform xyz="14.000 -58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_008" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_008"/>
+        <world_transform xyz="18.000 -58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_009" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_009"/>
+        <world_transform xyz="22.000 -58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_010" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_010"/>
+        <world_transform xyz="6.000 -54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_011" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_011"/>
+        <world_transform xyz="10.000 -54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_012" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_012"/>
+        <world_transform xyz="14.000 -54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_013" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_013"/>
+        <world_transform xyz="18.000 -54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_014" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_014"/>
+        <world_transform xyz="22.000 -54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_015" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_015"/>
+        <world_transform xyz="6.000 -50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_016" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_016"/>
+        <world_transform xyz="10.000 -50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_017" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_017"/>
+        <world_transform xyz="14.000 -50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_018" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_018"/>
+        <world_transform xyz="18.000 -50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_019" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_019"/>
+        <world_transform xyz="22.000 -50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_020" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_020"/>
+        <world_transform xyz="6.000 -46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_021" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_021"/>
+        <world_transform xyz="10.000 -46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_022" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_022"/>
+        <world_transform xyz="14.000 -46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_023" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_023"/>
+        <world_transform xyz="18.000 -46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_024" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_024"/>
+        <world_transform xyz="22.000 -46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_025" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_025"/>
+        <world_transform xyz="6.000 -42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_026" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_026"/>
+        <world_transform xyz="10.000 -42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_027" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_027"/>
+        <world_transform xyz="14.000 -42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_028" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_028"/>
+        <world_transform xyz="18.000 -42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_029" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_029"/>
+        <world_transform xyz="22.000 -42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_030" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_030"/>
+        <world_transform xyz="6.000 -37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_031" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_031"/>
+        <world_transform xyz="10.000 -37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_032" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_032"/>
+        <world_transform xyz="14.000 -37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_033" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_033"/>
+        <world_transform xyz="18.000 -37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_034" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_034"/>
+        <world_transform xyz="22.000 -37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_035" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_035"/>
+        <world_transform xyz="6.000 -33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_036" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_036"/>
+        <world_transform xyz="10.000 -33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_037" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_037"/>
+        <world_transform xyz="14.000 -33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_038" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_038"/>
+        <world_transform xyz="18.000 -33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_039" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_039"/>
+        <world_transform xyz="22.000 -33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_040" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_040"/>
+        <world_transform xyz="6.000 -29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_041" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_041"/>
+        <world_transform xyz="10.000 -29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_042" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_042"/>
+        <world_transform xyz="14.000 -29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_043" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_043"/>
+        <world_transform xyz="18.000 -29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_044" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_044"/>
+        <world_transform xyz="22.000 -29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_045" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_045"/>
+        <world_transform xyz="6.000 -25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_046" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_046"/>
+        <world_transform xyz="10.000 -25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_047" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_047"/>
+        <world_transform xyz="14.000 -25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_048" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_048"/>
+        <world_transform xyz="18.000 -25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_049" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_049"/>
+        <world_transform xyz="22.000 -25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_050" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_050"/>
+        <world_transform xyz="6.000 -21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_051" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_051"/>
+        <world_transform xyz="10.000 -21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_052" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_052"/>
+        <world_transform xyz="14.000 -21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_053" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_053"/>
+        <world_transform xyz="18.000 -21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_054" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_054"/>
+        <world_transform xyz="22.000 -21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_055" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_055"/>
+        <world_transform xyz="6.000 -16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_056" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_056"/>
+        <world_transform xyz="10.000 -16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_057" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_057"/>
+        <world_transform xyz="14.000 -16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_058" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_058"/>
+        <world_transform xyz="18.000 -16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_059" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_059"/>
+        <world_transform xyz="22.000 -16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_060" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_060"/>
+        <world_transform xyz="6.000 -12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_061" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_061"/>
+        <world_transform xyz="10.000 -12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_062" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_062"/>
+        <world_transform xyz="14.000 -12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_063" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_063"/>
+        <world_transform xyz="18.000 -12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_064" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_064"/>
+        <world_transform xyz="22.000 -12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_065" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_065"/>
+        <world_transform xyz="6.000 -8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_066" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_066"/>
+        <world_transform xyz="10.000 -8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_067" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_067"/>
+        <world_transform xyz="14.000 -8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_068" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_068"/>
+        <world_transform xyz="18.000 -8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_069" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_069"/>
+        <world_transform xyz="22.000 -8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_070" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_070"/>
+        <world_transform xyz="6.000 -4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_071" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_071"/>
+        <world_transform xyz="10.000 -4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_072" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_072"/>
+        <world_transform xyz="14.000 -4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_073" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_073"/>
+        <world_transform xyz="18.000 -4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_074" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_074"/>
+        <world_transform xyz="22.000 -4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_075" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_075"/>
+        <world_transform xyz="6.000 0.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_076" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_076"/>
+        <world_transform xyz="10.000 0.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_077" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_077"/>
+        <world_transform xyz="14.000 0.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_078" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_078"/>
+        <world_transform xyz="18.000 0.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_079" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_079"/>
+        <world_transform xyz="22.000 0.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_080" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_080"/>
+        <world_transform xyz="6.000 4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_081" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_081"/>
+        <world_transform xyz="10.000 4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_082" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_082"/>
+        <world_transform xyz="14.000 4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_083" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_083"/>
+        <world_transform xyz="18.000 4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_084" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_084"/>
+        <world_transform xyz="22.000 4.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_085" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_085"/>
+        <world_transform xyz="6.000 8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_086" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_086"/>
+        <world_transform xyz="10.000 8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_087" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_087"/>
+        <world_transform xyz="14.000 8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_088" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_088"/>
+        <world_transform xyz="18.000 8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_089" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_089"/>
+        <world_transform xyz="22.000 8.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_090" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_090"/>
+        <world_transform xyz="6.000 12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_091" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_091"/>
+        <world_transform xyz="10.000 12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_092" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_092"/>
+        <world_transform xyz="14.000 12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_093" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_093"/>
+        <world_transform xyz="18.000 12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_094" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_094"/>
+        <world_transform xyz="22.000 12.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_095" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_095"/>
+        <world_transform xyz="6.000 16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_096" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_096"/>
+        <world_transform xyz="10.000 16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_097" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_097"/>
+        <world_transform xyz="14.000 16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_098" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_098"/>
+        <world_transform xyz="18.000 16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_099" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_099"/>
+        <world_transform xyz="22.000 16.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_100" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_100"/>
+        <world_transform xyz="6.000 21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_101" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_101"/>
+        <world_transform xyz="10.000 21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_102" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_102"/>
+        <world_transform xyz="14.000 21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_103" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_103"/>
+        <world_transform xyz="18.000 21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_104" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_104"/>
+        <world_transform xyz="22.000 21.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_105" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_105"/>
+        <world_transform xyz="6.000 25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_106" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_106"/>
+        <world_transform xyz="10.000 25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_107" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_107"/>
+        <world_transform xyz="14.000 25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_108" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_108"/>
+        <world_transform xyz="18.000 25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_109" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_109"/>
+        <world_transform xyz="22.000 25.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_110" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_110"/>
+        <world_transform xyz="6.000 29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_111" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_111"/>
+        <world_transform xyz="10.000 29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_112" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_112"/>
+        <world_transform xyz="14.000 29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_113" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_113"/>
+        <world_transform xyz="18.000 29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_114" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_114"/>
+        <world_transform xyz="22.000 29.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_115" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_115"/>
+        <world_transform xyz="6.000 33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_116" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_116"/>
+        <world_transform xyz="10.000 33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_117" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_117"/>
+        <world_transform xyz="14.000 33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_118" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_118"/>
+        <world_transform xyz="18.000 33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_119" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_119"/>
+        <world_transform xyz="22.000 33.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_120" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_120"/>
+        <world_transform xyz="6.000 37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_121" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_121"/>
+        <world_transform xyz="10.000 37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_122" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_122"/>
+        <world_transform xyz="14.000 37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_123" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_123"/>
+        <world_transform xyz="18.000 37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_124" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_124"/>
+        <world_transform xyz="22.000 37.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_125" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_125"/>
+        <world_transform xyz="6.000 42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_126" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_126"/>
+        <world_transform xyz="10.000 42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_127" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_127"/>
+        <world_transform xyz="14.000 42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_128" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_128"/>
+        <world_transform xyz="18.000 42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_129" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_129"/>
+        <world_transform xyz="22.000 42.000 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_130" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_130"/>
+        <world_transform xyz="6.000 46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_131" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_131"/>
+        <world_transform xyz="10.000 46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_132" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_132"/>
+        <world_transform xyz="14.000 46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_133" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_133"/>
+        <world_transform xyz="18.000 46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_134" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_134"/>
+        <world_transform xyz="22.000 46.200 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_135" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_135"/>
+        <world_transform xyz="6.000 50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_136" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_136"/>
+        <world_transform xyz="10.000 50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_137" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_137"/>
+        <world_transform xyz="14.000 50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_138" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_138"/>
+        <world_transform xyz="18.000 50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_139" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_139"/>
+        <world_transform xyz="22.000 50.400 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_140" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_140"/>
+        <world_transform xyz="6.000 54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_141" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_141"/>
+        <world_transform xyz="10.000 54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_142" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_142"/>
+        <world_transform xyz="14.000 54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_143" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_143"/>
+        <world_transform xyz="18.000 54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_144" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_144"/>
+        <world_transform xyz="22.000 54.600 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_145" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_145"/>
+        <world_transform xyz="6.000 58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_146" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_146"/>
+        <world_transform xyz="10.000 58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_147" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_147"/>
+        <world_transform xyz="14.000 58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_148" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_148"/>
+        <world_transform xyz="18.000 58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+    <static name="GalleryPipe_149" type="model">
+        <physical><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="gallery/mesh/gallery_seg_4m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="gal_seg_149"/>
+        <world_transform xyz="22.000 58.800 28.800" rpy="0.0 0.0 0.0"/>
+    </static>
+</scenario>

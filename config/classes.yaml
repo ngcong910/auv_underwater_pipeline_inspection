@@ -1,0 +1,123 @@
+# Fixed Canonical Class Definitions for MOLA Pipeline v2 Dataset (Stage 5C)
+# Do NOT change class IDs across exports.
+version: 2
+num_classes: 9
+pipe_class_id: 0
+defect_class_ids: [1, 2, 3, 4, 5, 6, 7, 8]
+
+classes:
+  0:
+    name: pipe
+    supercategory: infrastructure
+    vi_name: Duong ong
+    description: Subsea steel/coated pipeline body (main and branches)
+  1:
+    name: crack
+    supercategory: defect
+    vi_name: Vet nut
+    subtypes:
+      - longitudinal_short
+      - longitudinal_long
+      - circumferential_partial
+      - circumferential_full
+      - oblique_30_60
+      - alligator_branched
+      - star_impact
+      - step_crack
+      - parallel_cluster
+      - hairline_fine
+      - open_bright_metal
+      - weld_longitudinal
+      - weld_circumferential
+      - flange_toe
+      - bolt_hole
+      - through_wall_leak
+      - crack_algae_occluded
+  2:
+    name: corrosion
+    supercategory: defect
+    vi_name: Ri / an mon
+    subtypes:
+      - spot_speckled
+      - pitting_single
+      - pitting_cluster
+      - patch_small
+      - patch_large_half_circ
+      - rust_streak
+      - flaky_scale
+      - weld_corrosion
+      - flange_bolt_corrosion
+      - under_coating_blister
+      - galvanic_near_anode
+      - microbiologically_induced
+      - pinhole_perforation
+      - wall_thinning_edge
+  3:
+    name: mechanical
+    supercategory: defect
+    vi_name: Mon / co hoc
+    subtypes:
+      - bright_cable_wear
+      - long_scratch
+      - gouge_cut
+      - dent_shallow
+      - dent_deep
+      - ovalization_flattening
+      - pipe_buckling_warp
+      - gouge_with_crack
+  4:
+    name: coating
+    supercategory: defect
+    vi_name: Lop phu
+    subtypes:
+      - paint_peel_small
+      - paint_peel_large
+      - coating_blister
+      - concrete_spall_rebar
+      - concrete_coating_crack
+      - coating_missing_section
+  5:
+    name: joint_anode
+    supercategory: defect
+    vi_name: Moi noi / phu kien
+    subtypes:
+      - missing_bolt
+      - corroded_bolts
+      - misaligned_flange
+      - flange_gap_open
+      - gasket_extrusion_leak
+      - broken_clamp
+      - collapsed_saddle_support
+      - anode_50pct_depleted
+      - anode_depleted_100pct
+      - anode_missing
+  6:
+    name: leak
+    supercategory: defect
+    vi_name: Ro ri
+    subtypes:
+      - gas_bubble_stream
+      - high_pressure_plume
+      - hydrocarbon_sheen
+      - dried_mineral_crust
+  7:
+    name: biofouling
+    supercategory: defect
+    vi_name: Bam ban / che khuat
+    subtypes:
+      - dense_barnacle_cluster
+      - heavy_kelp_drape
+      - half_buried_silt
+      - tangled_fishing_net
+      - rope_chafe_wrap
+  8:
+    name: combined
+    supercategory: defect
+    vi_name: Ket hop
+    subtypes:
+      - crack_and_corrosion
+      - dent_and_crack
+      - rust_and_coating_peel
+      - weld_crack_and_leak
+      - spotlight_edge_defect
+      - fish_partially_occluded

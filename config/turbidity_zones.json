@@ -1,0 +1,124 @@
+{
+  "version": "2.0",
+  "description": "Spatial water turbidity zones along the branched MOLA inspection network (Stage 3)",
+  "baseline": {
+    "jerlov": 0.28,
+    "backscatter_gain": 0.35,
+    "silt_density": 0.30,
+    "marine_snow": 0.45,
+    "target_vis_m": 4.2
+  },
+  "presets": {
+    "clear": {
+      "label": "Trong (Clear)",
+      "jerlov": 0.15,
+      "particles": "low",
+      "backscatter_gain": 0.18,
+      "silt_density": 0.12,
+      "marine_snow": 0.35
+    },
+    "moderate": {
+      "label": "Duc vua (Moderate)",
+      "jerlov": 0.45,
+      "particles": "med",
+      "backscatter_gain": 0.55,
+      "silt_density": 0.48,
+      "marine_snow": 0.65
+    },
+    "heavy": {
+      "label": "Duc nang (Heavy)",
+      "jerlov": 0.78,
+      "particles": "high",
+      "backscatter_gain": 0.95,
+      "silt_density": 0.80,
+      "marine_snow": 0.90
+    },
+    "storm": {
+      "label": "Bao bun (Mud Storm)",
+      "jerlov": 0.96,
+      "particles": "storm",
+      "backscatter_gain": 1.32,
+      "silt_density": 1.00,
+      "marine_snow": 1.00
+    }
+  },
+  "zones": [
+    {
+      "id": "Z1_clear_inlet",
+      "name": "Inlet Clear Zone",
+      "center_xy": [12.0, 2.5],
+      "radius_m": 18.0,
+      "jerlov": 0.16,
+      "backscatter_gain": 0.20,
+      "silt_density": 0.15,
+      "marine_snow": 0.35,
+      "target_vis_m": 5.5
+    },
+    {
+      "id": "Z2_t_junction_trench",
+      "name": "T-Junction Silt Trench",
+      "center_xy": [44.0, 2.0],
+      "radius_m": 20.0,
+      "jerlov": 0.48,
+      "backscatter_gain": 0.58,
+      "silt_density": 0.50,
+      "marine_snow": 0.65,
+      "target_vis_m": 3.0
+    },
+    {
+      "id": "Z3_mud_storm_crossing",
+      "name": "Overpass Mud Storm (< 1m vis)",
+      "center_xy": [74.0, 5.5],
+      "radius_m": 19.0,
+      "jerlov": 0.96,
+      "backscatter_gain": 1.30,
+      "silt_density": 1.00,
+      "marine_snow": 1.00,
+      "target_vis_m": 0.75
+    },
+    {
+      "id": "Z4_heavy_freespan_plume",
+      "name": "Freespan Leak Plume",
+      "center_xy": [94.0, 5.0],
+      "radius_m": 15.0,
+      "jerlov": 0.78,
+      "backscatter_gain": 0.94,
+      "silt_density": 0.78,
+      "marine_snow": 0.88,
+      "target_vis_m": 1.9
+    },
+    {
+      "id": "Z5_parallel_y_corridor",
+      "name": "Y-Junction & Parallel Corridor",
+      "center_xy": [125.0, 9.0],
+      "radius_m": 24.0,
+      "jerlov": 0.56,
+      "backscatter_gain": 0.65,
+      "silt_density": 0.55,
+      "marine_snow": 0.70,
+      "target_vis_m": 2.6
+    },
+    {
+      "id": "Z6_branch_t_outer",
+      "name": "North Branch Heavy Silt",
+      "center_xy": [78.0, 20.0],
+      "radius_m": 16.0,
+      "jerlov": 0.72,
+      "backscatter_gain": 0.85,
+      "silt_density": 0.70,
+      "marine_snow": 0.80,
+      "target_vis_m": 2.1
+    },
+    {
+      "id": "Z7_branch_y_outer",
+      "name": "East Branch Tail",
+      "center_xy": [150.0, 20.0],
+      "radius_m": 18.0,
+      "jerlov": 0.35,
+      "backscatter_gain": 0.40,
+      "silt_density": 0.32,
+      "marine_snow": 0.50,
+      "target_vis_m": 3.8
+    }
+  ]
+}

@@ -19,10 +19,23 @@ else
     echo "[1/2] Found existing Stonefish 1.6 install in $SIM_ROOT/install (skipping)."
 fi
 
-echo "[2/2] Building standalone Linux MOLA simulator..."
+echo "[2/3] Building standalone Linux MOLA simulator..."
 cmake -S "$SIM_ROOT/mola_standalone" -B "$SIM_ROOT/mola_standalone/build" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH="$SIM_ROOT/install"
 cmake --build "$SIM_ROOT/mola_standalone/build" --parallel "$JOBS"
 
+REPO_ROOT="$(cd -- "$SIM_ROOT/.." && pwd)"
+DATA_DIR="$SIM_ROOT/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/data"
+if [ ! -d "$DATA_DIR/network/mesh" ] || [ ! -d "$DATA_DIR/defects_v2" ]; then
+    echo "[3/3] Generating procedural 3D meshes & PBR textures (network 292.7m, 1200 defects, 264 fish)..."
+    (cd "$REPO_ROOT" && python3 tools/gen_pipeline_network.py --seed 42)
+    (cd "$REPO_ROOT" && python3 tools/gen_fish_assets.py --seed 42)
+    (cd "$REPO_ROOT" && python3 tools/gen_defects.py --seed 42)
+else
+    echo "[3/3] Procedural 3D assets already present in $DATA_DIR (skipping)."
+fi
+
 echo "Built Linux binary: $SIM_ROOT/mola_standalone/build/mola_pipeline_sim"
+echo "Run 292.7m Network: ./run_standalone_linux.sh network high"
+echo "Run Defect Gallery: ./run_standalone_linux.sh gallery high --free-cam"
