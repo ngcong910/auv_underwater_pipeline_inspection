@@ -35,10 +35,8 @@ jobs:
       - name: Download ONNX Runtime C++ package (CPU) for the AI detector
         run: |
           ORT_VERSION=1.23.2
-          mkdir -p simulation/third_party
-          curl -fL "https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-linux-x64-${ORT_VERSION}.tgz" \
-            | tar -xz -C simulation/third_party
-          echo "ONNXRUNTIME_ROOT=$PWD/simulation/third_party/onnxruntime-linux-x64-${ORT_VERSION}" >> "$GITHUB_ENV"
+          bash simulation/fetch_onnxruntime.sh "$ORT_VERSION" "$PWD/simulation/third_party/onnxruntime-$ORT_VERSION"
+          echo "ONNXRUNTIME_ROOT=$PWD/simulation/third_party/onnxruntime-$ORT_VERSION" >> "$GITHUB_ENV"
 
       - name: Build MOLA standalone simulator (Linux ELF, AI ONNX enabled)
         run: |
@@ -62,5 +60,5 @@ jobs:
           path: |
             simulation/mola_standalone/build/mola_pipeline_sim
             simulation/install/lib/libStonefish.so*
-            simulation/third_party/onnxruntime-linux-x64-*/lib/libonnxruntime.so*
+            simulation/third_party/onnxruntime-*/lib/libonnxruntime*.so*
             simulation/install/share/Stonefish/shaders/

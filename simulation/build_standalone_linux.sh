@@ -24,18 +24,8 @@ fi
 # To use your own copy instead:      ONNXRUNTIME_ROOT=/path/to/onnxruntime ./build_standalone_linux.sh
 ORT_VERSION="${ORT_VERSION:-1.23.2}"
 if [ "${WITH_ONNX:-0}" = "1" ] && [ -z "${ONNXRUNTIME_ROOT:-}" ]; then
-    case "$(uname -m)" in
-        x86_64)  ORT_ARCH="x64" ;;
-        aarch64) ORT_ARCH="aarch64" ;;
-        *) echo "WITH_ONNX=1: unsupported CPU $(uname -m); set ONNXRUNTIME_ROOT yourself." >&2; exit 1 ;;
-    esac
-    ORT_DIR="$SIM_ROOT/third_party/onnxruntime-linux-$ORT_ARCH-$ORT_VERSION"
-    if [ ! -f "$ORT_DIR/lib/libonnxruntime.so" ]; then
-        echo "[ONNX] Downloading ONNX Runtime $ORT_VERSION ($ORT_ARCH)..."
-        mkdir -p "$SIM_ROOT/third_party"
-        curl -fL "https://github.com/microsoft/onnxruntime/releases/download/v$ORT_VERSION/onnxruntime-linux-$ORT_ARCH-$ORT_VERSION.tgz" \
-            | tar -xz -C "$SIM_ROOT/third_party"
-    fi
+    ORT_DIR="$SIM_ROOT/third_party/onnxruntime-$ORT_VERSION"
+    bash "$SIM_ROOT/fetch_onnxruntime.sh" "$ORT_VERSION" "$ORT_DIR"
     export ONNXRUNTIME_ROOT="$ORT_DIR"
 fi
 if [ -n "${ONNXRUNTIME_ROOT:-}" ]; then
