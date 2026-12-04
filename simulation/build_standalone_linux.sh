@@ -19,6 +19,33 @@ else
     echo "[1/2] Found existing Stonefish 1.6 install in $SIM_ROOT/install (skipping)."
 fi
 
+# Optional AI (ONNX Runtime, CPU):  WITH_ONNX=1 ./build_standalone_linux.sh
+# Downloads the official prebuilt C++ package once into simulation/third_party/ and links against it.
+# To use your own copy instead:      ONNXRUNTIME_ROOT=/path/to/onnxruntime ./build_standalone_linux.sh
+ORT_VERSION="${ORT_VERSION:-1.23.2}"
+if [ "${WITH_ONNX:-0}" = "1" ] && [ -z "${ONNXRUNTIME_ROOT:-}" ]; then
+    case "$(uname -m)" in
+        x86_64)  ORT_ARCH="x64" ;;
+        aarch64) ORT_ARCH="aarch64" ;;
+        *) echo "WITH_ONNX=1: unsupported CPU $(uname -m); set ONNXRUNTIME_ROOT yourself." >&2; exit 1 ;;
+    esac
+    ORT_DIR="$SIM_ROOT/third_party/onnxruntime-linux-$ORT_ARCH-$ORT_VERSION"
+    if [ ! -f "$ORT_DIR/lib/libonnxruntime.so" ]; then
+        echo "[ONNX] Downloading ONNX Runtime $ORT_VERSION ($ORT_ARCH)..."
+        mkdir -p "$SIM_ROOT/third_party"
+        curl -fL "https://github.com/microsoft/onnxruntime/releases/download/v$ORT_VERSION/onnxruntime-linux-$ORT_ARCH-$ORT_VERSION.tgz" \
+            | tar -xz -C "$SIM_ROOT/third_party"
+    fi
+    export ONNXRUNTIME_ROOT="$ORT_DIR"
+fi
+if [ -n "${ONNXRUNTIME_ROOT:-}" ]; then
+    echo "[ONNX] Using ONNX Runtime at $ONNXRUNTIME_ROOT"
+    # A build directory configured earlier without ONNX keeps "not found" in its cache: clear those two entries.
+    if [ -f "$SIM_ROOT/mola_standalone/build/CMakeCache.txt" ]; then
+        sed -i '/^ONNXRUNTIME_INC:/d;/^ONNXRUNTIME_LIB:/d' "$SIM_ROOT/mola_standalone/build/CMakeCache.txt"
+    fi
+fi
+
 echo "[2/3] Building standalone Linux MOLA simulator..."
 cmake -S "$SIM_ROOT/mola_standalone" -B "$SIM_ROOT/mola_standalone/build" \
     -DCMAKE_BUILD_TYPE=Release \

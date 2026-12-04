@@ -1,6 +1,6 @@
 #pragma once
 // Stage 5.1 & 5C.5: Asynchronous C++ ONNX Runtime Inference Engine
-// Runs pipe_seg.onnx ([1,3,256,384] -> [1,1,256,384]) and defect_detector.onnx ([1,3,320,480] -> [1,N,13])
+// Runs pipe_seg.onnx ([1,3,256,384] -> [1,1,256,384]) and defect_detector*.onnx ([1,3,H,W] read from the model -> [1,N,13])
 // on a dedicated worker thread so Stonefish physics (100 Hz) and OpenGL rendering never stall.
 
 #if defined(_WIN32) && !defined(MOLA_DISABLE_ONNX) && !defined(MOLA_USE_ONNX)
@@ -98,7 +98,14 @@ public:
                 auto outN = detSess_->GetOutputNameAllocated(0, alloc);
                 detInName_ = inN.get();
                 detOutName_ = outN.get();
-                std::printf("[ONNX] Loaded defect detector: %s\n", detModelPath.c_str());
+                // Input size comes from the model (v1/v2: 480x320, v3: 960x640); dynamic dims keep the default.
+                auto inShape = detSess_->GetInputTypeInfo(0).GetTensorTypeAndShapeInfo().GetShape();
+                if (inShape.size() == 4 && inShape[2] > 0 && inShape[3] > 0)
+                {
+                    detH_ = int(inShape[2]);
+                    detW_ = int(inShape[3]);
+                }
+                std::printf("[ONNX] Loaded defect detector: %s (input %dx%d)\n", detModelPath.c_str(), detW_, detH_);
             }
             if (!segModelPath.empty() && fs::exists(segModelPath))
             {
@@ -295,7 +302,7 @@ private:
     {
         std::vector<mola_cv::RawDetection> kept;
         if (!detSess_) return kept;
-        constexpr int W = 480, H = 320;
+        const int W = detW_, H = detH_;
         std::vector<float> inp;
         ResizeBilinearCHW(rgb, srcW, srcH, W, H, inp);
 
@@ -387,6 +394,7 @@ private:
 
     std::unique_ptr<Ort::Env> env_;
     std::unique_ptr<Ort::Session> detSess_;
+    int detW_ = 480, detH_ = 320;
     std::unique_ptr<Ort::Session> segSess_;
     std::string detInName_, detOutName_, segInName_, segOutName_;
     float confThresh_ = 0.28f;

@@ -111,6 +111,40 @@ INSTALL_ROS2=1 ./install_ros2_deps.sh   # bỏ qua nếu máy đã có ROS 2
 ./drive_keyboard.sh
 ```
 
+### Máy yếu / card ít VRAM
+
+Tham số chất lượng (đối số thứ hai của `run_standalone_linux.sh`, hoặc `-Quality` của `run_mola_win.ps1`) nhận `minimal | low | medium | high`. Mức `minimal` dành cho card 1–2 GB VRAM: cửa sổ `1024×576`, tắt bóng đổ / AO / SSR / khử răng cưa, 60 cá, tự bật bỏ qua `<look>` không dùng (`--tex-lazy 1`), dùng chung texture trùng đường dẫn (`--tex-dedup 1`), nén texture màu sRGB S3TC (`--tex-compress 1`), và giới hạn cạnh tối đa `1024 px` (`--tex-max 1024`). Camera màu trên robot (`1200×800`), sonar FLS và vật lý giữ nguyên nên tự hành và AI hoạt động giống mức `high`.
+
+```bash
+./run_standalone_linux.sh inspection minimal                       # nhẹ nhất: ống đơn 82 m (~0,40 GB VRAM)
+./run_standalone_linux.sh network minimal                          # mạng 292.7 m, 60 cá (~0,72 GB VRAM)
+./run_standalone_linux.sh network minimal --tex-compress 2         # nén thêm normal map (~0,51 GB VRAM)
+./run_standalone_linux.sh network minimal --window 800x450 --fish 20 --no-pip   # giảm thêm
+```
+
+Các cờ dòng lệnh giảm VRAM tùy chọn (mặc định tắt ở `high/medium/low` để giữ nguyên hành vi cũ; dùng được trên cả Windows và Linux):
+- `--tex-compress 0|1|2`: `0` tắt, `1` nén texture màu sRGB (DXT1/DXT5), `2` nén cả normal map.
+- `--tex-max <pixel>`: giới hạn cạnh lớn nhất của texture (ví dụ `1024` hoặc `512`; `0` không giới hạn).
+- `--tex-lazy 0|1`: `1` chỉ nạp texture của các `<look>` thực sự có vật thể dùng trong cảnh.
+- `--tex-dedup 0|1`: `1` dùng chung một texture GPU khi nhiều `<look>` trỏ tới cùng đường dẫn file.
+
+Bộ nhớ card đo thật (Windows 11, RTX 4070 SUPER, `--auto --fish-seed 42`, đo bằng bộ đếm `Dedicated Usage` của riêng tiến trình):
+
+| Cảnh | Mức | Cấu hình | VRAM đỉnh | Khung hình/giây (TB 20s cuối) |
+|---|---|---|---:|---:|
+| `network` (292,7 m) | `high` | Mặc định (`compress=0, max=0, lazy=0, dedup=0`) | `2.041,8 MB` | `165,5` |
+| `network` (292,7 m) | `high` | `--tex-lazy 1 --tex-dedup 1` | `1.584,4 MB` | `162,5` |
+| `network` (292,7 m) | `high` | `--tex-compress 1` | `1.473,0 MB` | `163,2` |
+| `network` (292,7 m) | `minimal` | Mặc định mới (`compress=1, max=1024, lazy=1, dedup=1`) | **`720,6 MB`** | **`232,2`** |
+| `network` (292,7 m) | `minimal` | `--tex-compress 2` (`max=1024, lazy=1, dedup=1`) | **`509,8 MB`** | `110,8` |
+| `inspection` (82 m) | `minimal` | Trước tối ưu (`compress=0, max=0, lazy=0, dedup=0`) | `1.105,5 MB` | `240,0` |
+| `inspection` (82 m) | `minimal` | Mặc định mới (`compress=1, max=1024, lazy=1, dedup=1`) | **`403,9 MB`** | **`237,2`** |
+| `inspection` (82 m) | `minimal` | `--tex-compress 2` (`max=1024, lazy=1, dedup=1`) | **`386,3 MB`** | **`240,0`** |
+
+- Card phải hỗ trợ **OpenGL 4.3** trở lên (yêu cầu của Stonefish). Chưa thử trên card rời 2 GB hay card tích hợp thật; các con số trên là số đo trên RTX 4070 SUPER.
+- AI ONNX (`--detector ai`) chạy trên **CPU** ở luồng riêng, không dùng VRAM.
+- Trên Windows: `MO_CUA_SO_3D_MOLA.bat` có sẵn mục `[5]` (`~0,40 GB`) và `[6]` (`~0,72 GB`) cho máy yếu.
+
 ### Phím điều khiển trong trình mô phỏng Standalone (Linux & Windows)
 | Phím | Chức năng |
 |---|---|

@@ -26,6 +26,8 @@
 #include "graphics/OpenGLOcean.h"
 
 #include <iostream>
+#include <cstdio>
+#include <cstdlib>
 #include <fstream>
 #include <unordered_set>
 #include "stb_image_write.h"
@@ -347,6 +349,15 @@ void OpenGLOcean::SetWaterType(GLfloat t)
     {
         lightAbsorption_ += fPart * (absorption_[id+1] - absorption_[id]);
         lightScattering_ += fPart * (scattering_[id+1] - scattering_[id]);
+    }
+    // MOLA addition (showcase only, NOT physical): STONEFISH_ABSORPTION_SCALE="r g b" scales the absorption
+    // per channel. Real water removes red within a few metres (0.46 1/m here), so a sunlit reef renders
+    // green/blue; scaling red down keeps object colours visible. Unset = original behaviour.
+    if(const char* e = std::getenv("STONEFISH_ABSORPTION_SCALE"))
+    {
+        float r = 1.f, g = 1.f, b = 1.f;
+        if(std::sscanf(e, "%f %f %f", &r, &g, &b) == 3)
+            lightAbsorption_ *= glm::vec3(r, g, b);
     }
 }
 

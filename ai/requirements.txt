@@ -1,0 +1,11 @@
+# Python packages for the AI tools (training, evaluation, dataset tools).
+# Install PyTorch first, matching your GPU (see ai/setup_ai_env.sh), then: pip install -r ai/requirements.txt
+numpy
+opencv-python
+onnx
+onnxruntime
+matplotlib
+pyyaml
+pillow
+scipy
+ultralytics   # only for detector v3 (ai/train_defect_detector_v3.py); AGPL-3.0

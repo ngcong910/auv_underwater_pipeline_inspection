@@ -1,0 +1,1 @@
+sim_time_s,species,mass_kg,rel_speed_mps,impulse_Ns,force_N,contact_body_x,contact_body_y,contact_body_z,max_attitude_err_deg,max_roll_err_deg,max_yaw_err_deg,max_pos_disp_m,recovery_time_s,jammed_thruster

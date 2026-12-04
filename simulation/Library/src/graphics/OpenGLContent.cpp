@@ -26,6 +26,11 @@
 #include "graphics/OpenGLContent.h"
 
 #include <map>
+#include <unordered_map>
+#include <cmath>
+#include <cstdlib>
+#include <cstdio>
+#include <cstdint>
 #include <algorithm>
 #include "core/SimulationApp.h"
 #include "core/SimulationManager.h"
@@ -51,6 +56,238 @@
 
 namespace sf
 {
+
+namespace
+{
+bool MolaTexStatsEnabled()
+{
+    const char* e = std::getenv("MOLA_TEX_STATS");
+    return e && e[0] != '\0' && std::atoi(e) != 0;
+}
+
+uint64_t MolaBytesPerPixel(GLenum fmt)
+{
+    switch(fmt)
+    {
+        case GL_RGBA32F: case GL_RGB32F: case GL_RGBA32UI: case GL_RGBA32I: return 16;
+        case GL_RGBA16F: case GL_RGB16F: case GL_RG32F: case GL_RGBA16: case GL_RGBA16UI: return 8;
+        case GL_R32F: case GL_RG16F: case GL_RGBA8: case GL_SRGB8_ALPHA8: case GL_RGB8: case GL_SRGB8:
+        case GL_DEPTH24_STENCIL8: case GL_DEPTH_COMPONENT32F: case GL_DEPTH_COMPONENT24:
+        case GL_R32UI: case GL_R32I: case GL_R11F_G11F_B10F: case GL_RGB10_A2: return 4;
+        case GL_R16F: case GL_R16UI: case GL_R16: case GL_RG8: case GL_DEPTH_COMPONENT16: return 2;
+        case GL_R8: case GL_R8UI: return 1;
+        default: return 4;
+    }
+}
+
+const char* MolaTexFmtName(GLint fmt)
+{
+    switch(fmt)
+    {
+        case GL_SRGB8: return "SRGB8";
+        case GL_SRGB8_ALPHA8: return "SRGB8_A8";
+        case GL_RGB8: return "RGB8";
+        case GL_RGBA8: return "RGBA8";
+        case 0x8C4C: return "SRGB_DXT1";
+        case 0x8C4F: return "SRGB_DXT5";
+        case 0x83F0: return "RGB_DXT1";
+        case 0x83F3: return "RGBA_DXT5";
+        case 0x8DBD: return "RG_RGTC2_BC5";
+        default: return "OTHER";
+    }
+}
+
+uint64_t MolaMeasureBoundTex2DBytes(GLint fallbackFmt)
+{
+    uint64_t total = 0;
+    for(GLint lvl = 0; lvl < 16; ++lvl)
+    {
+        GLint lw = 0, lh = 0;
+        glGetTexLevelParameteriv(GL_TEXTURE_2D, lvl, GL_TEXTURE_WIDTH, &lw);
+        glGetTexLevelParameteriv(GL_TEXTURE_2D, lvl, GL_TEXTURE_HEIGHT, &lh);
+        if(lw <= 0 || lh <= 0) break;
+        GLint isComp = 0;
+        glGetTexLevelParameteriv(GL_TEXTURE_2D, lvl, GL_TEXTURE_COMPRESSED, &isComp);
+        if(isComp)
+        {
+            GLint sz = 0;
+            glGetTexLevelParameteriv(GL_TEXTURE_2D, lvl, GL_TEXTURE_COMPRESSED_IMAGE_SIZE, &sz);
+            if(sz > 0) total += static_cast<uint64_t>(sz);
+        }
+        else
+        {
+            GLint ifmt = fallbackFmt;
+            glGetTexLevelParameteriv(GL_TEXTURE_2D, lvl, GL_TEXTURE_INTERNAL_FORMAT, &ifmt);
+            total += static_cast<uint64_t>(lw) * static_cast<uint64_t>(lh) * MolaBytesPerPixel(static_cast<GLenum>(ifmt));
+        }
+        if(lw == 1 && lh == 1) break;
+    }
+    return total;
+}
+
+struct MolaVramStats
+{
+    uint64_t colorTexCount = 0, colorTexBytes = 0;
+    uint64_t dataTexCount = 0, dataTexBytes = 0;
+    uint64_t internalTexCount = 0, internalTexBytes = 0;
+    uint64_t meshCount = 0, meshVerts = 0, meshTris = 0, meshBytes = 0;
+    uint64_t genTexCount = 0, genTexBytes = 0;
+
+    void Reset()
+    {
+        colorTexCount = colorTexBytes = 0;
+        dataTexCount = dataTexBytes = 0;
+        internalTexCount = internalTexBytes = 0;
+        meshCount = meshVerts = meshTris = meshBytes = 0;
+        genTexCount = genTexBytes = 0;
+    }
+
+    void PrintSummary() const
+    {
+        const double mb = 1048576.0;
+        std::printf("[VRAM-STATS] === OpenGLContent GPU Allocation Summary ===\n");
+        std::printf("[VRAM-STATS] Color textures (sRGB)  : %4llu textures | %7.2f MB\n",
+                    (unsigned long long)colorTexCount, colorTexBytes / mb);
+        std::printf("[VRAM-STATS] Data textures (normal) : %4llu textures | %7.2f MB\n",
+                    (unsigned long long)dataTexCount, dataTexBytes / mb);
+        std::printf("[VRAM-STATS] Internal textures      : %4llu textures | %7.2f MB\n",
+                    (unsigned long long)internalTexCount, internalTexBytes / mb);
+        std::printf("[VRAM-STATS] Scene textures TOTAL   : %4llu textures | %7.2f MB\n",
+                    (unsigned long long)(colorTexCount + dataTexCount + internalTexCount),
+                    (colorTexBytes + dataTexBytes + internalTexBytes) / mb);
+        std::printf("[VRAM-STATS] Meshes (VBO+IBO)       : %4llu objects  | %llu verts, %llu tris | %7.2f MB\n",
+                    (unsigned long long)meshCount, (unsigned long long)meshVerts,
+                    (unsigned long long)meshTris, meshBytes / mb);
+        std::printf("[VRAM-STATS] Generated textures/FBO : %4llu textures | %7.2f MB\n",
+                    (unsigned long long)genTexCount, genTexBytes / mb);
+        std::printf("[VRAM-STATS] Tracked GPU subtotal   : %7.2f MB\n",
+                    (colorTexBytes + dataTexBytes + internalTexBytes + meshBytes + genTexBytes) / mb);
+        std::fflush(stdout);
+    }
+};
+
+MolaVramStats g_molaVramStats;
+
+int MolaTexCompressMode()
+{
+    const char* e = std::getenv("STONEFISH_TEX_COMPRESS");
+    return e ? std::atoi(e) : 0;
+}
+
+int MolaTexMaxDim()
+{
+    const char* e = std::getenv("STONEFISH_TEX_MAX");
+    int v = e ? std::atoi(e) : 0;
+    return v > 0 ? v : 0;
+}
+
+bool MolaTexLazyEnabled()
+{
+    const char* e = std::getenv("STONEFISH_TEX_LAZY");
+    return e && e[0] != '\0' && std::atoi(e) != 0;
+}
+
+bool MolaTexDedupEnabled()
+{
+    const char* e = std::getenv("STONEFISH_TEX_DEDUP");
+    return e && e[0] != '\0' && std::atoi(e) != 0;
+}
+
+struct PendingLookTex
+{
+    std::string albedo;
+    std::string normal;
+    std::string temp;
+    GLfloat aniso = 0.f;
+    bool used = false;
+    bool loaded = false;
+};
+
+std::unordered_map<std::string, PendingLookTex> g_pendingLookTex;
+std::unordered_map<std::string, GLuint> g_texCache;
+std::unordered_map<GLuint, int> g_texRefCount;
+
+void MolaReleaseTex(GLuint tex)
+{
+    if(tex == 0) return;
+    auto it = g_texRefCount.find(tex);
+    if(it != g_texRefCount.end())
+    {
+        if(--(it->second) > 0) return;
+        g_texRefCount.erase(it);
+    }
+    glDeleteTextures(1, &tex);
+}
+
+void MolaMaterializeLook(Look& look)
+{
+    auto it = g_pendingLookTex.find(look.name);
+    if(it == g_pendingLookTex.end() || it->second.loaded) return;
+    PendingLookTex& p = it->second;
+    p.loaded = true;
+    p.used = true;
+    if(!p.albedo.empty()) look.albedoTexture = OpenGLContent::LoadTexture(p.albedo, true, false, p.aniso);
+    if(!p.normal.empty()) look.normalMap = OpenGLContent::LoadTexture(p.normal, false);
+    if(!p.temp.empty())   look.temperatureMap = OpenGLContent::LoadTexture(p.temp, false);
+}
+
+// High-quality box/area downscaler (with unit-vector renormalization for normal maps)
+std::vector<unsigned char> MolaDownscaleArea(const unsigned char* src, int sw, int sh, int ch,
+                                             int dw, int dh, bool isNormalMap)
+{
+    std::vector<unsigned char> dst(static_cast<size_t>(dw) * dh * ch);
+    const double sx = double(sw) / double(dw);
+    const double sy = double(sh) / double(dh);
+    for(int y = 0; y < dh; ++y)
+    {
+        int y0 = std::max(0, int(std::floor(y * sy)));
+        int y1 = std::min(sh, std::max(y0 + 1, int(std::ceil((y + 1) * sy))));
+        for(int x = 0; x < dw; ++x)
+        {
+            int x0 = std::max(0, int(std::floor(x * sx)));
+            int x1 = std::min(sw, std::max(x0 + 1, int(std::ceil((x + 1) * sx))));
+            double acc[4] = {0.0, 0.0, 0.0, 0.0};
+            int cnt = 0;
+            for(int j = y0; j < y1; ++j)
+            {
+                const unsigned char* row = src + static_cast<size_t>(j) * sw * ch;
+                for(int i = x0; i < x1; ++i)
+                {
+                    const unsigned char* px = row + static_cast<size_t>(i) * ch;
+                    for(int c = 0; c < ch; ++c) acc[c] += px[c];
+                    ++cnt;
+                }
+            }
+            auto toByte = [](double v) -> unsigned char {
+                double r = std::round(v);
+                if(r < 0.0) r = 0.0;
+                if(r > 255.0) r = 255.0;
+                return static_cast<unsigned char>(r);
+            };
+            unsigned char* out = &dst[(static_cast<size_t>(y) * dw + x) * ch];
+            if(isNormalMap && ch >= 3 && cnt > 0)
+            {
+                double nx = (acc[0] / cnt) / 127.5 - 1.0;
+                double ny = (acc[1] / cnt) / 127.5 - 1.0;
+                double nz = (acc[2] / cnt) / 127.5 - 1.0;
+                double len = std::sqrt(nx * nx + ny * ny + nz * nz);
+                if(len > 1e-5) { nx /= len; ny /= len; nz /= len; }
+                else { nx = 0.0; ny = 0.0; nz = 1.0; }
+                out[0] = toByte((nx * 0.5 + 0.5) * 255.0);
+                out[1] = toByte((ny * 0.5 + 0.5) * 255.0);
+                out[2] = toByte((nz * 0.5 + 0.5) * 255.0);
+                if(ch == 4) out[3] = toByte(acc[3] / cnt);
+            }
+            else if(cnt > 0)
+            {
+                for(int c = 0; c < ch; ++c)
+                    out[c] = toByte(acc[c] / cnt);
+            }
+        }
+    }
+    return dst;
+}
+} // anonymous namespace
 
 OpenGLContent::OpenGLContent()
 {
@@ -544,19 +781,38 @@ void OpenGLContent::Finalize()
     cInfo("Finalizing OpenGL rendering pipeline...");
     OpenGLLight::Init(lights_);
     CreatePhysicalLook("__Default__", glm::vec3(0.5f), 0.5f);
+    if(MolaTexLazyEnabled() && !g_pendingLookTex.empty())
+    {
+        size_t loadedCnt = 0, skippedCnt = 0;
+        for(auto& lk : looks_)
+        {
+            auto it = g_pendingLookTex.find(lk.name);
+            if(it == g_pendingLookTex.end()) continue;
+            if(it->second.used) { MolaMaterializeLook(lk); ++loadedCnt; }
+            else { ++skippedCnt; }
+        }
+        if(MolaTexStatsEnabled())
+            std::printf("[VRAM-STATS] Lazy looks: loaded=%zu skipped_unused=%zu\n", loadedCnt, skippedCnt);
+    }
+    if(MolaTexStatsEnabled())
+        g_molaVramStats.PrintSummary();
 }
 
 void OpenGLContent::DestroyContent()
 {
+    g_molaVramStats.Reset();
     for(size_t i=0; i<looks_.size(); ++i)
     {
         if(looks_[i].albedoTexture != 0)
-            glDeleteTextures(1, &looks_[i].albedoTexture);
+            MolaReleaseTex(looks_[i].albedoTexture);
         if(looks_[i].normalMap != 0)
-            glDeleteTextures(1, &looks_[i].normalMap);
+            MolaReleaseTex(looks_[i].normalMap);
         if(looks_[i].temperatureMap != 0)
-            glDeleteTextures(1, &looks_[i].temperatureMap);
+            MolaReleaseTex(looks_[i].temperatureMap);
     }
+    g_pendingLookTex.clear();
+    g_texCache.clear();
+    g_texRefCount.clear();
     looks_.clear();
     lookNameManager_.ClearNames();
     currentLookName_ = "";
@@ -841,7 +1097,12 @@ void OpenGLContent::DrawObject(int objectId, int lookId, const glm::mat4& M)
             if(lookId < 0)
                 UseLook(GetLook(looks_.size()-1), false, M); // Use default look
             else
+            {
+                if((size_t)lookId < looks_.size() && !g_pendingLookTex.empty()
+                   && looks_[lookId].albedoTexture == 0 && looks_[lookId].normalMap == 0)
+                    MolaMaterializeLook(looks_[lookId]);
                 UseLook(GetLook(lookId), objects_[objectId].texturable, M); // Use user defined look
+            }
         }
         break;
 
@@ -924,7 +1185,12 @@ void OpenGLContent::DrawCable(size_t cableId, GLfloat radius, const std::vector<
             if (lookId < 0)
                 UseCableLook(GetLook(looks_.size() - 1), radius); // Use default look
             else
+            {
+                if((size_t)lookId < looks_.size() && !g_pendingLookTex.empty()
+                   && looks_[lookId].albedoTexture == 0 && looks_[lookId].normalMap == 0)
+                    MolaMaterializeLook(looks_[lookId]);
                 UseCableLook(GetLook(lookId), radius); // Use user defined look
+            }
         }
             break;
     
@@ -1276,6 +1542,11 @@ unsigned int OpenGLContent::BuildObject(Mesh* mesh)
     OpenGLState::BindVertexArray(0);
     
     objects_.push_back(obj);
+    g_molaVramStats.meshCount += 1;
+    g_molaVramStats.meshVerts += static_cast<uint64_t>(mesh->GetNumOfVertices());
+    g_molaVramStats.meshTris += static_cast<uint64_t>(mesh->faces.size());
+    g_molaVramStats.meshBytes += static_cast<uint64_t>(mesh->GetVertexSize()) * static_cast<uint64_t>(mesh->GetNumOfVertices())
+                               + static_cast<uint64_t>(sizeof(Face)) * static_cast<uint64_t>(mesh->faces.size());
     return (unsigned int)objects_.size()-1;
 }
 
@@ -1312,7 +1583,15 @@ std::string OpenGLContent::CreateSimpleLook(std::string_view name, glm::vec3 rgb
     look.reflectivity = reflectivity;
     look.params.push_back(specular);
     look.params.push_back(shininess);
-    if(albedoTexturePath != "") look.albedoTexture = LoadTexture(albedoTexturePath);
+    if(MolaTexLazyEnabled())
+    {
+        if(albedoTexturePath != "")
+            g_pendingLookTex[look.name] = PendingLookTex{std::string(albedoTexturePath), "", "", 0.f, false, false};
+    }
+    else
+    {
+        if(albedoTexturePath != "") look.albedoTexture = LoadTexture(albedoTexturePath);
+    }
     looks_.push_back(look);
     return look.name;
 }
@@ -1328,9 +1607,18 @@ std::string OpenGLContent::CreatePhysicalLook(std::string_view name, glm::vec3 r
     look.reflectivity = reflectivity;
     look.params.push_back(roughness);
     look.params.push_back(metalness);
-    if(albedoTexturePath != "") look.albedoTexture = LoadTexture(albedoTexturePath, true, false, maxAnisotropy_);
-    if(normalMapPath != "") look.normalMap = LoadTexture(normalMapPath, false);
-    if(temperatureMapPath != "") look.temperatureMap = LoadTexture(temperatureMapPath, false);
+    if(MolaTexLazyEnabled())
+    {
+        if(albedoTexturePath != "" || normalMapPath != "" || temperatureMapPath != "")
+            g_pendingLookTex[look.name] = PendingLookTex{std::string(albedoTexturePath), std::string(normalMapPath),
+                                                         std::string(temperatureMapPath), maxAnisotropy_, false, false};
+    }
+    else
+    {
+        if(albedoTexturePath != "") look.albedoTexture = LoadTexture(albedoTexturePath, true, false, maxAnisotropy_);
+        if(normalMapPath != "") look.normalMap = LoadTexture(normalMapPath, false);
+        if(temperatureMapPath != "") look.temperatureMap = LoadTexture(temperatureMapPath, false);
+    }
     look.temperatureRange = temperatureRange;
     looks_.push_back(look);
     return look.name;
@@ -1382,7 +1670,11 @@ int OpenGLContent::GetLookId(std::string_view name)
         return l.name == name;
     });
     if (it != looks_.end())
+    {
+        auto pit = g_pendingLookTex.find(it->name);
+        if(pit != g_pendingLookTex.end()) pit->second.used = true;
         return static_cast<int>(std::distance(looks_.begin(), it));
+    }
     else
         return -1; // Default look
 }
@@ -1403,6 +1695,19 @@ const Look& OpenGLContent::GetLook(size_t id)
 //Static methods
 GLuint OpenGLContent::LoadTexture(std::string_view filename, bool srgb, bool alpha, GLfloat anisotropy, bool internal)
 {
+    const bool useDedup = !internal && MolaTexDedupEnabled();
+    std::string cacheKey;
+    if(useDedup)
+    {
+        cacheKey = std::string(filename) + (srgb ? "|1|" : "|0|") + (alpha ? "1" : "0");
+        auto cit = g_texCache.find(cacheKey);
+        if(cit != g_texCache.end())
+        {
+            g_texRefCount[cit->second] += 1;
+            return cit->second;
+        }
+    }
+
     int width, height, channels;
     int reqChannels = alpha ? 4 : 3;
     GLuint texture;
@@ -1433,13 +1738,46 @@ GLuint OpenGLContent::LoadTexture(std::string_view filename, bool srgb, bool alp
     }
 
     cInfo("Loaded texture from: %s", std::string(filename).c_str());
-    
+
+    // MOLA addition: optional max-dimension cap (STONEFISH_TEX_MAX) + GPU S3TC compression (STONEFISH_TEX_COMPRESS).
+    const int texCompress = MolaTexCompressMode();
+    const int texMax = internal ? 0 : MolaTexMaxDim();
+    const unsigned char* uploadPtr = dataBuffer;
+    std::vector<unsigned char> resizedBuf;
+    if(texMax > 0 && (width > texMax || height > texMax))
+    {
+        double sc = double(texMax) / double(std::max(width, height));
+        int newW = std::max(4, int(std::round(width * sc)));
+        int newH = std::max(4, int(std::round(height * sc)));
+        if(texCompress > 0)
+        {
+            newW = std::max(4, (newW + 2) & ~3);
+            newH = std::max(4, (newH + 2) & ~3);
+        }
+        resizedBuf = MolaDownscaleArea(dataBuffer, width, height, reqChannels, newW, newH, !srgb);
+        width = newW;
+        height = newH;
+        uploadPtr = resizedBuf.data();
+    }
+
     glGenTextures(1, &texture);
     OpenGLState::BindTexture(TEX_BASE, GL_TEXTURE_2D, texture);
-    if(srgb)
-        glTexImage2D(GL_TEXTURE_2D, 0, alpha ? GL_SRGB8_ALPHA8 : GL_SRGB8, width, height, 0, alpha ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, dataBuffer);
+    const bool compress = !internal && width >= 64 && height >= 64 && (srgb ? texCompress >= 1 : texCompress >= 2);
+    GLint internalFormat = srgb ? (alpha ? GL_SRGB8_ALPHA8 : GL_SRGB8) : (alpha ? GL_RGBA8 : GL_RGB8);
+    GLint actualFmt = internalFormat;
+    if(compress)
+    {
+        const GLint dxt = srgb ? (alpha ? 0x8C4F /*SRGB_ALPHA_S3TC_DXT5*/ : 0x8C4C /*SRGB_S3TC_DXT1*/)
+                               : (alpha ? 0x83F3 /*RGBA_S3TC_DXT5*/ : 0x83F0 /*RGB_S3TC_DXT1*/);
+        while(glGetError() != GL_NO_ERROR) {}
+        glTexImage2D(GL_TEXTURE_2D, 0, dxt, width, height, 0, alpha ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, uploadPtr);
+        if(glGetError() != GL_NO_ERROR) // driver without S3TC: fall back to the uncompressed format
+            glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, alpha ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, uploadPtr);
+        else
+            actualFmt = dxt;
+    }
     else
-        glTexImage2D(GL_TEXTURE_2D, 0, alpha ? GL_RGBA8 : GL_RGB8, width, height, 0, alpha? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, dataBuffer);
+        glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height, 0, alpha ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, uploadPtr);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     if(anisotropy > 0.f)
@@ -1447,10 +1785,40 @@ GLuint OpenGLContent::LoadTexture(std::string_view filename, bool srgb, bool alp
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     glGenerateMipmap(GL_TEXTURE_2D);
+
+    if(MolaTexStatsEnabled())
+    {
+        uint64_t bytes = MolaMeasureBoundTex2DBytes(actualFmt);
+        if(internal)
+        {
+            g_molaVramStats.internalTexCount += 1;
+            g_molaVramStats.internalTexBytes += bytes;
+        }
+        else if(srgb)
+        {
+            g_molaVramStats.colorTexCount += 1;
+            g_molaVramStats.colorTexBytes += bytes;
+        }
+        else
+        {
+            g_molaVramStats.dataTexCount += 1;
+            g_molaVramStats.dataTexBytes += bytes;
+        }
+        std::printf("[TEX-STAT] %-5s %4dx%-4d %-11s %6.2f MB  %s\n",
+                    internal ? "int" : (srgb ? "color" : "data"),
+                    width, height, MolaTexFmtName(actualFmt),
+                    bytes / 1048576.0, std::string(filename).c_str());
+    }
     OpenGLState::UnbindTexture(TEX_BASE);
     
     stbi_image_free(dataBuffer);
-    
+
+    if(useDedup && texture != 0)
+    {
+        g_texCache[cacheKey] = texture;
+        g_texRefCount[texture] = 1;
+    }
+
     return texture;
 }
 
@@ -1541,6 +1909,22 @@ GLuint OpenGLContent::GenerateTexture(GLenum target, glm::uvec3 dimensions, GLen
             glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             glGenerateMipmap(target);
             break;
+    }
+
+    if(MolaTexStatsEnabled())
+    {
+        uint64_t w = std::max<uint64_t>(1, dimensions.x);
+        uint64_t h = (target == GL_TEXTURE_1D) ? 1 : std::max<uint64_t>(1, dimensions.y);
+        uint64_t d = (target == GL_TEXTURE_2D_ARRAY || target == GL_TEXTURE_3D) ? std::max<uint64_t>(1, dimensions.z) : 1;
+        uint64_t b = w * h * d * MolaBytesPerPixel(internalFormat);
+        if(fm == FilteringMode::BILINEAR_MIPMAP || fm == FilteringMode::TRILINEAR)
+            b = (b * 4) / 3;
+        g_molaVramStats.genTexCount += 1;
+        g_molaVramStats.genTexBytes += b;
+        if(b >= 524288)
+            std::printf("[GEN-TEX] tgt=0x%x %llux%llux%llu fmt=0x%x %6.2f MB\n",
+                        (unsigned)target, (unsigned long long)w, (unsigned long long)h, (unsigned long long)d,
+                        (unsigned)internalFormat, b / 1048576.0);
     }
 
     OpenGLState::UnbindTexture(TEX_BASE);

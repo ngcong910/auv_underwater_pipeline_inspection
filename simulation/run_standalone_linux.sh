@@ -14,12 +14,16 @@ if [ ! -x "$BIN" ]; then
 fi
 
 SCENE="${1:-network}"
+# "<scene>_rov" (network_rov, inspection_rov) = same scene with the ROV shell + manipulator arms
+ROV_SUFFIX=""
+if [[ "$SCENE" == *_rov ]]; then ROV_SUFFIX="_rov"; SCENE="${SCENE%_rov}"; fi
 QUALITY="${2:-high}"
 shift $(($# >= 2 ? 2 : $#)) || true
 
 case "$SCENE" in
     network)    SCN_PATH="$PKG_DIR/scenarios/pipeline_network.scn" ;;
     gallery)    SCN_PATH="$PKG_DIR/scenarios/defect_gallery.scn" ;;
+    reef)       SCN_PATH="$PKG_DIR/scenarios/coral_reef.scn" ;;
     inspection) SCN_PATH="$PKG_DIR/scenarios/pipeline_inspection.scn" ;;
     trainval)   SCN_PATH="$PKG_DIR/scenarios/dataset_trainval.scn" ;;
     test)       SCN_PATH="$PKG_DIR/scenarios/dataset_test.scn" ;;
@@ -32,6 +36,7 @@ case "$SCENE" in
         fi
         ;;
 esac
+if [ -n "$ROV_SUFFIX" ]; then SCN_PATH="${SCN_PATH%.scn}_rov.scn"; fi
 
 EXTRA_ARGS=("$@")
 JOINED=" ${EXTRA_ARGS[*]:-} "
@@ -50,6 +55,12 @@ if [ "$SCENE" = "network" ] && [[ "$JOINED" != *" --turbidity-zones "* ]] && [ -
 fi
 if { [ "$SCENE" = "inspection" ] || [ "$SCENE" = "network" ]; } && [[ "$JOINED" != *" --report-dir "* ]]; then
     EXTRA_ARGS+=("--report-dir" "$REPO_ROOT/reports")
+fi
+# Coral reef showcase: clear, sunlit water unless the caller sets these
+if [ "$SCENE" = "reef" ]; then
+    [[ "$JOINED" == *" --jerlov "* ]] || EXTRA_ARGS+=("--jerlov" "0.0")
+    [[ "$JOINED" == *" --sun-elev "* ]] || EXTRA_ARGS+=("--sun-elev" "68")
+    [[ "$JOINED" == *" --physical-water "* ]] || EXTRA_ARGS+=("--vivid")
 fi
 if [ "$SCENE" = "gallery" ] && [[ "$JOINED" != *" --free-cam "* ]]; then
     EXTRA_ARGS+=("--free-cam")

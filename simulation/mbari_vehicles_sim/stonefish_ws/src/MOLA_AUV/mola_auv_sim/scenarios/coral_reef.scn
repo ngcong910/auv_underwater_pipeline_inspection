@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<scenario>
+    <!-- Coral reef showcase (tools/gen_coral_reef_blender.py): clear water, bright sun, 197 corals/rocks,
+         153 fish on looping paths. Not a pipeline-inspection scene: there is no pipe and no defect. -->
+    <environment>
+        <ned latitude="41.7777" longitude="3.0333"/>
+        <ocean>
+            <water density="1031.0" jerlov="0.0"/>
+            <waves height="0.0"/>
+            <particles enabled="true"/>
+            <current type="uniform">
+                <velocity xyz="0.02 0.03 0.0"/>
+            </current>
+        </ocean>
+        <atmosphere>
+            <sun azimuth="35.0" elevation="68.0"/>
+        </atmosphere>
+    </environment>
+    <include file="$(find mola_auv_sim)/scenarios/materials_looks.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/inspection_looks.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/reef_looks.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/reef_static.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/reef_fish.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/mola_auv_reef.scn"/>
+</scenario>

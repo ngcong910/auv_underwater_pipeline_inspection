@@ -32,7 +32,15 @@ jobs:
           cmake --build simulation/build -j "$(nproc)"
           cmake --install simulation/build
 
-      - name: Build MOLA standalone simulator (Linux ELF)
+      - name: Download ONNX Runtime C++ package (CPU) for the AI detector
+        run: |
+          ORT_VERSION=1.23.2
+          mkdir -p simulation/third_party
+          curl -fL "https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-linux-x64-${ORT_VERSION}.tgz" \
+            | tar -xz -C simulation/third_party
+          echo "ONNXRUNTIME_ROOT=$PWD/simulation/third_party/onnxruntime-linux-x64-${ORT_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build MOLA standalone simulator (Linux ELF, AI ONNX enabled)
         run: |
           cmake -S simulation/mola_standalone -B simulation/mola_standalone/build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
@@ -40,6 +48,8 @@ jobs:
           cmake --build simulation/mola_standalone/build -j "$(nproc)"
           file simulation/mola_standalone/build/mola_pipeline_sim
           ldd simulation/mola_standalone/build/mola_pipeline_sim
+          # Fail the job if the binary was built without ONNX Runtime (silent fallback to classic CV)
+          ldd simulation/mola_standalone/build/mola_pipeline_sim | grep -q libonnxruntime
 
       - name: Verify Python tools syntax
         run: |
@@ -52,4 +62,5 @@ jobs:
           path: |
             simulation/mola_standalone/build/mola_pipeline_sim
             simulation/install/lib/libStonefish.so*
+            simulation/third_party/onnxruntime-linux-x64-*/lib/libonnxruntime.so*
             simulation/install/share/Stonefish/shaders/

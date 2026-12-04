@@ -47,3 +47,16 @@ reports/ekf_vs_gt.csv
 
 # Archived Gazebo workspace; this project currently uses Stonefish
 simulation/mbari_vehicles_sim/gazebo_ws/
+
+# Detector v3 (ultralytics): downloaded COCO weights, training runs, logs
+/yolov8*.pt
+/yolo11*.pt
+ai/runs/
+simulation/third_party/
+ai/*.log
+ai/models/_eval_*.onnx
+
+# Blender backups, per-run metric dumps with local paths
+*.blend1
+ai/v1_on_visible/
+ai/v2/

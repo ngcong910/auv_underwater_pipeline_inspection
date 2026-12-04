@@ -129,6 +129,13 @@ struct RunOptions
     std::string turbidityZonesPath;
     bool forceMudTest = false;
     int fishCount = 264;
+    bool fishCountSet = false;
+    int winW = 0, winH = 0; // --window WxH, 0 = preset default
+    int texCompress = -1;   // --tex-compress 0|1|2, -1 = preset default
+    bool vivid = false;     // --vivid: showcase colours (weaker red/green absorption), not physical
+    int texMax = -1;        // --tex-max <px>, 0 = unlimited, -1 = preset default
+    int texLazy = -1;       // --tex-lazy 0|1, -1 = preset default
+    int texDedup = -1;      // --tex-dedup 0|1, -1 = preset default
     double fishAggression = 0.55;
     uint32_t fishSeed = 42;
     bool noFish = false;
@@ -2486,7 +2493,18 @@ int main(int argc, const char* argv[])
         else if (a == "--light-level" && i + 1 < argc) opts.lightLevelStr = argv[++i];
         else if (a == "--turbidity-zones" && i + 1 < argc) opts.turbidityZonesPath = argv[++i];
         else if (a == "--force-mud-test") opts.forceMudTest = true;
-        else if (a == "--fish" && i + 1 < argc) opts.fishCount = std::atoi(argv[++i]);
+        else if (a == "--fish" && i + 1 < argc) { opts.fishCount = std::atoi(argv[++i]); opts.fishCountSet = true; }
+        else if (a == "--vivid") opts.vivid = true;
+        else if (a == "--tex-compress" && i + 1 < argc) opts.texCompress = std::clamp(std::atoi(argv[++i]), 0, 2);
+        else if (a == "--tex-max" && i + 1 < argc) opts.texMax = std::max(0, std::atoi(argv[++i]));
+        else if (a == "--tex-lazy" && i + 1 < argc) opts.texLazy = std::atoi(argv[++i]) ? 1 : 0;
+        else if (a == "--tex-dedup" && i + 1 < argc) opts.texDedup = std::atoi(argv[++i]) ? 1 : 0;
+        else if (a == "--window" && i + 1 < argc)
+        {
+            int w = 0, h = 0;
+            if (std::sscanf(argv[++i], "%dx%d", &w, &h) == 2 && w >= 640 && h >= 360) { opts.winW = w; opts.winH = h; }
+            else std::printf("[WARN] --window expects WxH with at least 640x360, ignored\n");
+        }
         else if (a == "--fish-aggression" && i + 1 < argc) opts.fishAggression = std::atof(argv[++i]);
         else if (a == "--fish-seed" && i + 1 < argc) opts.fishSeed = static_cast<uint32_t>(std::strtoul(argv[++i], nullptr, 10));
         else if (a == "--no-fish") opts.noFish = true;
@@ -2528,10 +2546,41 @@ int main(int argc, const char* argv[])
     else if (opts.forceLightsOn || opts.autoStart) { g_cmd.lightsOn.store(true); g_cmd.lightsChanged.store(true); }
     if (!opts.collectV2Dir.empty()) g_cmd.showPip.store(false);
 
+    // "minimal" = preset for weak / low-VRAM GPUs: small window, no shadows/AO/SSR/AA, fewer fish.
+    // The onboard camera, FLS and physics are unchanged, so autonomy and AI behave the same.
+    const bool minimal = opts.quality == "minimal";
+    if (minimal && !opts.fishCountSet) opts.fishCount = 60;
+    // GPU texture VRAM options (read by OpenGLContent): defaults preserve original behaviour on high/medium/low.
+    {
+        auto setEnv = [](const char* k, const std::string& v) {
+#ifdef _WIN32
+            _putenv_s(k, v.c_str());
+#else
+            setenv(k, v.c_str(), 1);
+#endif
+        };
+        const int tc = opts.texCompress >= 0 ? opts.texCompress : (minimal ? 1 : 0);
+        const int tm = opts.texMax >= 0 ? opts.texMax : (minimal ? 1024 : 0);
+        const int tl = opts.texLazy >= 0 ? opts.texLazy : (minimal ? 1 : 0);
+        const int td = opts.texDedup >= 0 ? opts.texDedup : (minimal ? 1 : 0);
+        if (opts.vivid)
+        {
+            // Read by OpenGLOcean::SetWaterType. Showcase only (NOT physical): never collect datasets with it.
+            setEnv("STONEFISH_ABSORPTION_SCALE", "0.10 0.55 1.0");
+            std::printf("[GFX] --vivid: water absorption scaled by (0.10 0.55 1.0), not physical\n");
+        }
+        setEnv("STONEFISH_TEX_COMPRESS", std::to_string(tc));
+        setEnv("STONEFISH_TEX_MAX", std::to_string(tm));
+        setEnv("STONEFISH_TEX_LAZY", std::to_string(tl));
+        setEnv("STONEFISH_TEX_DEDUP", std::to_string(td));
+        if (tc > 0 || tm > 0 || tl > 0 || td > 0)
+            std::printf("[GFX] Texture opts: compress=%d max=%d lazy=%d dedup=%d\n", tc, tm, tl, td);
+    }
     RenderSettings s;
-    s.windowW = opts.collectV2Dir.empty() ? 1600 : 800;
-    s.windowH = opts.collectV2Dir.empty() ? 900 : 450;
-    RenderQuality q = opts.quality == "low" ? RenderQuality::LOW : opts.quality == "medium" ? RenderQuality::MEDIUM : RenderQuality::HIGH;
+    s.windowW = opts.collectV2Dir.empty() ? (minimal ? 1024 : 1600) : 800;
+    s.windowH = opts.collectV2Dir.empty() ? (minimal ? 576 : 900) : 450;
+    if (opts.winW > 0 && opts.collectV2Dir.empty()) { s.windowW = opts.winW; s.windowH = opts.winH; }
+    RenderQuality q = (opts.quality == "low" || minimal) ? RenderQuality::LOW : opts.quality == "medium" ? RenderQuality::MEDIUM : RenderQuality::HIGH;
     if (!opts.collectV2Dir.empty())
     {
         s.shadows = RenderQuality::MEDIUM;
@@ -2545,6 +2594,7 @@ int main(int argc, const char* argv[])
     {
         s.shadows = q; s.ao = opts.quality == "low" ? RenderQuality::DISABLED : q; s.atmosphere = q; s.ocean = q; s.aa = q;
         s.ssr = opts.quality == "low" ? RenderQuality::DISABLED : q;
+        if (minimal) s.shadows = s.ao = s.aa = s.ssr = RenderQuality::DISABLED;
     }
     s.verticalSync = opts.collectV2Dir.empty();
 
