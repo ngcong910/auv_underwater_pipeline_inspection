@@ -1,8 +1,30 @@
 # MOLA AUV — Mô phỏng Kiểm Tra Đường Ống Biển Sâu & Tạo Bộ Dữ Liệu S1–S4 (Stonefish 1.6)
 
-Dự án mô phỏng tàu lặn tự hành **MOLA AUV** kiểm tra đường ống dầu khí dưới biển sâu trên **Stonefish 1.6** (hỗ trợ cả **Ubuntu Linux — ROS 2 / Standalone** và **Windows Native**, đạt **80–166 FPS** trên RTX 4070 SUPER ở thiết lập `high`).
+Dự án mô phỏng tàu lặn tự hành **MOLA AUV / ROV** kiểm tra đường ống dầu khí dưới biển sâu trên **Stonefish 1.6** (hỗ trợ cả **Ubuntu Linux — Bản đóng sẵn / Standalone / ROS 2** và **Windows Native**, đạt **80–166 FPS** trên RTX 4070 SUPER ở thiết lập `high`).
 
-> Tài liệu chi tiết: [README_INSPECTION.md](README_INSPECTION.md) · Nhật ký nâng cấp & kiểm chứng thật: [CHANGELOG_NANG_CAP.md](CHANGELOG_NANG_CAP.md)
+> Tài liệu chi tiết: [README_INSPECTION.md](README_INSPECTION.md) · Nhật ký nâng cấp & kiểm chứng thật: [CHANGELOG_NANG_CAP.md](CHANGELOG_NANG_CAP.md) · Hướng dẫn gói Linux: [packaging/linux/README_LINUX.md](packaging/linux/README_LINUX.md)
+
+---
+
+## Tải bản đóng sẵn cho Ubuntu (Giải nén là chạy)
+
+Không cần biên dịch, không cần cài ROS 2, không cần Blender. Tải gói `.tar.gz` mới nhất (Ubuntu 24.04 `x86_64`, kèm sẵn **robot ROV có hai tay kẹp** làm mặc định và **AI ONNX v3**) tại trang **[GitHub Releases](https://github.com/ngcong910/auv_underwater_pipeline_inspection/releases)**:
+
+```bash
+# 1) Cài 3 thư viện runtime hệ thống (chỉ cần 1 lần)
+sudo apt-get update && sudo apt-get install -y libsdl2-2.0-0 libfreetype6 libgomp1
+
+# 2) Giải nén gói đã tải từ Releases
+tar -xzf mola-auv-sim-*.tar.gz && cd mola-auv-sim-*
+
+# 3) Kiểm tra môi trường và chạy (mặc định mở mạng ống 292,7 m với robot ROV mới)
+./run.sh --check && ./run.sh network high
+```
+
+- **Yêu cầu máy:** Ubuntu 24.04 LTS (`x86_64`), card đồ hoạ hỗ trợ **OpenGL ≥ 4.3** (nếu dùng card NVIDIA cần cài sẵn driver NVIDIA). Trên laptop hai card (Intel/AMD + NVIDIA), chạy bằng card rời với `USE_PRIME=1 ./run.sh network high`.
+- **Card 2–4 GB VRAM (ví dụ GTX 1650 4 GB):** dùng mức `minimal` (`./run.sh network minimal` ~`0,72 GB` VRAM, `./run.sh inspection minimal` ~`0,40 GB` VRAM — số đo trên Windows / RTX 4070 SUPER, xem bảng VRAM ở mục 4 bên dưới).
+- **Chọn robot & bật AI v3:** `./run.sh network high --auto --detector ai` (tự nối `defect_detector_v3.onnx`); quay về robot MOLA cũ bằng `./run.sh network_mola high` hoặc `ROBOT=mola ./run.sh network high`.
+- **Không bao gồm trong gói đóng sẵn:** ROS 2, công cụ huấn luyện AI (`ai/train_*.py`), checkpoint `.pt`, và bộ dữ liệu ảnh S1–S4 / `pipeline_v2`.
 
 ---
 

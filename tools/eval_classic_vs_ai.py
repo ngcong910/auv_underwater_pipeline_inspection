@@ -21,11 +21,45 @@ from collections import defaultdict
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-EXE = ROOT.parent / "windows_native" / "mola_pipeline_win" / "build" / "mola_pipeline_win.exe"
 PKG = ROOT / "simulation" / "mbari_vehicles_sim" / "stonefish_ws" / "src" / "MOLA_AUV" / "mola_auv_sim"
 CLASSES_8 = ["crack", "corrosion", "mechanical", "coating", "joint_anode", "leak", "biofouling", "combined"]
 CORE_3 = ["crack", "corrosion", "mechanical"]
 CLS_ALIAS = {"wear": "mechanical"}
+
+
+def find_sim_executable() -> tuple[pathlib.Path, dict]:
+    """Locate mola_pipeline_sim (Linux) or mola_pipeline_win.exe (Windows) without hardcoded user paths."""
+    env = os.environ.copy()
+    candidates = []
+    if env.get("MOLA_SIM_EXE"):
+        candidates.append(pathlib.Path(env["MOLA_SIM_EXE"]))
+    if sys.platform == "win32":
+        candidates.append(ROOT.parent / "windows_native" / "mola_pipeline_win" / "build" / "mola_pipeline_win.exe")
+        candidates.append(ROOT / "simulation" / "mola_standalone" / "build" / "mola_pipeline_sim.exe")
+    else:
+        candidates.append(ROOT / "simulation" / "mola_standalone" / "build" / "mola_pipeline_sim")
+    for p in candidates:
+        if p.is_file():
+            if sys.platform == "win32":
+                extra = []
+                sf_dir = env.get("STONEFISH_WIN_DIR")
+                if sf_dir:
+                    extra.append(str(pathlib.Path(sf_dir) / "build"))
+                msys_bin = env.get("MSYS_BIN")
+                if msys_bin:
+                    extra.append(msys_bin)
+                if extra:
+                    env["PATH"] = os.pathsep.join(extra) + os.pathsep + env.get("PATH", "")
+            else:
+                sf_lib = ROOT / "simulation" / "install" / "lib"
+                if sf_lib.is_dir():
+                    env["LD_LIBRARY_PATH"] = f"{sf_lib}:{env.get('LD_LIBRARY_PATH', '')}".rstrip(":")
+            return p, env
+    tried = ", ".join(str(c) for c in candidates)
+    raise FileNotFoundError(
+        f"MOLA simulator executable not found (checked: {tried}). "
+        "Build it first or set the MOLA_SIM_EXE environment variable."
+    )
 
 
 def iou_xywh(a, b) -> float:
@@ -198,8 +232,7 @@ def main():
     sub_list_p = ROOT / "reports" / "v2_test_subset_eval.txt"
     sub_list_p.write_text("\n".join(str(args.dataset / l) for l in sub_lines) + "\n", encoding="utf-8")
 
-    env = os.environ.copy()
-    env["PATH"] = r"E:\stonefish_win\build;C:\msys64\ucrt64\bin;" + env.get("PATH", "")
+    exe_path, env = find_sim_executable()
 
     cls_out = ROOT / "reports" / "replay_eval_classic.json"
     ai_out = ROOT / "reports" / "replay_eval_ai.json"
@@ -207,7 +240,7 @@ def main():
     for det_mode, trk_mode, out_p in [("classic", "classic", cls_out), ("ai", "ai", ai_out)]:
         print(f"[BENCH] Running C++ --replay-images ({det_mode}) over {len(sub_lines)} test frames...", flush=True)
         subprocess.run([
-            str(EXE), str(PKG), str(PKG / "scenarios" / "pipeline_network.scn"), "low",
+            str(exe_path), str(PKG), str(PKG / "scenarios" / "pipeline_network.scn"), "low",
             "--replay-images", str(sub_list_p), "--detector", det_mode, "--pipe-tracker", trk_mode,
             "--onnx-det", str(ROOT / "ai" / "models" / "defect_detector.onnx"),
             "--onnx-seg", str(ROOT / "ai" / "models" / "pipe_seg.onnx"),
@@ -230,7 +263,7 @@ def main():
             rdir.mkdir(parents=True, exist_ok=True)
             print(f"[BENCH] Running live 40s network slice (--detector {det_mode})...", flush=True)
             subprocess.run([
-                str(EXE), str(PKG), str(PKG / "scenarios" / "pipeline_network.scn"), "high",
+                str(exe_path), str(PKG), str(PKG / "scenarios" / "pipeline_network.scn"), "high",
                 "--waypoints", str(ROOT / "config" / "network_waypoints.csv"),
                 "--auto", "--speed", "0.55", "--exit-after", "40", "--detector", det_mode, "--pipe-tracker", det_mode,
                 "--onnx-det", str(ROOT / "ai" / "models" / "defect_detector.onnx"),

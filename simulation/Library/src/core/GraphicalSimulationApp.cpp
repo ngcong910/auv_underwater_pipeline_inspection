@@ -26,6 +26,7 @@
 #include "core/GraphicalSimulationApp.h"
 
 #include <chrono>
+#include <cstdlib>
 #include <thread>
 #include "core/SimulationManager.h"
 #include "core/Robot.h"
@@ -51,11 +52,21 @@ GraphicalSimulationApp::GraphicalSimulationApp(std::string_view title, std::stri
     RenderSettings r, HelperSettings h, std::unique_ptr<SimulationManager> sim)
 : SimulationApp(title, dataDirPath, std::move(sim))
 {
+    const char* envShaderDir = std::getenv("STONEFISH_SHADER_PATH");
+    if (envShaderDir != nullptr && envShaderDir[0] != '\0')
+    {
+        shaderPath_ = envShaderDir;
+        if (shaderPath_.back() != '/' && shaderPath_.back() != '\\')
+            shaderPath_.push_back('/');
+    }
+    else
+    {
 #ifdef SHADER_DIR_PATH
-    shaderPath_ = SHADER_DIR_PATH;
+        shaderPath_ = SHADER_DIR_PATH;
 #else
-    shaderPath = "/usr/local/share/Stonefish/shaders/";
+        shaderPath_ = "/usr/local/share/Stonefish/shaders/";
 #endif
+    }
     glLoadingContext_ = nullptr;
     glMainContext_ = nullptr;
     trackball_ = nullptr;

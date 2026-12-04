@@ -21,10 +21,42 @@ import sys
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PS1 = ROOT.parent / "windows_native" / "run_mola_win.ps1"
-PYTHON_GPU = pathlib.Path(r"C:\Users\admin\.venvs\mola_gpu\Scripts\python.exe")
-if not PYTHON_GPU.exists():
-    PYTHON_GPU = pathlib.Path(sys.executable)
+PYTHON_EXE = pathlib.Path(os.environ.get("MOLA_PYTHON", sys.executable))
+
+
+def find_sim_executable() -> tuple[pathlib.Path, dict]:
+    """Locate mola_pipeline_sim (Linux) or mola_pipeline_win.exe (Windows) without hardcoded user paths."""
+    env = os.environ.copy()
+    candidates = []
+    if env.get("MOLA_SIM_EXE"):
+        candidates.append(pathlib.Path(env["MOLA_SIM_EXE"]))
+    if sys.platform == "win32":
+        candidates.append(ROOT.parent / "windows_native" / "mola_pipeline_win" / "build" / "mola_pipeline_win.exe")
+        candidates.append(ROOT / "simulation" / "mola_standalone" / "build" / "mola_pipeline_sim.exe")
+    else:
+        candidates.append(ROOT / "simulation" / "mola_standalone" / "build" / "mola_pipeline_sim")
+    for p in candidates:
+        if p.is_file():
+            if sys.platform == "win32":
+                extra = []
+                sf_dir = env.get("STONEFISH_WIN_DIR")
+                if sf_dir:
+                    extra.append(str(pathlib.Path(sf_dir) / "build"))
+                msys_bin = env.get("MSYS_BIN")
+                if msys_bin:
+                    extra.append(msys_bin)
+                if extra:
+                    env["PATH"] = os.pathsep.join(extra) + os.pathsep + env.get("PATH", "")
+            else:
+                sf_lib = ROOT / "simulation" / "install" / "lib"
+                if sf_lib.is_dir():
+                    env["LD_LIBRARY_PATH"] = f"{sf_lib}:{env.get('LD_LIBRARY_PATH', '')}".rstrip(":")
+            return p, env
+    tried = ", ".join(str(c) for c in candidates)
+    raise FileNotFoundError(
+        f"MOLA simulator executable not found (checked: {tried}). "
+        "Build it first or set the MOLA_SIM_EXE environment variable."
+    )
 
 TURB_CHOICES = [
     (0.15, "low"),
@@ -312,9 +344,7 @@ def main():
         print(f"[V2-ORCH] Prepared {len(net_poses)} network poses + {len(gal_poses)} gallery poses (Total={args.total})")
 
         pkg_dir = ROOT / "simulation" / "mbari_vehicles_sim" / "stonefish_ws" / "src" / "MOLA_AUV" / "mola_auv_sim"
-        exe_path = ROOT.parent / "windows_native" / "mola_pipeline_win" / "build" / "mola_pipeline_win.exe"
-        env = os.environ.copy()
-        env["PATH"] = r"E:\stonefish_win\build;C:\msys64\ucrt64\bin;" + env.get("PATH", "")
+        exe_path, env = find_sim_executable()
 
         print(f"[V2-ORCH] Collecting {len(net_poses)} frames from pipeline_network.scn (with live fish & turbidity)...", flush=True)
         subprocess.run([
@@ -330,10 +360,10 @@ def main():
         ], env=env, stdin=subprocess.DEVNULL, check=True)
 
     print("[V2-ORCH] Generating Section 5C.4 per-image JSONs, COCO JSONs, YOLO txt, and 200 previews...", flush=True)
-    subprocess.run([str(PYTHON_GPU), str(ROOT / "tools" / "build_pipeline_v2_labels.py"), "--dataset", str(ds_dir), "--workers", "16"], check=True)
+    subprocess.run([str(PYTHON_EXE), str(ROOT / "tools" / "build_pipeline_v2_labels.py"), "--dataset", str(ds_dir), "--workers", "16"], check=True)
 
     print("[V2-ORCH] Running strict schema & geometry quality gate (validate_labels.py)...")
-    subprocess.run([str(PYTHON_GPU), str(ROOT / "tools" / "validate_labels.py"), "--dataset", str(ds_dir), "--min-images", str(args.min_images)], check=True)
+    subprocess.run([str(PYTHON_EXE), str(ROOT / "tools" / "validate_labels.py"), "--dataset", str(ds_dir), "--min-images", str(args.min_images)], check=True)
     print("=== ALL STAGE 5C COLLECTION & VALIDATION PASSED ===")
 
 

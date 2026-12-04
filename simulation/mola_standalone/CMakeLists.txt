@@ -82,6 +82,6 @@ else()
 
     target_compile_options(mola_pipeline_sim PRIVATE -O2)
     set_target_properties(mola_pipeline_sim PROPERTIES
-        BUILD_RPATH "${SIM_ROOT}/install/lib"
-        INSTALL_RPATH "${SIM_ROOT}/install/lib")
+        BUILD_RPATH "\$ORIGIN/../lib;${SIM_ROOT}/install/lib"
+        INSTALL_RPATH "\$ORIGIN/../lib")
 endif()
