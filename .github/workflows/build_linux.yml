@@ -116,6 +116,8 @@ jobs:
       - name: Package portable Linux release tarball(s)
         run: |
           bash tools/package_linux_release.sh "${{ steps.meta.outputs.version }}" "$PWD/dist"
+          SUMMARY="$(ls -lh dist/*.tar.gz dist/SHA256SUMS | awk '{print $9 ":" $5}' | tr '\n' ' ')"
+          echo "::notice title=Package outputs::${SUMMARY}"
 
       - name: Upload Linux portable package artifact
         uses: actions/upload-artifact@v4
@@ -182,6 +184,7 @@ jobs:
 
           echo "--- ./run.sh --check ---"
           ./run.sh --check
+          echo "::notice title=Clean container check::RPATH=${RPATH_OUT} | ldd_missing=0 | help=OK | check=OK | dir=${BUNDLE_DIR}"
 
       - name: Headless software OpenGL smoke test (xvfb + Mesa llvmpipe)
         continue-on-error: true
@@ -198,11 +201,15 @@ jobs:
           set -e
           echo "Headless exit code: $RC"
           tail -n 60 /tmp/headless_smoke.log
-          if grep -q '\[CRITICAL\]' /tmp/headless_smoke.log; then
+          N_TELEM="$(grep -c '\[TELEM\]' /tmp/headless_smoke.log || true)"
+          N_CRIT="$(grep -c '\[CRITICAL\]' /tmp/headless_smoke.log || true)"
+          TAIL_ONE="$(tail -n 6 /tmp/headless_smoke.log | tr '\n' ' ' | sed 's/  */ /g')"
+          echo "::notice title=Headless llvmpipe result::rc=${RC} telem=${N_TELEM} critical=${N_CRIT} tail=${TAIL_ONE}"
+          if [ "$N_CRIT" -gt 0 ]; then
             echo "[HEADLESS] Found [CRITICAL] in log"
             exit 1
           fi
-          if ! grep -q '\[TELEM\]' /tmp/headless_smoke.log; then
+          if [ "$N_TELEM" -eq 0 ]; then
             echo "[HEADLESS] No [TELEM] line produced under software llvmpipe"
             exit 1
           fi
