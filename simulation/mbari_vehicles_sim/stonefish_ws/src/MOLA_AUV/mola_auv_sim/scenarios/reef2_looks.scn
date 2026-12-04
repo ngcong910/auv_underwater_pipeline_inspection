@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<scenario>
+    <looks>
+        <look name="reef2_rock" gray="1.0" roughness="0.90" metalness="0.0" texture="reef2/texture/terrain_rock.png" normal_map="reef2/texture/terrain_rock_n.png"/>
+        <look name="reef2_sand" gray="1.0" roughness="0.95" metalness="0.0" texture="reef2/texture/terrain_sand.png" normal_map="reef2/texture/terrain_sand_n.png"/>
+        <look name="reef2_coral_atlas" gray="1.0" roughness="0.82" metalness="0.0" texture="reef2/texture/coral_atlas.png" normal_map="reef2/texture/coral_atlas_n.png"/>
+        <look name="reef2_pipe" gray="1.0" roughness="0.58" metalness="0.22" texture="network/texture/pipe_main_albedo.png" normal_map="network/texture/pipe_main_normal.png"/>
+        <look name="reef2_pipe_support" gray="1.0" roughness="0.88" metalness="0.05" texture="reef2/texture/pipe_support.png" normal_map="reef2/texture/pipe_support_n.png"/>
+        <look name="reef2_anode" rgb="0.72 0.76 0.80" roughness="0.38" metalness="0.65"/>
+        <look name="reef2_fish_anthias_orange" gray="1.0" roughness="0.38" metalness="0.06" texture="reef2/texture/fish_anthias_orange.png"/>
+        <look name="reef2_fish_chromis_cyan" gray="1.0" roughness="0.35" metalness="0.10" texture="reef2/texture/fish_chromis_cyan.png"/>
+        <look name="reef2_fish_damselfish_gold" gray="1.0" roughness="0.38" metalness="0.06" texture="reef2/texture/fish_damselfish_gold.png"/>
+        <look name="reef2_fish_turtle" gray="1.0" roughness="0.62" metalness="0.02" texture="reef2/texture/fish_turtle.png"/>
+        <look name="reef2_fish_barracuda" gray="1.0" roughness="0.28" metalness="0.28" texture="reef2/texture/fish_barracuda.png"/>
+        <look name="reef2_fish_clown" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_clown.png"/>
+        <look name="reef2_fish_blue_tang" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_blue_tang.png"/>
+        <look name="reef2_fish_yellow_tang" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_yellow_tang.png"/>
+        <look name="reef2_fish_butterfly" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_butterfly.png"/>
+        <look name="reef2_fish_emperor" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_emperor.png"/>
+        <look name="reef2_fish_gramma" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_gramma.png"/>
+        <look name="reef2_fish_parrot" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_parrot.png"/>
+        <look name="reef2_fish_moorish" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_moorish.png"/>
+        <look name="reef2_fish_mandarin" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_mandarin.png"/>
+        <look name="reef2_fish_napoleon" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_napoleon.png"/>
+        <look name="reef2_fish_grouper" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_grouper.png"/>
+        <look name="reef2_fish_shark" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_shark.png"/>
+        <look name="reef2_fish_manta" gray="1.0" roughness="0.40" metalness="0.05" texture="reef/texture/fish_manta.png"/>
+    </looks>
+</scenario>

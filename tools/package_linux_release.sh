@@ -122,6 +122,7 @@ fi
 for f in \
     pipeline_waypoints.csv \
     network_waypoints.csv \
+    reef2_waypoints.csv \
     turbidity_zones.json \
     defects_ground_truth.json \
     network_ground_truth.json \
@@ -134,8 +135,8 @@ done
 cp "$REPO_ROOT/ai/models/defect_detector_v3.onnx" "$STAGE/ai/models/"
 cp "$REPO_ROOT/ai/models/pipe_seg.onnx" "$STAGE/ai/models/"
 
-# 6) Scene data directories (core + procedural network/gallery; exclude dataset_* and untracked reef2)
-CORE_DATA_DIRS=(calibration_marker corals fish mola_auv pipeline reef rov_arms sand_floor seabed_extra)
+# 6) Scene data directories (core + upgraded reef2 + procedural network/gallery; exclude dataset_*)
+CORE_DATA_DIRS=(calibration_marker corals fish mola_auv pipeline reef reef2 rov_arms sand_floor seabed_extra)
 NET_DATA_DIRS=(network fish_v2 defects_v2)
 GAL_DATA_DIRS=(gallery)
 
@@ -151,6 +152,8 @@ copy_data_dirs() {
 }
 
 copy_data_dirs "$STAGE/mola_auv_sim/data" "${CORE_DATA_DIRS[@]}"
+# Exclude Blender source .blend files from runtime package to keep tarball lean
+find "$STAGE/mola_auv_sim/data" -name '*.blend' -delete
 copy_data_dirs "$STAGE/mola_auv_sim/data" "${NET_DATA_DIRS[@]}"
 copy_data_dirs "$STAGE/mola_auv_sim/data" "${GAL_DATA_DIRS[@]}"
 

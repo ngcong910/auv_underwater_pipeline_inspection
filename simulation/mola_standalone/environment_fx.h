@@ -408,10 +408,35 @@ public:
         const float bVeilF = float(bVeil);
         const float lightPowF = float(lightPower);
 
+        // Shallow tropical water god-rays (volumetric sun shafts): only active in bright clear shallow scenes
+        // (sunElevDeg >= 45 deg and effJerlov <= 0.15), so murky/industrial scenes remain untouched.
+        const bool enableGodRays = (sunElevDeg >= 45.0 && j <= 0.15 && snap.mudIntensity < 0.10);
+        float godRayStrength = 0.0f;
+        float godRayLut[1024];
+        if (enableGodRays)
+        {
+            float elevFactor = float(std::clamp((sunElevDeg - 45.0) / 25.0, 0.25, 1.0));
+            float clearFactor = float(std::clamp((0.15 - j) / 0.15, 0.0, 1.0));
+            godRayStrength = elevFactor * clearFactor;
+            float shimmer = snap.flakes.empty() ? 0.0f : (snap.flakes[0].u * 6.283185f);
+            for (int i = 0; i < 1024; ++i)
+            {
+                // s mapped from [-0.5, 1.5]
+                float s = -0.5f + 2.0f * (float(i) / 1023.0f);
+                float w1 = 0.5f + 0.5f * std::sin(s * 24.0f + shimmer * 0.45f);
+                float w2 = 0.5f + 0.5f * std::sin(s * 41.0f - shimmer * 0.30f + 1.35f);
+                float w3 = 0.5f + 0.5f * std::sin(s * 13.0f + 0.6f);
+                float beam = (0.52f * w1 * w1 * w1 + 0.36f * w2 * w2 * w2 * w2 + 0.12f * w3 * w3);
+                godRayLut[i] = beam;
+            }
+        }
+
         for (int y = 0; y < h; ++y)
         {
             const float my = mainY[y];
             const float sy = sideY[y];
+            const float vNorm = float(y) * invH;
+            const float rayVert = enableGodRays ? (std::pow(std::max(0.0f, 1.0f - vNorm * 0.92f), 1.45f) * godRayStrength) : 0.0f;
             uint8_t* rowRgb = rgb + size_t(y) * size_t(w) * 3;
             const float* rowD = depth ? (depth + size_t(y) * size_t(w)) : nullptr;
             for (int x = 0; x < w; ++x)
@@ -432,6 +457,17 @@ public:
                 float or_ = float(p3[0]) * directGain + veilR * addScale;
                 float og_ = float(p3[1]) * directGain + veilG * addScale;
                 float ob_ = float(p3[2]) * directGain + veilB * addScale;
+                if (enableGodRays && rayVert > 0.005f)
+                {
+                    float uNorm = float(x) * invW;
+                    float sVal = uNorm - 0.30f * vNorm;
+                    int sIdx = std::clamp(int((sVal + 0.5f) * 511.5f), 0, 1023);
+                    float dWeight = std::clamp((rawD - 0.9f) / 6.5f, 0.12f, 1.0f);
+                    float shaft = godRayLut[sIdx] * rayVert * dWeight;
+                    or_ += shaft * 26.0f;
+                    og_ += shaft * 38.0f;
+                    ob_ += shaft * 36.0f;
+                }
                 p3[0] = static_cast<uint8_t>(std::clamp(or_, 0.0f, 255.0f));
                 p3[1] = static_cast<uint8_t>(std::clamp(og_, 0.0f, 255.0f));
                 p3[2] = static_cast<uint8_t>(std::clamp(ob_, 0.0f, 255.0f));

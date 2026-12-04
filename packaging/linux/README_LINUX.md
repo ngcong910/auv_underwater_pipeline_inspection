@@ -30,8 +30,10 @@ Gói chạy sẵn mô phỏng **Stonefish 1.6 + MOLA/ROV** kiểm tra đường 
 ./run.sh network high --auto --free-cam --detector ai --pipe-tracker ai
 
 # 4) Các cảnh khác
+./run.sh reef2 high               # Rạn san hô mới dựng lại bằng Blender (dốc 33°, 8 khối đá, cổng vòm, 2.500 san hô, 127 cá, ống cong 164 m, tia nắng)
+./run.sh reef2 minimal            # Rạn san hô mới cho máy ít VRAM (~0,39 GB VRAM)
 ./run.sh inspection high          # Tuyến ống đơn 82 m (16 khuyết tật)
-./run.sh reef high                # Rạn san hô nước nông (153 cá; thêm --physical-water để xem màu nước vật lý)
+./run.sh reef high                # Rạn san hô bản cũ (153 cá; thêm --physical-water để xem màu nước vật lý)
 ./run.sh gallery high             # Phòng trưng bày 1.200 khuyết tật (tự bật --free-cam)
 ```
 
@@ -42,7 +44,7 @@ USE_PRIME=1 ./run.sh network high
 ```
 
 ### Chọn robot (ROV mới vs MOLA cũ)
-- **Mặc định (`network`, `inspection`, `reef`):** dùng **robot ROV có hai tay kẹp** (vỏ hiển thị dựng bằng Blender; vật lý, 8 thruster, đèn, camera và sonar giữ nguyên như MOLA). Lưu ý: hai đầu kẹp tĩnh sẽ lọt vào hai góc dưới ảnh camera trên robot.
+- **Mặc định (`network`, `reef2`, `inspection`, `reef`):** dùng **robot ROV có hai tay kẹp** (vỏ hiển thị dựng bằng Blender; vật lý, 8 thruster, đèn, camera và sonar giữ nguyên như MOLA). Lưu ý: hai đầu kẹp tĩnh sẽ lọt vào hai góc dưới ảnh camera trên robot.
 - **Quay về robot MOLA cũ:** thêm hậu tố `_mola` hoặc đặt `ROBOT=mola`:
   ```bash
   ./run.sh network_mola high
@@ -72,6 +74,8 @@ Bảng VRAM tham khảo *(**đo thực tế trên Windows 11, RTX 4070 SUPER**, 
 | `network` (292,7 m) | `minimal` | `--tex-compress 2` | `509,8 MB` | `110,8` |
 | `inspection` (82 m) | `minimal` | Mặc định | `403,9 MB` | `237,2` |
 | `inspection` (82 m) | `minimal` | `--tex-compress 2` | `386,3 MB` | `240,0` |
+| `reef2` (rạn san hô mới + ống cong 164 m) | `high` | Mặc định (`--vivid`) | `1.105,1 MB` | `145,7` |
+| `reef2` (rạn san hô mới + ống cong 164 m) | `minimal` | Mặc định (`--vivid`) | `392,6 MB` | `240,0` |
 
 ---
 

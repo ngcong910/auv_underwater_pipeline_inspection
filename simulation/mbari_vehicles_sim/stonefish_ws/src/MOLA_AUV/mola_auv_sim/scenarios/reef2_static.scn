@@ -1,0 +1,363 @@
+<?xml version="1.0"?>
+<scenario>
+    <static name="reef2_terrain_rock_t0_0" type="model">
+        <physical><mesh filename="reef2/mesh/terrain_t0_0_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_rock_t0_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="10.0000 -20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_sand_t0_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_sand_t0_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_sand"/>
+        <world_transform xyz="10.0000 -20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_rock_t0_1" type="model">
+        <physical><mesh filename="reef2/mesh/terrain_t0_1_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_rock_t0_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="10.0000 20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_sand_t0_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_sand_t0_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_sand"/>
+        <world_transform xyz="10.0000 20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_rock_t1_0" type="model">
+        <physical><mesh filename="reef2/mesh/terrain_t1_0_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_rock_t1_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="50.0000 -20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_sand_t1_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_sand_t1_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_sand"/>
+        <world_transform xyz="50.0000 -20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_rock_t1_1" type="model">
+        <physical><mesh filename="reef2/mesh/terrain_t1_1_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_rock_t1_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="50.0000 20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_sand_t1_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_sand_t1_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_sand"/>
+        <world_transform xyz="50.0000 20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_rock_t2_0" type="model">
+        <physical><mesh filename="reef2/mesh/terrain_t2_0_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_rock_t2_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="90.0000 -20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_sand_t2_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_sand_t2_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_sand"/>
+        <world_transform xyz="90.0000 -20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_rock_t2_1" type="model">
+        <physical><mesh filename="reef2/mesh/terrain_t2_1_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_rock_t2_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="90.0000 20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_terrain_sand_t2_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/terrain_sand_t2_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_sand"/>
+        <world_transform xyz="90.0000 20.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_0" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_0_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="12.0000 -21.0000 3.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_1" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_1_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="19.0000 -7.5000 5.5066" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_2" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_2_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="33.0000 -22.0000 4.0098" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_3" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_3_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="46.0000 -14.0000 9.4030" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_4" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_4_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_4.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="31.0000 12.0000 14.5615" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_5" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_5_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_5.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="62.0000 -8.0000 16.4884" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_6" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_6_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_6.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="69.0000 23.0000 21.9244" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_bommie_7" type="model">
+        <physical><mesh filename="reef2/mesh/bommie_7_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/bommie_7.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="89.0000 4.0000 22.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_arch" type="model">
+        <physical><mesh filename="reef2/mesh/coral_arch_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_arch.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_rock"/>
+        <world_transform xyz="36.5000 -12.5000 7.0958" rpy="0.0000 0.0000 0.3500"/>
+    </static>
+    <static name="reef2_coral_cell_-1_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_-1_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="-10.5342 -38.2905 3.0737" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_-1_4" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_-1_4.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="-10.1317 26.2965 6.7327" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_0_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_0_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="-2.3629 -32.1646 3.3890" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_0_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_0_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="-1.7113 -15.1350 3.1290" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_0_2" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_0_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="-2.6252 1.0550 3.7045" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_0_3" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_0_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="-2.7313 15.9377 6.3735" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_0_4" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_0_4.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="-2.3626 30.9393 11.7831" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_1_-1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_1_-1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="20.7558 -40.0144 4.0565" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_1_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_1_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="14.3804 -32.2533 3.6234" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_1_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_1_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="14.8712 -15.3261 3.3168" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_1_2" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_1_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="16.0434 -2.3801 5.2594" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_1_3" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_1_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="12.7650 15.2256 10.9298" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_1_4" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_1_4.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="11.5358 29.5835 16.2179" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_2_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_2_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="30.3667 -31.3406 3.5145" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_2_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_2_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="31.2190 -16.0195 4.5336" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_2_2" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_2_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="26.9350 -1.6238 9.0696" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_2_3" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_2_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="30.2558 12.4922 11.1844" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_3_-1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_3_-1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="42.3627 -40.1590 5.6027" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_3_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_3_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="45.4477 -31.5821 5.5476" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_3_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_3_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="44.9612 -13.8975 6.2089" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_3_2" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_3_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="46.2175 -0.2572 15.4918" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_3_3" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_3_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="40.6342 10.5758 16.8460" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_4_-1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_4_-1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="65.2217 -40.1351 5.8803" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_4_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_4_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="60.8313 -32.6547 6.5540" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_4_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_4_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="61.4205 -11.7353 11.8970" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_4_2" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_4_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="62.4279 -6.1410 12.5891" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_4_3" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_4_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="66.8368 21.2577 15.1594" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_4_4" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_4_4.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="66.7142 25.4590 16.4620" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_5_-1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_5_-1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="70.2603 -40.5171 6.1090" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_5_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_5_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="76.0887 -33.9166 9.5504" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_5_1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_5_1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="73.9963 -18.5501 15.8438" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_5_2" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_5_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="84.5642 4.5116 16.7728" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_5_3" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_5_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="72.2128 21.0465 15.5298" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_5_4" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_5_4.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="72.5064 25.3160 16.5312" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_6_-1" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_6_-1.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="99.8459 -40.4165 14.7091" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_6_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_6_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="92.3605 -35.8123 14.8205" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_6_2" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_6_2.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="90.0745 3.7085 16.5522" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_6_3" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_6_3.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="87.5809 8.1308 16.2389" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_coral_cell_7_0" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/coral_cell_7_0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_coral_atlas"/>
+        <world_transform xyz="102.7460 -38.8500 16.3929" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+</scenario>

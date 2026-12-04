@@ -99,6 +99,7 @@ jobs:
             tools/gen_pipeline_network.py \
             tools/gen_defects.py \
             tools/gen_fish_assets.py \
+            tools/gen_reef2_blender.py \
             tools/validate_labels.py \
             tools/import_dataset.py \
             tools/render_html_report.py
@@ -205,6 +206,16 @@ jobs:
           N_CRIT="$(grep -c '\[CRITICAL\]' /tmp/headless_smoke.log || true)"
           TAIL_ONE="$(tail -n 6 /tmp/headless_smoke.log | tr '\n' ' ' | sed 's/  */ /g')"
           echo "::notice title=Headless llvmpipe result::rc=${RC} telem=${N_TELEM} critical=${N_CRIT} tail=${TAIL_ONE}"
+          set +e
+          timeout 90 xvfb-run -a -s "-screen 0 1024x576x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 \
+            ./run.sh reef2 minimal --auto --exit-after 6 --no-pip > /tmp/headless_reef2.log 2>&1
+          RC2=$?
+          set -e
+          N_TELEM2="$(grep -c '\[TELEM\]' /tmp/headless_reef2.log || true)"
+          N_CRIT2="$(grep -c '\[CRITICAL\]' /tmp/headless_reef2.log || true)"
+          TAIL_R2="$(tail -n 4 /tmp/headless_reef2.log | tr '\n' ' ' | sed 's/  */ /g')"
+          echo "::notice title=Headless reef2 result::rc=${RC2} telem=${N_TELEM2} critical=${N_CRIT2} tail=${TAIL_R2}"
           if [ "$N_CRIT" -gt 0 ]; then
             echo "[HEADLESS] Found [CRITICAL] in log"
             exit 1

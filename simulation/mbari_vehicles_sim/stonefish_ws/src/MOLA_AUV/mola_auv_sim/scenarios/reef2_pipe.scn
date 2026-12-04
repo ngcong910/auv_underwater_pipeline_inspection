@@ -1,0 +1,201 @@
+<?xml version="1.0"?>
+<scenario>
+    <static name="reef2_pipe_seg_00" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_00_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_00.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="4.7762 -8.1583 3.0611" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_01" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_01_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_01.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="8.6558 -11.7794 2.9178" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_02" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_02_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_02.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="13.4029 -11.2214 3.5246" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_03" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_03_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_03.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="16.0092 -7.0018 4.8285" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_04" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_04_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_04.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="17.6556 -1.8810 5.8989" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_05" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_05_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_05.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="20.5017 2.6131 7.4758" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_06" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_06_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_06.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="25.2044 4.1769 9.3369" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_07" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_07_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_07.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="29.5039 1.8116 9.8142" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_08" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_08_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_08.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="31.8334 -2.6689 8.1891" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_09" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_09_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_09.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="34.6099 -7.1365 7.2414" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_10" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_10_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_10.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="39.2358 -9.0812 8.9821" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_11" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_11_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_11.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="43.4876 -7.5878 11.3401" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_12" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_12_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_12.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="45.6316 -3.4019 13.6942" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_13" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_13_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_13.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="46.6524 1.5445 15.7345" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_14" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_14_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_14.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="49.3439 5.5690 17.6656" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_15" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_15_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_15.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="54.2875 6.5218 18.9605" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_16" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_16_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_16.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="58.5409 3.4185 19.0021" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_17" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_17_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_17.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="61.0320 -1.3456 18.3512" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_18" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_18_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_18.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="64.6222 -5.2824 18.3032" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_19" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_19_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_19.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="69.6162 -6.3908 18.7587" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_20" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_20_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_20.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="73.2933 -2.9233 19.7377" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_21" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_21_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_21.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="74.5744 2.2870 20.3821" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_22" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_22_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_22.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="76.6332 7.0645 21.1749" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_23" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_23_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_23.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="81.0943 9.2131 21.6087" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_24" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_24_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_24.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="85.2855 6.7139 21.6403" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_25" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_25_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_25.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="87.4551 1.5889 21.4863" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_26" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_26_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_26.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="90.7986 -2.6124 21.7124" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_27" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_27_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_27.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="95.5758 -4.5498 21.7790" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_28" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_28_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_28.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="100.1815 -2.6099 21.7800" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_seg_29" type="model">
+        <physical><mesh filename="reef2/mesh/pipe_seg_29_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_seg_29.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe"/>
+        <world_transform xyz="102.3112 2.1468 21.7800" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_flanges" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_flanges.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe_support"/>
+        <world_transform xyz="0.0000 0.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_anodes" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_anodes.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_anode"/>
+        <world_transform xyz="0.0000 0.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+    <static name="reef2_pipe_supports" type="model">
+        <physical><mesh filename="reef2/mesh/tiny_box_phy.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="reef2/mesh/pipe_supports.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="reef2_pipe_support"/>
+        <world_transform xyz="0.0000 0.0000 0.0000" rpy="0.0000 0.0000 0.0000"/>
+    </static>
+</scenario>

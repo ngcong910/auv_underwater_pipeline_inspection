@@ -17,8 +17,9 @@ sudo apt-get update && sudo apt-get install -y libsdl2-2.0-0 libfreetype6 libgom
 # 2) Giải nén gói đã tải từ Releases
 tar -xzf mola-auv-sim-*.tar.gz && cd mola-auv-sim-*
 
-# 3) Kiểm tra môi trường và chạy (mặc định mở mạng ống 292,7 m với robot ROV mới)
+# 3) Kiểm tra môi trường và chạy (mặc định mở mạng ống 292,7 m hoặc rạn san hô mới reef2 với robot ROV)
 ./run.sh --check && ./run.sh network high
+./run.sh reef2 high               # Rạn san hô mới (dốc 33°, 2.500 cụm san hô, 127 cá, ống cong 164 m, tia nắng)
 ```
 
 - **Yêu cầu máy:** Ubuntu 24.04 LTS (`x86_64`), card đồ hoạ hỗ trợ **OpenGL ≥ 4.3** (nếu dùng card NVIDIA cần cài sẵn driver NVIDIA). Trên laptop hai card (Intel/AMD + NVIDIA), chạy bằng card rời với `USE_PRIME=1 ./run.sh network high`.

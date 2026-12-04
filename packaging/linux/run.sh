@@ -29,8 +29,9 @@ Usage:
 
 Scenes:
   network      292.7 m multi-branch pipeline network, 360 defects, 264 fish (default)
+  reef2        Upgraded sloped coral reef (8 bommies, arch, 2,500 corals, 127 fish, 164 m curved pipe)
   inspection   82 m single pipeline inspection scene with 16 defects
-  reef         Clear sunlit tropical coral reef showcase (153 fish)
+  reef         Original clear sunlit coral reef showcase (153 fish)
   gallery      1,200-defect inspection gallery (auto-enables --free-cam)
   pipeline     Minimal MBARI pipeline scene
   ocean        Open ocean test scene
@@ -42,7 +43,7 @@ Quality presets:
   minimal      1024x576, compressed/capped textures, 60 fish (~0.40-0.72 GB VRAM; ideal for 2-4 GB GPUs)
 
 Robot selection:
-  Default      ROV with two manipulator arms (used automatically on network, inspection, reef)
+  Default      ROV with two manipulator arms (used automatically on network, inspection, reef, reef2)
   <scene>_mola Use original MOLA AUV body (e.g., ./run.sh network_mola high)
   ROBOT=mola   Environment override to use original MOLA body (e.g., ROBOT=mola ./run.sh network high)
   <scene>_rov  Explicitly select ROV with arms (still accepted)
@@ -158,6 +159,7 @@ run_check() {
 
     echo "--- Bundled scene assets ---"
     [ -d "$SIM_PKG/data/mola_auv" ] && [ -d "$SIM_PKG/data/rov_arms" ] && echo "[OK]   Core scenes (inspection, reef, pipeline, ocean)" || echo "[WARN] Core assets missing"
+    [ -d "$SIM_PKG/data/reef2/mesh" ] && echo "[OK]   Upgraded coral reef assets (reef2)" || echo "[INFO] reef2 assets not installed"
     [ -d "$SIM_PKG/data/network/mesh" ] && echo "[OK]   Network assets (network)" || echo "[INFO] Network assets not installed (extract assets-network.tar.gz here to enable 'network')"
     [ -d "$SIM_PKG/data/gallery" ] && echo "[OK]   Gallery assets (gallery)" || echo "[INFO] Gallery assets not installed (extract assets-gallery.tar.gz here to enable 'gallery')"
 
@@ -204,6 +206,7 @@ case "$SCENE" in
     network)    SCN_PATH="$SIM_PKG/scenarios/pipeline_network.scn" ;;
     gallery)    SCN_PATH="$SIM_PKG/scenarios/defect_gallery.scn" ;;
     reef)       SCN_PATH="$SIM_PKG/scenarios/coral_reef.scn" ;;
+    reef2)      SCN_PATH="$SIM_PKG/scenarios/coral_reef2.scn" ;;
     inspection) SCN_PATH="$SIM_PKG/scenarios/pipeline_inspection.scn" ;;
     trainval)   SCN_PATH="$SIM_PKG/scenarios/dataset_trainval.scn"; ROV_SUFFIX="" ;;
     test)       SCN_PATH="$SIM_PKG/scenarios/dataset_test.scn"; ROV_SUFFIX="" ;;
@@ -261,6 +264,7 @@ JOINED=" ${EXTRA_ARGS[*]:-} "
 WP_FILE=""
 case "$SCENE" in
     network)    WP_FILE="$PKG_ROOT/config/network_waypoints.csv" ;;
+    reef2)      WP_FILE="$PKG_ROOT/config/reef2_waypoints.csv" ;;
     inspection) WP_FILE="$PKG_ROOT/config/pipeline_waypoints.csv" ;;
     trainval)   WP_FILE="$PKG_ROOT/config/dataset_trainval_waypoints.csv" ;;
     test|test_hard) WP_FILE="$PKG_ROOT/config/dataset_test_waypoints.csv" ;;
@@ -275,7 +279,7 @@ if { [ "$SCENE" = "inspection" ] || [ "$SCENE" = "network" ]; } && [[ "$JOINED" 
     mkdir -p "$PKG_ROOT/reports"
     EXTRA_ARGS+=("--report-dir" "$PKG_ROOT/reports")
 fi
-if [ "$SCENE" = "reef" ]; then
+if [ "$SCENE" = "reef" ] || [ "$SCENE" = "reef2" ]; then
     [[ "$JOINED" == *" --jerlov "* ]] || EXTRA_ARGS+=("--jerlov" "0.0")
     [[ "$JOINED" == *" --sun-elev "* ]] || EXTRA_ARGS+=("--sun-elev" "68")
     [[ "$JOINED" == *" --physical-water "* ]] || EXTRA_ARGS+=("--vivid")
