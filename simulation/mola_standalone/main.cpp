@@ -2330,15 +2330,35 @@ private:
         {
             auto parent = std::filesystem::path(opts_.recordVideoMp4).parent_path();
             if (!parent.empty()) std::filesystem::create_directories(parent);
+            std::string ffmpeg;
+            if (const char* envFf = std::getenv("MOLA_FFMPEG"); envFf && envFf[0] != '\0')
+                ffmpeg = envFf;
+            else
+                ffmpeg = "ffmpeg";
+
+            bool ffmpegReady = false;
+            if (ffmpeg.find('/') != std::string::npos || ffmpeg.find('\\') != std::string::npos)
+            {
+                ffmpegReady = std::filesystem::exists(ffmpeg);
+            }
+            else
+            {
 #ifdef _WIN32
-            std::string ffmpeg = "C:\\Users\\admin\\.venvs\\mola_gpu\\lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe";
-            if (!std::filesystem::exists(ffmpeg)) ffmpeg = "ffmpeg";
+                ffmpegReady = (std::system("where ffmpeg >nul 2>&1") == 0);
 #else
-            std::string ffmpeg = "ffmpeg";
+                ffmpegReady = (std::system("command -v ffmpeg >/dev/null 2>&1") == 0);
 #endif
+            }
+            if (!ffmpegReady)
+            {
+                std::fprintf(stderr, "[VIDEO] Warning: ffmpeg not found (%s). Install ffmpeg in PATH or set MOLA_FFMPEG; video recording disabled.\n",
+                             ffmpeg.c_str());
+                opts_.recordVideoMp4.clear();
+                return;
+            }
             char cmd[1024];
             std::snprintf(cmd, sizeof cmd,
-                          "%s -y -loglevel error -f rawvideo -pix_fmt rgb24 -s %dx%d -r 25 -i - "
+                          "\"%s\" -y -loglevel error -f rawvideo -pix_fmt rgb24 -s %dx%d -r 25 -i - "
                           "-vf vflip -c:v libx264 -preset fast -crf 22 -pix_fmt yuv420p \"%s\"",
                           ffmpeg.c_str(), w, h, opts_.recordVideoMp4.c_str());
 #ifdef _WIN32
@@ -2346,7 +2366,13 @@ private:
 #else
             videoPipe_ = popen(cmd, "w");
 #endif
-            if (!videoPipe_) { opts_.recordVideoMp4.clear(); return; }
+            if (!videoPipe_)
+            {
+                std::fprintf(stderr, "[VIDEO] Warning: failed to start ffmpeg (%s); video recording disabled.\n",
+                             ffmpeg.c_str());
+                opts_.recordVideoMp4.clear();
+                return;
+            }
         }
         videoBuf_.resize(size_t(w) * h * 3);
         glPixelStorei(GL_PACK_ALIGNMENT, 1);

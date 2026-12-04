@@ -1,28 +1,66 @@
-name: Build Linux Stonefish & MOLA Standalone
+name: Build & Package Linux Stonefish MOLA Simulator
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "packaging-*" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Optional release version (e.g. v0.3.0) to publish a GitHub Release; leave blank for artifact-only build"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
 
 jobs:
   build-ubuntu:
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      release_tag: ${{ steps.meta.outputs.release_tag }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Linux build dependencies
+      - name: Determine package version
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" && "${GITHUB_REF_NAME}" == v* ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+            REL_TAG="${GITHUB_REF_NAME}"
+          elif [[ -n "${{ github.event.inputs.release_version }}" ]]; then
+            RAW="${{ github.event.inputs.release_version }}"
+            VER="${RAW#v}"
+            REL_TAG="v${VER}"
+          else
+            VER="0.3.0-dev-${GITHUB_SHA::7}"
+            REL_TAG=""
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$REL_TAG" >> "$GITHUB_OUTPUT"
+          echo "Package version: $VER (release_tag: ${REL_TAG:-none})"
+
+      - name: Install Linux build & packaging dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential cmake ninja-build pkg-config \
+            build-essential cmake ninja-build pkg-config patchelf \
             libglm-dev libsdl2-dev libfreetype6-dev libgl-dev \
             python3 python3-numpy python3-pil python3-yaml python3-scipy
 
+      - name: Cache Stonefish 1.6 install
+        id: sf-cache
+        uses: actions/cache@v4
+        with:
+          path: simulation/install
+          key: stonefish-1.6-ubuntu2404-${{ hashFiles('simulation/CMakeLists.txt', 'simulation/Library/**') }}
+
       - name: Build & install Stonefish 1.6 library (Linux)
+        if: steps.sf-cache.outputs.cache-hit != 'true'
         run: |
           cmake -S simulation -B simulation/build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
@@ -51,14 +89,161 @@ jobs:
 
       - name: Verify Python tools syntax
         run: |
-          python3 -m py_compile tools/generate_assets.py tools/generate_dataset_scenes.py tools/collect_s1_s4_dataset.py tools/evaluate_inspection.py tools/gen_pipeline_network.py tools/gen_defects.py tools/gen_fish_assets.py tools/validate_labels.py tools/import_dataset.py tools/render_html_report.py
+          python3 -m py_compile \
+            tools/generate_assets.py \
+            tools/generate_dataset_scenes.py \
+            tools/collect_s1_s4_dataset.py \
+            tools/collect_pipeline_v2.py \
+            tools/eval_classic_vs_ai.py \
+            tools/evaluate_inspection.py \
+            tools/gen_pipeline_network.py \
+            tools/gen_defects.py \
+            tools/gen_fish_assets.py \
+            tools/validate_labels.py \
+            tools/import_dataset.py \
+            tools/render_html_report.py
 
-      - name: Upload Linux standalone binary artifact
+      - name: Generate procedural 3D scene assets (seed=42)
+        run: |
+          T0=$(date +%s)
+          python3 tools/gen_pipeline_network.py --seed 42
+          python3 tools/gen_fish_assets.py --seed 42
+          python3 tools/gen_defects.py --seed 42
+          T1=$(date +%s)
+          echo "[ASSETS] Generated procedural assets in $((T1 - T0))s"
+          du -sh simulation/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/data/*
+
+      - name: Package portable Linux release tarball(s)
+        run: |
+          bash tools/package_linux_release.sh "${{ steps.meta.outputs.version }}" "$PWD/dist"
+          SUMMARY="$(ls -lh dist/*.tar.gz dist/SHA256SUMS | awk '{print $9 ":" $5}' | tr '\n' ' ')"
+          echo "::notice title=Package outputs::${SUMMARY}"
+
+      - name: Upload Linux portable package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mola-pipeline-sim-ubuntu2404
+          name: mola-auv-sim-ubuntu2404
           path: |
-            simulation/mola_standalone/build/mola_pipeline_sim
-            simulation/install/lib/libStonefish.so*
-            simulation/third_party/onnxruntime-*/lib/libonnxruntime*.so*
-            simulation/install/share/Stonefish/shaders/
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          retention-days: 14
+
+  verify-package:
+    needs: build-ubuntu
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:24.04
+    steps:
+      - name: Download packaged tarball artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mola-auv-sim-ubuntu2404
+          path: /tmp/pkg_dist
+
+      - name: Install ONLY README_LINUX.md runtime apt dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            libsdl2-2.0-0 libfreetype6 libgomp1 binutils ca-certificates
+
+      - name: Verify SHA256SUMS and extract into path with spaces
+        run: |
+          cd /tmp/pkg_dist
+          sha256sum -c SHA256SUMS
+          mkdir -p "/tmp/mola test dir/unpacked"
+          for f in *.tar.gz; do
+            echo "Extracting $f..."
+            tar -xzf "$f" -C "/tmp/mola test dir/unpacked"
+          done
+          ls -la "/tmp/mola test dir/unpacked"
+
+      - name: Verify RPATH, ldd, --help, and --check (clean runtime environment)
+        run: |
+          BUNDLE_DIR="$(ls -d "/tmp/mola test dir/unpacked"/mola-auv-sim-* | head -n1)"
+          echo "Testing extracted bundle at: $BUNDLE_DIR"
+          cd "$BUNDLE_DIR"
+
+          echo "--- readelf RPATH/RUNPATH check ---"
+          RPATH_OUT="$(readelf -d bin/mola_pipeline_sim | grep -E 'RPATH|RUNPATH' || true)"
+          echo "$RPATH_OUT"
+          echo "$RPATH_OUT" | grep -q '\$ORIGIN/../lib'
+          if echo "$RPATH_OUT" | grep -q '/home/runner'; then
+            echo "[FAIL] Found hardcoded CI runner path in RPATH!" >&2
+            exit 1
+          fi
+
+          echo "--- ldd check (zero 'not found') ---"
+          ldd bin/mola_pipeline_sim
+          if ldd bin/mola_pipeline_sim | grep -q 'not found'; then
+            echo "[FAIL] Missing shared library in clean Ubuntu 24.04 runtime!" >&2
+            exit 1
+          fi
+
+          echo "--- ./run.sh --help ---"
+          ./run.sh --help
+
+          echo "--- ./run.sh --check ---"
+          ./run.sh --check
+          echo "::notice title=Clean container check::RPATH=${RPATH_OUT} | ldd_missing=0 | help=OK | check=OK | dir=${BUNDLE_DIR}"
+
+      - name: Headless software OpenGL smoke test (xvfb + Mesa llvmpipe)
+        continue-on-error: true
+        run: |
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            xvfb libgl1-mesa-dri mesa-utils
+          BUNDLE_DIR="$(ls -d "/tmp/mola test dir/unpacked"/mola-auv-sim-* | head -n1)"
+          cd "$BUNDLE_DIR"
+          set +e
+          timeout 90 xvfb-run -a -s "-screen 0 1024x576x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 \
+            ./run.sh inspection minimal --auto --exit-after 8 --no-pip > /tmp/headless_smoke.log 2>&1
+          RC=$?
+          set -e
+          echo "Headless exit code: $RC"
+          tail -n 60 /tmp/headless_smoke.log
+          N_TELEM="$(grep -c '\[TELEM\]' /tmp/headless_smoke.log || true)"
+          N_CRIT="$(grep -c '\[CRITICAL\]' /tmp/headless_smoke.log || true)"
+          TAIL_ONE="$(tail -n 6 /tmp/headless_smoke.log | tr '\n' ' ' | sed 's/  */ /g')"
+          echo "::notice title=Headless llvmpipe result::rc=${RC} telem=${N_TELEM} critical=${N_CRIT} tail=${TAIL_ONE}"
+          if [ "$N_CRIT" -gt 0 ]; then
+            echo "[HEADLESS] Found [CRITICAL] in log"
+            exit 1
+          fi
+          if [ "$N_TELEM" -eq 0 ]; then
+            echo "[HEADLESS] No [TELEM] line produced under software llvmpipe"
+            exit 1
+          fi
+          echo "[HEADLESS] PASSED: [TELEM] observed with 0 [CRITICAL]"
+
+  publish-release:
+    needs: [ build-ubuntu, verify-package ]
+    if: ${{ needs.build-ubuntu.outputs.release_tag != '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: mola-auv-sim-ubuntu2404
+          path: dist
+
+      - name: Create GitHub Release with tarballs and SHA256SUMS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.build-ubuntu.outputs.release_tag }}
+        run: |
+          NOTES="Portable Ubuntu 24.04 (x86_64) release for MOLA AUV / ROV Stonefish 1.6 simulator (default robot: ROV with arms, AI ONNX v3 bundled).
+
+          ### Quick start
+          \`\`\`bash
+          sudo apt-get update && sudo apt-get install -y libsdl2-2.0-0 libfreetype6 libgomp1
+          tar -xzf mola-auv-sim-*.tar.gz
+          cd mola-auv-sim-*
+          ./run.sh --check
+          ./run.sh network high
+          \`\`\`
+
+          Verify integrity with \`sha256sum -c SHA256SUMS\`. See \`README_LINUX.md\` inside the archive for full instructions."
+          gh release create "$TAG" dist/*.tar.gz dist/SHA256SUMS \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "MOLA AUV / ROV Linux Portable (${TAG})" \
+            --notes "$NOTES"
