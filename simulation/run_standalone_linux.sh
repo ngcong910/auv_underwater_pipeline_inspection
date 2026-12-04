@@ -14,9 +14,13 @@ if [ ! -x "$BIN" ]; then
 fi
 
 SCENE="${1:-network}"
-# "<scene>_rov" (network_rov, inspection_rov) = same scene with the ROV shell + manipulator arms
-ROV_SUFFIX=""
-if [[ "$SCENE" == *_rov ]]; then ROV_SUFFIX="_rov"; SCENE="${SCENE%_rov}"; fi
+# Robot: the ROV shell with two manipulator arms is the default wherever a "<scene>_rov.scn" exists.
+# "<scene>_mola" (or ROBOT=mola) selects the original MOLA body; "<scene>_rov" is still accepted.
+# Dataset scenes (trainval, test, test_hard) have no ROV variant on purpose: the arms would show in the camera.
+ROV_SUFFIX="_rov"
+if [[ "$SCENE" == *_mola ]]; then ROV_SUFFIX=""; SCENE="${SCENE%_mola}"
+elif [[ "$SCENE" == *_rov ]]; then SCENE="${SCENE%_rov}"; fi
+if [ "${ROBOT:-}" = "mola" ]; then ROV_SUFFIX=""; fi
 QUALITY="${2:-high}"
 shift $(($# >= 2 ? 2 : $#)) || true
 
@@ -24,6 +28,7 @@ case "$SCENE" in
     network)    SCN_PATH="$PKG_DIR/scenarios/pipeline_network.scn" ;;
     gallery)    SCN_PATH="$PKG_DIR/scenarios/defect_gallery.scn" ;;
     reef)       SCN_PATH="$PKG_DIR/scenarios/coral_reef.scn" ;;
+    reef2)      SCN_PATH="$PKG_DIR/scenarios/coral_reef2.scn" ;;
     inspection) SCN_PATH="$PKG_DIR/scenarios/pipeline_inspection.scn" ;;
     trainval)   SCN_PATH="$PKG_DIR/scenarios/dataset_trainval.scn" ;;
     test)       SCN_PATH="$PKG_DIR/scenarios/dataset_test.scn" ;;
@@ -36,13 +41,19 @@ case "$SCENE" in
         fi
         ;;
 esac
-if [ -n "$ROV_SUFFIX" ]; then SCN_PATH="${SCN_PATH%.scn}_rov.scn"; fi
+if [ -n "$ROV_SUFFIX" ] && [ -f "${SCN_PATH%.scn}_rov.scn" ]; then
+    SCN_PATH="${SCN_PATH%.scn}_rov.scn"
+    echo "[run] robot: ROV with arms | scene file: $(basename "$SCN_PATH")"
+else
+    echo "[run] robot: MOLA (original) | scene file: $(basename "$SCN_PATH")"
+fi
 
 EXTRA_ARGS=("$@")
 JOINED=" ${EXTRA_ARGS[*]:-} "
 WP_FILE=""
 case "$SCENE" in
     network)    WP_FILE="$REPO_ROOT/config/network_waypoints.csv" ;;
+    reef2)      WP_FILE="$REPO_ROOT/config/reef2_waypoints.csv" ;;
     inspection) WP_FILE="$REPO_ROOT/config/pipeline_waypoints.csv" ;;
     trainval)   WP_FILE="$REPO_ROOT/config/dataset_trainval_waypoints.csv" ;;
     test|test_hard) WP_FILE="$REPO_ROOT/config/dataset_test_waypoints.csv" ;;
@@ -58,6 +69,11 @@ if { [ "$SCENE" = "inspection" ] || [ "$SCENE" = "network" ]; } && [[ "$JOINED" 
 fi
 # Coral reef showcase: clear, sunlit water unless the caller sets these
 if [ "$SCENE" = "reef" ]; then
+    [[ "$JOINED" == *" --jerlov "* ]] || EXTRA_ARGS+=("--jerlov" "0.0")
+    [[ "$JOINED" == *" --sun-elev "* ]] || EXTRA_ARGS+=("--sun-elev" "68")
+    [[ "$JOINED" == *" --physical-water "* ]] || EXTRA_ARGS+=("--vivid")
+fi
+if [ "$SCENE" = "reef2" ]; then
     [[ "$JOINED" == *" --jerlov "* ]] || EXTRA_ARGS+=("--jerlov" "0.0")
     [[ "$JOINED" == *" --sun-elev "* ]] || EXTRA_ARGS+=("--sun-elev" "68")
     [[ "$JOINED" == *" --physical-water "* ]] || EXTRA_ARGS+=("--vivid")

@@ -111,6 +111,18 @@ INSTALL_ROS2=1 ./install_ros2_deps.sh   # bỏ qua nếu máy đã có ROS 2
 ./drive_keyboard.sh
 ```
 
+### Robot mặc định: ROV có hai tay kẹp
+
+Các cảnh `network`, `inspection`, `reef` mặc định mở **robot ROV có hai tay kẹp** (vỏ hiển thị dựng bằng Blender, `tools/gen_rov_blender.py`). Khối vật lý, 8 thruster, đèn, camera và sonar vẫn là của MOLA, nên cách lái và chế độ tự hành không đổi. Tay kẹp là hình tĩnh, không cử động và không va chạm.
+
+```bash
+./run_standalone_linux.sh network high          # robot ROV (mặc định)
+./run_standalone_linux.sh network_mola high     # robot MOLA cũ
+ROBOT=mola ./run_standalone_linux.sh network high
+```
+
+Các cảnh thu dataset (`trainval`, `test`, `test_hard`) và `gallery`, `pipeline`, `ocean` vẫn dùng robot MOLA cũ. Với cảnh dataset đây là cố ý: hai đầu kẹp lọt vào hai góc dưới ảnh camera trên robot, sẽ lẫn vào dữ liệu.
+
 ### Máy yếu / card ít VRAM
 
 Tham số chất lượng (đối số thứ hai của `run_standalone_linux.sh`, hoặc `-Quality` của `run_mola_win.ps1`) nhận `minimal | low | medium | high`. Mức `minimal` dành cho card 1–2 GB VRAM: cửa sổ `1024×576`, tắt bóng đổ / AO / SSR / khử răng cưa, 60 cá, tự bật bỏ qua `<look>` không dùng (`--tex-lazy 1`), dùng chung texture trùng đường dẫn (`--tex-dedup 1`), nén texture màu sRGB S3TC (`--tex-compress 1`), và giới hạn cạnh tối đa `1024 px` (`--tex-max 1024`). Camera màu trên robot (`1200×800`), sonar FLS và vật lý giữ nguyên nên tự hành và AI hoạt động giống mức `high`.
