@@ -23,7 +23,7 @@ Gói chạy sẵn mô phỏng **Stonefish 1.6 + MOLA/ROV** kiểm tra đường 
 # 1) Kiểm tra môi trường (thư viện, shader, OpenGL)
 ./run.sh --check
 
-# 2) Mở mạng đường ống 292,7 m (mặc định robot ROV có 2 tay kẹp, chế độ MANUAL 6-DOF)
+# 2) Mở mạng đường ống 292,7 m (mặc định robot trắng 8 thruster không tay kẹp, chế độ MANUAL 6-DOF)
 ./run.sh network high
 
 # 3) Tự hành + AI ONNX v3 + camera bay tự do quan sát
@@ -43,14 +43,18 @@ Chạy qua card rời NVIDIA bằng biến `USE_PRIME=1`:
 USE_PRIME=1 ./run.sh network high
 ```
 
-### Chọn robot (ROV mới vs MOLA cũ)
-- **Mặc định (`network`, `reef2`, `inspection`, `reef`):** dùng **robot ROV có hai tay kẹp** (vỏ hiển thị dựng bằng Blender; vật lý, 8 thruster, đèn, camera và sonar giữ nguyên như MOLA). Lưu ý: hai đầu kẹp tĩnh sẽ lọt vào hai góc dưới ảnh camera trên robot.
-- **Quay về robot MOLA cũ:** thêm hậu tố `_mola` hoặc đặt `ROBOT=mola`:
+### Chọn robot (Robot trắng mặc định / ROV có tay / MOLA gốc)
+- **Mặc định (mọi cảnh `network`, `reef2`, `inspection`, `reef`, `gallery`, `trainval`, `test`, `test_hard`, `pipeline`, `ocean`):** dùng **robot trắng 8 thruster không tay kẹp** (vỏ hiển thị dựng bằng Blender theo bố cục 4 thruster đứng + 4 thruster ngang chéo 45°; vật lý, 8 actuator thruster, đèn, camera và sonar giữ nguyên như MOLA; camera không bị vỏ che nên dùng được cho cả cảnh thu dataset).
+- **Chọn robot ROV có hai tay kẹp:** thêm hậu tố `_rov` hoặc đặt `ROBOT=rov`:
+  ```bash
+  ./run.sh network_rov high
+  ROBOT=rov ./run.sh inspection high
+  ```
+- **Quay về robot MOLA gốc:** thêm hậu tố `_mola` hoặc đặt `ROBOT=mola`:
   ```bash
   ./run.sh network_mola high
   ROBOT=mola ./run.sh inspection high
   ```
-- **Các cảnh giữ robot MOLA cũ:** `gallery`, `pipeline`, `ocean` (chưa có bản `_rov`, launcher sẽ in rõ thông báo khi chạy) và các cảnh thu dataset (`trainval`, `test`, `test_hard` — cố ý giữ MOLA để tay kẹp không làm bẩn ảnh camera).
 
 ---
 

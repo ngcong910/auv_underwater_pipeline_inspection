@@ -2,7 +2,7 @@ name: Build & Package Linux Stonefish MOLA Simulator
 
 on:
   push:
-    branches: [ main, "packaging-*" ]
+    branches: [ main, "packaging-*", "robot-*" ]
     tags: [ "v*" ]
   pull_request:
     branches: [ main ]
@@ -100,6 +100,7 @@ jobs:
             tools/gen_defects.py \
             tools/gen_fish_assets.py \
             tools/gen_reef2_blender.py \
+            tools/gen_robot_white_blender.py \
             tools/validate_labels.py \
             tools/import_dataset.py \
             tools/render_html_report.py
@@ -204,8 +205,9 @@ jobs:
           tail -n 60 /tmp/headless_smoke.log
           N_TELEM="$(grep -c '\[TELEM\]' /tmp/headless_smoke.log || true)"
           N_CRIT="$(grep -c '\[CRITICAL\]' /tmp/headless_smoke.log || true)"
+          ROBOT_LINE="$(grep -m1 '\[run\] robot:' /tmp/headless_smoke.log || true)"
           TAIL_ONE="$(tail -n 6 /tmp/headless_smoke.log | tr '\n' ' ' | sed 's/  */ /g')"
-          echo "::notice title=Headless llvmpipe result::rc=${RC} telem=${N_TELEM} critical=${N_CRIT} tail=${TAIL_ONE}"
+          echo "::notice title=Headless llvmpipe result::rc=${RC} telem=${N_TELEM} critical=${N_CRIT} robot=${ROBOT_LINE} tail=${TAIL_ONE}"
           set +e
           timeout 90 xvfb-run -a -s "-screen 0 1024x576x24" \
             env LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 \
@@ -242,7 +244,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.build-ubuntu.outputs.release_tag }}
         run: |
-          NOTES="Portable Ubuntu 24.04 (x86_64) release for MOLA AUV / ROV Stonefish 1.6 simulator (default robot: ROV with arms, AI ONNX v3 bundled).
+          NOTES="Portable Ubuntu 24.04 (x86_64) release for MOLA AUV / ROV Stonefish 1.6 simulator (default robot: White 8-thruster without arms, AI ONNX v3 bundled).
 
           ### Quick start
           \`\`\`bash

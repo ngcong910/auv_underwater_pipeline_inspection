@@ -43,11 +43,10 @@ Quality presets:
   minimal      1024x576, compressed/capped textures, 60 fish (~0.40-0.72 GB VRAM; ideal for 2-4 GB GPUs)
 
 Robot selection:
-  Default      ROV with two manipulator arms (used automatically on network, inspection, reef, reef2)
-  <scene>_mola Use original MOLA AUV body (e.g., ./run.sh network_mola high)
-  ROBOT=mola   Environment override to use original MOLA body (e.g., ROBOT=mola ./run.sh network high)
-  <scene>_rov  Explicitly select ROV with arms (still accepted)
-  Note: gallery, pipeline, ocean (and dataset scenes) keep the original MOLA body.
+  Default        White 8-thruster robot (no arms, used across all scenes with <scene>_white.scn)
+  <scene>_rov    ROV shell with two manipulator arms (or ROBOT=rov)
+  <scene>_mola   Original MOLA AUV body (or ROBOT=mola)
+  <scene>_white  Explicitly select the white 8-thruster robot (or ROBOT=white)
 
 Useful flags:
   --auto                    Enable autonomous pipeline tracking
@@ -187,19 +186,20 @@ QUALITY="${2:-high}"
 shift $(($# >= 2 ? 2 : $#)) || true
 
 # Robot selection rules:
-# - Default: ROV with manipulator arms wherever <scene>_rov.scn exists (network, inspection, reef)
+# - Default: white 8-thruster robot (no arms) wherever <scene>_white.scn exists
+# - <scene>_rov or ROBOT=rov: ROV shell with two manipulator arms
 # - <scene>_mola or ROBOT=mola: original MOLA AUV body
-# - <scene>_rov: explicitly ROV with arms
-# - Dataset scenes (trainval, test, test_hard) ALWAYS keep original MOLA (arms would pollute camera frames).
-ROV_SUFFIX="_rov"
+# - <scene>_white or ROBOT=white: explicitly white 8-thruster robot
+ROBOT_MODE="${ROBOT:-white}"
 if [[ "$SCENE" == *_mola ]]; then
-    ROV_SUFFIX=""
+    ROBOT_MODE="mola"
     SCENE="${SCENE%_mola}"
 elif [[ "$SCENE" == *_rov ]]; then
+    ROBOT_MODE="rov"
     SCENE="${SCENE%_rov}"
-fi
-if [ "${ROBOT:-}" = "mola" ]; then
-    ROV_SUFFIX=""
+elif [[ "$SCENE" == *_white ]]; then
+    ROBOT_MODE="white"
+    SCENE="${SCENE%_white}"
 fi
 
 case "$SCENE" in
@@ -208,9 +208,9 @@ case "$SCENE" in
     reef)       SCN_PATH="$SIM_PKG/scenarios/coral_reef.scn" ;;
     reef2)      SCN_PATH="$SIM_PKG/scenarios/coral_reef2.scn" ;;
     inspection) SCN_PATH="$SIM_PKG/scenarios/pipeline_inspection.scn" ;;
-    trainval)   SCN_PATH="$SIM_PKG/scenarios/dataset_trainval.scn"; ROV_SUFFIX="" ;;
-    test)       SCN_PATH="$SIM_PKG/scenarios/dataset_test.scn"; ROV_SUFFIX="" ;;
-    test_hard)  SCN_PATH="$SIM_PKG/scenarios/dataset_test_hard.scn"; ROV_SUFFIX="" ;;
+    trainval)   SCN_PATH="$SIM_PKG/scenarios/dataset_trainval.scn" ;;
+    test)       SCN_PATH="$SIM_PKG/scenarios/dataset_test.scn" ;;
+    test_hard)  SCN_PATH="$SIM_PKG/scenarios/dataset_test_hard.scn" ;;
     pipeline)   SCN_PATH="$SIM_PKG/scenarios/pipeline.scn" ;;
     ocean)      SCN_PATH="$SIM_PKG/scenarios/ocean.scn" ;;
     *)
@@ -239,16 +239,17 @@ if { [ "$SCENE" = "trainval" ] || [ "$SCENE" = "test" ] || [ "$SCENE" = "test_ha
     exit 1
 fi
 
-if [ -n "$ROV_SUFFIX" ] && [ -f "${SCN_PATH%.scn}_rov.scn" ]; then
+if [ "$ROBOT_MODE" = "white" ] && [ -f "${SCN_PATH%.scn}_white.scn" ]; then
+    SCN_PATH="${SCN_PATH%.scn}_white.scn"
+    echo "[run] robot: White 8-thruster (no arms) | scene file: $(basename "$SCN_PATH")"
+elif [ "$ROBOT_MODE" = "rov" ] && [ -f "${SCN_PATH%.scn}_rov.scn" ]; then
     SCN_PATH="${SCN_PATH%.scn}_rov.scn"
     echo "[run] robot: ROV with arms | scene file: $(basename "$SCN_PATH")"
 else
-    if [ "$SCENE" = "trainval" ] || [ "$SCENE" = "test" ] || [ "$SCENE" = "test_hard" ]; then
-        echo "[run] robot: MOLA (original — dataset scenes keep MOLA so arms do not enter camera frames) | scene file: $(basename "$SCN_PATH")"
-    elif [ -n "$ROV_SUFFIX" ]; then
+    if [ "$ROBOT_MODE" = "rov" ]; then
         echo "[run] robot: MOLA (original — scene '$SCENE' has no _rov variant) | scene file: $(basename "$SCN_PATH")"
     else
-        echo "[run] robot: MOLA (original — requested by user) | scene file: $(basename "$SCN_PATH")"
+        echo "[run] robot: MOLA (original) | scene file: $(basename "$SCN_PATH")"
     fi
 fi
 
