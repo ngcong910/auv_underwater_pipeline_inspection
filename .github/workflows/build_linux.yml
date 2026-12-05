@@ -97,6 +97,8 @@ jobs:
             tools/eval_classic_vs_ai.py \
             tools/evaluate_inspection.py \
             tools/gen_pipeline_network.py \
+            tools/gen_pipeline_500m.py \
+            tools/collect_pipeline_500m.py \
             tools/gen_defects.py \
             tools/gen_fish_assets.py \
             tools/gen_reef2_blender.py \
@@ -111,6 +113,7 @@ jobs:
           python3 tools/gen_pipeline_network.py --seed 42
           python3 tools/gen_fish_assets.py --seed 42
           python3 tools/gen_defects.py --seed 42
+          python3 tools/gen_pipeline_500m.py --seed 42
           T1=$(date +%s)
           echo "[ASSETS] Generated procedural assets in $((T1 - T0))s"
           du -sh simulation/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/data/*
@@ -218,7 +221,18 @@ jobs:
           N_CRIT2="$(grep -c '\[CRITICAL\]' /tmp/headless_reef2.log || true)"
           TAIL_R2="$(tail -n 4 /tmp/headless_reef2.log | tr '\n' ' ' | sed 's/  */ /g')"
           echo "::notice title=Headless reef2 result::rc=${RC2} telem=${N_TELEM2} critical=${N_CRIT2} tail=${TAIL_R2}"
-          if [ "$N_CRIT" -gt 0 ]; then
+          set +e
+          timeout 90 xvfb-run -a -s "-screen 0 1024x576x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 \
+            ./run.sh pipe500 minimal --auto --exit-after 6 --no-pip > /tmp/headless_pipe500.log 2>&1
+          RC3=$?
+          set -e
+          N_TELEM3="$(grep -c '\[TELEM\]' /tmp/headless_pipe500.log || true)"
+          N_CRIT3="$(grep -c '\[CRITICAL\]' /tmp/headless_pipe500.log || true)"
+          ROBOT3="$(grep -m1 '\[run\] robot:' /tmp/headless_pipe500.log || true)"
+          TAIL_P5="$(tail -n 4 /tmp/headless_pipe500.log | tr '\n' ' ' | sed 's/  */ /g')"
+          echo "::notice title=Headless pipe500 result::rc=${RC3} telem=${N_TELEM3} critical=${N_CRIT3} robot=${ROBOT3} tail=${TAIL_P5}"
+          if [ "$N_CRIT" -gt 0 ] || [ "$N_CRIT3" -gt 0 ]; then
             echo "[HEADLESS] Found [CRITICAL] in log"
             exit 1
           fi
@@ -244,7 +258,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.build-ubuntu.outputs.release_tag }}
         run: |
-          NOTES="Portable Ubuntu 24.04 (x86_64) release for MOLA AUV / ROV Stonefish 1.6 simulator (default robot: White 8-thruster without arms, AI ONNX v3 bundled).
+          NOTES="Portable Ubuntu 24.04 (x86_64) release for MOLA AUV / ROV Stonefish 1.6 simulator (default robot: White 8-thruster without arms, 500 m pipeline scene pipe500, red FLS sonar overlay disabled, AI ONNX v3 bundled).
 
           ### Quick start
           \`\`\`bash

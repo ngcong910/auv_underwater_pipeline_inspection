@@ -30,6 +30,7 @@ Gói chạy sẵn mô phỏng **Stonefish 1.6 + MOLA/ROV** kiểm tra đường 
 ./run.sh network high --auto --free-cam --detector ai --pipe-tracker ai
 
 # 4) Các cảnh khác
+./run.sh pipe500 high             # Tuyến ống đơn dài 500 m (480 khuyết tật đủ 8 nhóm/24 dạng, 3 đoạn vùi, 3 free-span, 80 cá)
 ./run.sh reef2 high               # Rạn san hô mới dựng lại bằng Blender (dốc 33°, 8 khối đá, cổng vòm, 2.500 san hô, 127 cá, ống cong 164 m, tia nắng)
 ./run.sh reef2 minimal            # Rạn san hô mới cho máy ít VRAM (~0,39 GB VRAM)
 ./run.sh inspection high          # Tuyến ống đơn 82 m (16 khuyết tật)
@@ -94,7 +95,7 @@ Bảng VRAM tham khảo *(**đo thực tế trên Windows 11, RTX 4070 SUPER**, 
 | `M` · `J` | Chuyển **MANUAL ↔ AUTO** · Chuyển **Classic CV ↔ AI ONNX v3 ↔ Both** |
 | `1 / 2 / 3 / 4` · `5` | Đổi độ đục (**Trong / Đục vừa / Đục nặng / Bão bùn**) · Bật/tắt mặt trời |
 | `L` · `B` · `I / K` | Bật/tắt đèn · Đổi mức sáng · Nghiêng góc đèn |
-| `P` · `O` · `N` · `Esc` | Đổi PiP `SegCam ↔ FLS` · Ẩn/hiện PiP · Chụp ảnh · Thoát |
+| `P` · `O` · `N` · `Esc` | Bật/tắt PiP `SegCam` (đã tắt khung Sonar đỏ FLS để gọn màn hình và tiết kiệm VRAM) · Ẩn/hiện PiP · Chụp ảnh · Thoát |
 
 Báo cáo khảo sát tự động lưu vào `./reports/` ngay bên trong thư mục gói đã giải nén.
 

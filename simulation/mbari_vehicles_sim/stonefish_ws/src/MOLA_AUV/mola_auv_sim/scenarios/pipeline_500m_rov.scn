@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<scenario>
+    <!-- Standalone 500 m Winding Subsea Pipeline Scenario (100 x 5 m segments, 480 stratified defects) -->
+    <environment>
+        <ned latitude="41.7777" longitude="3.0333"/>
+        <ocean>
+            <water density="1031.0" jerlov="0.34"/>
+            <waves height="0.0"/>
+            <particles enabled="true"/>
+            <current type="uniform">
+                <velocity xyz="0.04 0.06 0.0"/>
+            </current>
+            <current type="jet">
+                <center xyz="41.643 2.903 29.777"/>
+                <outlet radius="0.35"/>
+                <velocity xyz="0.0 0.0 -0.35"/>
+            </current>
+            <current type="jet">
+                <center xyz="44.144 49.777 29.979"/>
+                <outlet radius="0.35"/>
+                <velocity xyz="0.0 0.0 -0.32"/>
+            </current>
+        </ocean>
+        <atmosphere>
+            <sun azimuth="35.0" elevation="2.0"/>
+        </atmosphere>
+    </environment>
+
+    <include file="$(find mola_auv_sim)/scenarios/materials_looks.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/inspection_looks.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/network_looks.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/network_fish_looks.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/pipe500_looks.scn"/>
+
+    <include file="$(find mola_auv_sim)/scenarios/pipe500_seabed.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/pipe500_pipeline.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/pipe500_fish.scn"/>
+    <include file="$(find mola_auv_sim)/scenarios/mola_auv_500m_rov.scn"/>
+</scenario>

@@ -663,8 +663,8 @@ public:
         }
         if (fls_)
         {
-            if (!v2Poses_.empty()) fls_->SetEnabled(false);
-            fls_->InstallNewDataHandler([this](FLS* s) { OnFlsFrame(s); });
+            // Disable FLS sonar GPU render pass and red PiP overlay by default (saves VRAM on low-VRAM GPUs)
+            fls_->SetEnabled(false);
         }
         if (!v2Poses_.empty()) SetGravity(Scalar(0.0));
 
@@ -689,7 +689,7 @@ public:
         const bool segOn = show && g_cmd.showSegPip.load();
         if (camera_) camera_->SetDisplayOnScreen(show, x, 82, 0.30f);
         if (segCam_) segCam_->SetDisplayOnScreen(segOn, x, 332, 0.30f);
-        if (fls_)    fls_->SetDisplayOnScreen(show && !segOn, x, 332, 0.40f);
+        if (fls_)    fls_->SetDisplayOnScreen(false, x, 332, 0.40f);
     }
 
     void SimulationStepCompleted(Scalar dt) override
@@ -2187,8 +2187,8 @@ protected:
         std::snprintf(buf, sizeof buf, "Sau %.2fm | Day %.2fm | Huong %.0fdeg | Vx %.2fm/s | Roll %.1f",
                       m->depth_.load(), m->altitude_.load(), m->heading_.load(), m->speed_.load(), m->rollDeg_.load());
         line(1, buf);
-        std::snprintf(buf, sizeof buf, "Toa do X=%.1f Y=%.1f | Cam %.0f%% | FLS %.0f%% | EKF err=%.2fm (RMS %.2f)",
-                      m->posX_.load(), m->posY_.load(), m->GetCamConfidence() * 100.0, m->GetFlsConfidence() * 100.0,
+        std::snprintf(buf, sizeof buf, "Toa do X=%.1f Y=%.1f | Cam %.0f%% | EKF err=%.2fm (RMS %.2f)",
+                      m->posX_.load(), m->posY_.load(), m->GetCamConfidence() * 100.0,
                       m->EkfErrM(), m->EkfRmsM());
         line(2, buf);
         const char* lstr = mola_env::LightLevelStr(static_cast<mola_env::LightLevel>(m->lightLevelAtomic_.load()));
@@ -2229,7 +2229,7 @@ protected:
         std::snprintf(buf, sizeof buf, "Camera: %s | PiP(O/P): %s (%s) | FPS: %.0f",
                       following_ ? "BAM ROBOT" : "BAY TU DO",
                       g_cmd.showPip.load() ? "BAT" : "tat",
-                      g_cmd.showSegPip.load() ? "Cam+Seg" : "Cam+FLS",
+                      g_cmd.showSegPip.load() ? "Cam+Seg" : "Cam",
                       m->lastFps_.load());
         line(13, buf);
 

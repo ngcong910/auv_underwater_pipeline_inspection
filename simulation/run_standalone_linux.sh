@@ -29,6 +29,7 @@ shift $(($# >= 2 ? 2 : $#)) || true
 
 case "$SCENE" in
     network)    SCN_PATH="$PKG_DIR/scenarios/pipeline_network.scn" ;;
+    pipe500|500m) SCN_PATH="$PKG_DIR/scenarios/pipeline_500m.scn" ;;
     gallery)    SCN_PATH="$PKG_DIR/scenarios/defect_gallery.scn" ;;
     reef)       SCN_PATH="$PKG_DIR/scenarios/coral_reef.scn" ;;
     reef2)      SCN_PATH="$PKG_DIR/scenarios/coral_reef2.scn" ;;
@@ -59,6 +60,7 @@ JOINED=" ${EXTRA_ARGS[*]:-} "
 WP_FILE=""
 case "$SCENE" in
     network)    WP_FILE="$REPO_ROOT/config/network_waypoints.csv" ;;
+    pipe500|500m) WP_FILE="$REPO_ROOT/config/pipe500_waypoints.csv" ;;
     reef2)      WP_FILE="$REPO_ROOT/config/reef2_waypoints.csv" ;;
     inspection) WP_FILE="$REPO_ROOT/config/pipeline_waypoints.csv" ;;
     trainval)   WP_FILE="$REPO_ROOT/config/dataset_trainval_waypoints.csv" ;;

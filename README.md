@@ -17,8 +17,9 @@ sudo apt-get update && sudo apt-get install -y libsdl2-2.0-0 libfreetype6 libgom
 # 2) Giải nén gói đã tải từ Releases
 tar -xzf mola-auv-sim-*.tar.gz && cd mola-auv-sim-*
 
-# 3) Kiểm tra môi trường và chạy (mặc định mở mạng ống 292,7 m hoặc rạn san hô mới reef2 với robot trắng 8 thruster)
+# 3) Kiểm tra môi trường và chạy (mặc định mở mạng ống 292,7 m, tuyến ống đơn 500 m hoặc rạn san hô mới reef2 với robot trắng 8 thruster)
 ./run.sh --check && ./run.sh network high
+./run.sh pipe500 high             # Tuyến ống đơn dài 500 m (100 đoạn × 5 m, 480 khuyết tật, 3 đoạn vùi + 3 hố free-span, 80 cá)
 ./run.sh reef2 high               # Rạn san hô mới (dốc 33°, 2.500 cụm san hô, 127 cá, ống cong 164 m, tia nắng)
 ```
 
@@ -196,7 +197,7 @@ Bộ nhớ card đo thật (Windows 11, RTX 4070 SUPER, `--auto --fish-seed 42`,
 | `M` · `J` | Chuyển **MANUAL ↔ AUTO** · Chuyển bộ phát hiện **Classic ↔ AI-ONNX ↔ Both** |
 | `1 / 2 / 3 / 4` · `5` | Đổi độ đục (**Trong / Đục vừa / Đục nặng / Bão bùn**) · Bật/tắt mặt trời sáng |
 | `L` · `B` · `I / K` | Bật/tắt đèn spotlight · Đổi mức sáng · Nghiêng servo đèn |
-| `P` · `O` · `N` · `Esc` | Đổi PiP `SegCam ↔ FLS` · Ẩn/hiện PiP · Chụp ảnh GPU · Thoát |
+| `P` · `O` · `N` · `Esc` | Bật/tắt PiP `SegCam` (đã tắt khung Sonar đỏ FLS mặc định để gọn giao diện và tiết kiệm VRAM) · Ẩn/hiện PiP · Chụp ảnh GPU · Thoát |
 
 ---
 

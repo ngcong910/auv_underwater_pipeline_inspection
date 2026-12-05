@@ -160,6 +160,7 @@ run_check() {
     [ -d "$SIM_PKG/data/mola_auv" ] && [ -d "$SIM_PKG/data/rov_arms" ] && echo "[OK]   Core scenes (inspection, reef, pipeline, ocean)" || echo "[WARN] Core assets missing"
     [ -d "$SIM_PKG/data/reef2/mesh" ] && echo "[OK]   Upgraded coral reef assets (reef2)" || echo "[INFO] reef2 assets not installed"
     [ -d "$SIM_PKG/data/network/mesh" ] && echo "[OK]   Network assets (network)" || echo "[INFO] Network assets not installed (extract assets-network.tar.gz here to enable 'network')"
+    [ -d "$SIM_PKG/data/pipe500/mesh" ] && echo "[OK]   500m pipeline assets (pipe500)" || echo "[INFO] pipe500 assets not installed"
     [ -d "$SIM_PKG/data/gallery" ] && echo "[OK]   Gallery assets (gallery)" || echo "[INFO] Gallery assets not installed (extract assets-gallery.tar.gz here to enable 'gallery')"
 
     return "$status"
@@ -204,6 +205,7 @@ fi
 
 case "$SCENE" in
     network)    SCN_PATH="$SIM_PKG/scenarios/pipeline_network.scn" ;;
+    pipe500|500m) SCN_PATH="$SIM_PKG/scenarios/pipeline_500m.scn" ;;
     gallery)    SCN_PATH="$SIM_PKG/scenarios/defect_gallery.scn" ;;
     reef)       SCN_PATH="$SIM_PKG/scenarios/coral_reef.scn" ;;
     reef2)      SCN_PATH="$SIM_PKG/scenarios/coral_reef2.scn" ;;
@@ -265,6 +267,7 @@ JOINED=" ${EXTRA_ARGS[*]:-} "
 WP_FILE=""
 case "$SCENE" in
     network)    WP_FILE="$PKG_ROOT/config/network_waypoints.csv" ;;
+    pipe500|500m) WP_FILE="$PKG_ROOT/config/pipe500_waypoints.csv" ;;
     reef2)      WP_FILE="$PKG_ROOT/config/reef2_waypoints.csv" ;;
     inspection) WP_FILE="$PKG_ROOT/config/pipeline_waypoints.csv" ;;
     trainval)   WP_FILE="$PKG_ROOT/config/dataset_trainval_waypoints.csv" ;;
@@ -276,7 +279,7 @@ fi
 if [ "$SCENE" = "network" ] && [[ "$JOINED" != *" --turbidity-zones "* ]] && [ -f "$PKG_ROOT/config/turbidity_zones.json" ]; then
     EXTRA_ARGS+=("--turbidity-zones" "$PKG_ROOT/config/turbidity_zones.json")
 fi
-if { [ "$SCENE" = "inspection" ] || [ "$SCENE" = "network" ]; } && [[ "$JOINED" != *" --report-dir "* ]]; then
+if { [ "$SCENE" = "inspection" ] || [ "$SCENE" = "network" ] || [ "$SCENE" = "pipe500" ] || [ "$SCENE" = "500m" ]; } && [[ "$JOINED" != *" --report-dir "* ]]; then
     mkdir -p "$PKG_ROOT/reports"
     EXTRA_ARGS+=("--report-dir" "$PKG_ROOT/reports")
 fi

@@ -1,0 +1,1629 @@
+<?xml version="1.0"?>
+<scenario>
+    <static name="NetPipe_main_000" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_000"/>
+        <world_transform xyz="2.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetPipe_main_001" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_001"/>
+        <world_transform xyz="7.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetWeld_main_001" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="5.0000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetSaddle_main_001" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="7.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetPipe_main_002" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_002"/>
+        <world_transform xyz="12.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetWeld_main_002" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="10.0000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetAnode_main_002" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="12.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetPipe_main_003" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_003"/>
+        <world_transform xyz="17.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetFlange_main_003" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="15.0000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetClamp_main_003" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="17.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetPipe_main_004" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_004"/>
+        <world_transform xyz="22.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetWeld_main_004" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="20.0000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetPipe_main_005" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_005"/>
+        <world_transform xyz="27.5000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetWeld_main_005" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="25.0000 0.0000 29.7000" rpy="0.00000 -0.00000 0.00000"/>
+    </static>
+    <static name="NetPipe_main_006" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_006"/>
+        <world_transform xyz="32.4257 0.6048 29.7161" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetFlange_main_006" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="30.0000 0.0000 29.7000" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetAnode_main_006" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="32.4257 0.6048 29.7161" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetSaddle_main_006" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="32.4257 0.6048 29.7161" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetPipe_main_007" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_007"/>
+        <world_transform xyz="37.2772 1.8144 29.7482" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetWeld_main_007" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="34.8515 1.2096 29.7321" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetPipe_main_008" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_008"/>
+        <world_transform xyz="42.1287 3.0240 29.7804" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetWeld_main_008" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="39.7030 2.4192 29.7643" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetPipe_main_009" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_009"/>
+        <world_transform xyz="46.9802 4.2336 29.8125" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetFlange_main_009" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="44.5544 3.6288 29.7964" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetClamp_main_009" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="46.9802 4.2336 29.8125" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetPipe_main_010" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_010"/>
+        <world_transform xyz="51.8317 5.4432 29.8447" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetWeld_main_010" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="49.4059 4.8384 29.8286" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetAnode_main_010" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="51.8317 5.4432 29.8447" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetPipe_main_011" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_011"/>
+        <world_transform xyz="56.6831 6.6529 29.8768" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetWeld_main_011" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="54.2574 6.0480 29.8607" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetSaddle_main_011" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="56.6831 6.6529 29.8768" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetPipe_main_012" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_012"/>
+        <world_transform xyz="61.5952 6.9963 29.8981" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetFlange_main_012" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="59.1089 7.2577 29.8929" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetPipe_main_013" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_013"/>
+        <world_transform xyz="66.5678 6.4737 29.9084" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetWeld_main_013" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="64.0815 6.7350 29.9032" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetPipe_main_014" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_014"/>
+        <world_transform xyz="71.5404 5.9511 29.9188" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetWeld_main_014" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="69.0541 6.2124 29.9136" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetAnode_main_014" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="71.5404 5.9511 29.9188" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetPipe_main_015" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_pipe_main"/>
+        <world_transform xyz="76.5130 5.4284 29.9292" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetFlange_main_015" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="74.0267 5.6897 29.9240" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetClamp_main_015" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="76.5130 5.4284 29.9292" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetPipe_main_016" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_016"/>
+        <world_transform xyz="81.4856 4.9058 29.9396" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetWeld_main_016" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="78.9993 5.1671 29.9344" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetSaddle_main_016" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="81.4856 4.9058 29.9396" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetPipe_main_017" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_017"/>
+        <world_transform xyz="86.4582 4.3831 29.9499" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetWeld_main_017" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="83.9719 4.6444 29.9447" rpy="0.00000 -0.00207 -0.10472"/>
+    </static>
+    <static name="NetPipe_main_018" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_018"/>
+        <world_transform xyz="91.3899 3.6020 29.9441" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetFlange_main_018" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="88.9445 4.1218 29.9551" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetAnode_main_018" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="91.3899 3.6020 29.9441" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetPipe_main_019" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_019"/>
+        <world_transform xyz="96.2806 2.5625 29.9221" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetWeld_main_019" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="93.8353 3.0822 29.9331" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetPipe_main_020" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_020"/>
+        <world_transform xyz="101.1714 1.5229 29.9001" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetWeld_main_020" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="98.7260 2.0427 29.9111" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetPipe_main_021" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_021"/>
+        <world_transform xyz="106.0621 0.4833 29.8781" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetFlange_main_021" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="103.6167 1.0031 29.8891" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetSaddle_main_021" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="106.0621 0.4833 29.8781" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetClamp_main_021" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="106.0621 0.4833 29.8781" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetPipe_main_022" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_022"/>
+        <world_transform xyz="110.9528 -0.5562 29.8561" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetWeld_main_022" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="108.5075 -0.0364 29.8671" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetAnode_main_022" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="110.9528 -0.5562 29.8561" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetPipe_main_023" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_023"/>
+        <world_transform xyz="115.8436 -1.5958 29.8340" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetWeld_main_023" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="113.3982 -1.0760 29.8450" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetPipe_main_024" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_pipe_main"/>
+        <world_transform xyz="120.7646 -1.7676 29.8411" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetFlange_main_024" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="118.2890 -2.1155 29.8230" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetPipe_main_025" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_025"/>
+        <world_transform xyz="125.7160 -1.0717 29.8773" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetWeld_main_025" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="123.2403 -1.4197 29.8592" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetPipe_main_026" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_026"/>
+        <world_transform xyz="130.6673 -0.3759 29.9134" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetWeld_main_026" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="128.1916 -0.7238 29.8954" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetAnode_main_026" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="130.6673 -0.3759 29.9134" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetPipe_main_027" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_027"/>
+        <world_transform xyz="135.6186 0.3200 29.9496" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetFlange_main_027" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="133.1430 -0.0280 29.9315" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetClamp_main_027" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="135.6186 0.3200 29.9496" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetPipe_main_028" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_028"/>
+        <world_transform xyz="140.5700 1.0158 29.9858" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetWeld_main_028" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="138.0943 0.6679 29.9677" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetPipe_main_029" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_029"/>
+        <world_transform xyz="145.5213 1.7117 30.0219" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetWeld_main_029" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="143.0457 1.3638 30.0038" rpy="0.00000 -0.00723 0.13963"/>
+    </static>
+    <static name="NetPipe_main_030" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_030"/>
+        <world_transform xyz="150.0195 3.5291 30.0200" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetFlange_main_030" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="147.9970 2.0596 30.0400" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetAnode_main_030" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="150.0195 3.5291 30.0200" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetPipe_main_031" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_031"/>
+        <world_transform xyz="154.0646 6.4680 29.9800" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetWeld_main_031" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="152.0421 4.9986 30.0000" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetSaddle_main_031" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="154.0646 6.4680 29.9800" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetPipe_main_032" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_032"/>
+        <world_transform xyz="158.1097 9.4070 29.9400" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetWeld_main_032" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="156.0872 7.9375 29.9600" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetPipe_main_033" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_033"/>
+        <world_transform xyz="160.9048 13.2541 29.8967" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetFlange_main_033" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="160.1323 10.8764 29.9200" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetClamp_main_033" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="160.9048 13.2541 29.8967" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetPipe_main_034" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_034"/>
+        <world_transform xyz="162.4499 18.0093 29.8500" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetWeld_main_034" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="161.6773 15.6317 29.8733" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetAnode_main_034" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="162.4499 18.0093 29.8500" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetPipe_main_035" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_035"/>
+        <world_transform xyz="163.9950 22.7646 29.8033" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetWeld_main_035" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="163.2224 20.3870 29.8267" rpy="0.00000 0.00933 1.25664"/>
+    </static>
+    <static name="NetPipe_main_036" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_036"/>
+        <world_transform xyz="163.9950 27.5199 29.7600" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetFlange_main_036" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="164.7675 25.1423 29.7800" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetSaddle_main_036" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="163.9950 27.5199 29.7600" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetPipe_main_037" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_037"/>
+        <world_transform xyz="162.4499 32.2752 29.7200" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetWeld_main_037" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="163.2224 29.8976 29.7400" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetPipe_main_038" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_038"/>
+        <world_transform xyz="160.9048 37.0305 29.6800" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetWeld_main_038" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="161.6773 34.6528 29.7000" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetAnode_main_038" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="160.9048 37.0305 29.6800" rpy="0.00000 0.00800 1.88496"/>
+    </static>
+    <static name="NetPipe_main_039" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_039"/>
+        <world_transform xyz="158.1097 40.8776 29.6733" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetFlange_main_039" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="160.1323 39.4081 29.6600" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetClamp_main_039" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="158.1097 40.8776 29.6733" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetPipe_main_040" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_040"/>
+        <world_transform xyz="154.0646 43.8165 29.7000" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetWeld_main_040" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="156.0872 42.3470 29.6867" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetPipe_main_041" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_041"/>
+        <world_transform xyz="150.0195 46.7554 29.7267" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetWeld_main_041" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="152.0421 45.2860 29.7133" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetSaddle_main_041" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="150.0195 46.7554 29.7267" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetPipe_main_042" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_042"/>
+        <world_transform xyz="145.4985 48.3121 29.7546" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetFlange_main_042" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="147.9970 48.2249 29.7400" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetAnode_main_042" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="145.4985 48.3121 29.7546" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetPipe_main_043" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_pipe_main"/>
+        <world_transform xyz="140.5016 48.4866 29.7839" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetWeld_main_043" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="143.0000 48.3994 29.7693" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetPipe_main_044" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_044"/>
+        <world_transform xyz="135.5046 48.6611 29.8132" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetWeld_main_044" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="138.0031 48.5739 29.7986" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetPipe_main_045" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_045"/>
+        <world_transform xyz="130.5077 48.8356 29.8425" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetFlange_main_045" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="133.0061 48.7484 29.8279" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetClamp_main_045" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="130.5077 48.8356 29.8425" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetPipe_main_046" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_046"/>
+        <world_transform xyz="125.5107 49.0101 29.8718" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetWeld_main_046" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="128.0092 48.9229 29.8572" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetAnode_main_046" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="125.5107 49.0101 29.8718" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetSaddle_main_046" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="125.5107 49.0101 29.8718" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetPipe_main_047" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_047"/>
+        <world_transform xyz="120.5138 49.1846 29.9011" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetWeld_main_047" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="123.0122 49.0974 29.8865" rpy="0.00000 -0.00586 3.10669"/>
+    </static>
+    <static name="NetPipe_main_048" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_048"/>
+        <world_transform xyz="115.5699 49.7917 29.8954" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetFlange_main_048" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="118.0153 49.2719 29.9158" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetPipe_main_049" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_049"/>
+        <world_transform xyz="110.6792 50.8312 29.8547" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetWeld_main_049" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="113.1245 50.3114 29.8750" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetPipe_main_050" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_050"/>
+        <world_transform xyz="105.7884 51.8708 29.8139" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetWeld_main_050" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="108.2338 51.3510 29.8343" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetAnode_main_050" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="105.7884 51.8708 29.8139" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetPipe_main_051" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_051"/>
+        <world_transform xyz="100.8977 52.9103 29.7732" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetFlange_main_051" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="103.3431 52.3906 29.7935" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetSaddle_main_051" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="100.8977 52.9103 29.7732" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetClamp_main_051" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="100.8977 52.9103 29.7732" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetPipe_main_052" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_052"/>
+        <world_transform xyz="96.0070 53.9499 29.7324" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetWeld_main_052" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="98.4523 53.4301 29.7528" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetPipe_main_053" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_053"/>
+        <world_transform xyz="91.1162 54.9895 29.6917" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetWeld_main_053" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="93.5616 54.4697 29.7120" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetPipe_main_054" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_054"/>
+        <world_transform xyz="86.2088 55.0751 29.7054" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetFlange_main_054" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="88.6708 55.5092 29.6713" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetAnode_main_054" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="86.2088 55.0751 29.7054" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetPipe_main_055" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_055"/>
+        <world_transform xyz="81.2848 54.2069 29.7735" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetWeld_main_055" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="83.7468 54.6410 29.7394" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetPipe_main_056" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_056"/>
+        <world_transform xyz="76.3607 53.3386 29.8416" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetWeld_main_056" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="78.8228 53.7728 29.8075" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetSaddle_main_056" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="76.3607 53.3386 29.8416" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetPipe_main_057" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_057"/>
+        <world_transform xyz="71.4367 52.4704 29.9097" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetFlange_main_057" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="73.8987 52.9045 29.8757" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetClamp_main_057" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="71.4367 52.4704 29.9097" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetPipe_main_058" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_058"/>
+        <world_transform xyz="66.5127 51.6021 29.9778" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetWeld_main_058" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="68.9747 52.0363 29.9438" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetAnode_main_058" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="66.5127 51.6021 29.9778" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetPipe_main_059" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_059"/>
+        <world_transform xyz="61.5886 50.7339 30.0459" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetWeld_main_059" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="64.0507 51.1680 30.0119" rpy="0.00000 -0.01362 -2.96706"/>
+    </static>
+    <static name="NetPipe_main_060" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_060"/>
+        <world_transform xyz="56.6281 50.2125 30.0631" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetFlange_main_060" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="59.1266 50.2998 30.0800" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetPipe_main_061" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_061"/>
+        <world_transform xyz="51.6312 50.0380 30.0293" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetWeld_main_061" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="54.1297 50.1253 30.0462" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetSaddle_main_061" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="51.6312 50.0380 30.0293" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetPipe_main_062" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_062"/>
+        <world_transform xyz="46.6342 49.8635 29.9954" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetWeld_main_062" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="49.1327 49.9508 30.0124" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetAnode_main_062" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="46.6342 49.8635 29.9954" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetPipe_main_063" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_063"/>
+        <world_transform xyz="41.6373 49.6890 29.9616" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetFlange_main_063" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="44.1358 49.7763 29.9785" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetClamp_main_063" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="41.6373 49.6890 29.9616" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetPipe_main_064" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_064"/>
+        <world_transform xyz="36.6403 49.5145 29.9278" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetWeld_main_064" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="39.1388 49.6018 29.9447" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetPipe_main_065" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_065"/>
+        <world_transform xyz="31.6434 49.3401 29.8940" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetWeld_main_065" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="34.1418 49.4273 29.9109" rpy="0.00000 0.00676 -3.10669"/>
+    </static>
+    <static name="NetPipe_main_066" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_066"/>
+        <world_transform xyz="26.6829 49.6869 29.8633" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetFlange_main_066" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="29.1449 49.2528 29.8771" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetAnode_main_066" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="26.6829 49.6869 29.8633" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetSaddle_main_066" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="26.6829 49.6869 29.8633" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetPipe_main_067" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_067"/>
+        <world_transform xyz="21.7588 50.5552 29.8356" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetWeld_main_067" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="24.2208 50.1210 29.8495" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetPipe_main_068" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_068"/>
+        <world_transform xyz="16.8348 51.4234 29.8080" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetWeld_main_068" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="19.2968 50.9893 29.8218" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetPipe_main_069" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_069"/>
+        <world_transform xyz="11.9108 52.2916 29.7804" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetFlange_main_069" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="14.3728 51.8575 29.7942" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetClamp_main_069" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="11.9108 52.2916 29.7804" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetPipe_main_070" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_070"/>
+        <world_transform xyz="6.9867 53.1599 29.7528" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetWeld_main_070" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="9.4487 52.7258 29.7666" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetAnode_main_070" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="6.9867 53.1599 29.7528" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetPipe_main_071" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_071"/>
+        <world_transform xyz="2.0627 54.0281 29.7251" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetWeld_main_071" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="4.5247 53.5940 29.7390" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetSaddle_main_071" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="2.0627 54.0281 29.7251" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetPipe_main_072" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_072"/>
+        <world_transform xyz="-2.4219 55.9317 29.7161" rpy="0.00000 -0.00191 2.51327"/>
+    </static>
+    <static name="NetFlange_main_072" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="-0.3993 54.4622 29.7113" rpy="0.00000 -0.00191 2.51327"/>
+    </static>
+    <static name="NetPipe_main_073" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_073"/>
+        <world_transform xyz="-6.4670 58.8706 29.7257" rpy="0.00000 -0.00191 2.51327"/>
+    </static>
+    <static name="NetWeld_main_073" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-4.4444 57.4012 29.7209" rpy="0.00000 -0.00191 2.51327"/>
+    </static>
+    <static name="NetPipe_main_074" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_074"/>
+        <world_transform xyz="-10.5121 61.8096 29.7352" rpy="0.00000 -0.00191 2.51327"/>
+    </static>
+    <static name="NetWeld_main_074" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-8.4895 60.3401 29.7304" rpy="0.00000 -0.00191 2.51327"/>
+    </static>
+    <static name="NetAnode_main_074" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="-10.5121 61.8096 29.7352" rpy="0.00000 -0.00191 2.51327"/>
+    </static>
+    <static name="NetPipe_main_075" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_pipe_main"/>
+        <world_transform xyz="-13.3071 65.6567 29.7600" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetFlange_main_075" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="-12.5346 63.2790 29.7400" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetClamp_main_075" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-13.3071 65.6567 29.7600" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetPipe_main_076" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_076"/>
+        <world_transform xyz="-14.8522 70.4120 29.8000" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetWeld_main_076" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-14.0797 68.0343 29.7800" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetSaddle_main_076" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="-14.8522 70.4120 29.8000" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetPipe_main_077" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_077"/>
+        <world_transform xyz="-16.3973 75.1672 29.8400" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetWeld_main_077" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-15.6248 72.7896 29.8200" rpy="0.00000 -0.00800 1.88496"/>
+    </static>
+    <static name="NetPipe_main_078" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_078"/>
+        <world_transform xyz="-16.3973 79.9225 29.8767" rpy="0.00000 -0.00667 1.25664"/>
+    </static>
+    <static name="NetFlange_main_078" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="-17.1699 77.5449 29.8600" rpy="0.00000 -0.00667 1.25664"/>
+    </static>
+    <static name="NetAnode_main_078" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="-16.3973 79.9225 29.8767" rpy="0.00000 -0.00667 1.25664"/>
+    </static>
+    <static name="NetPipe_main_079" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_079"/>
+        <world_transform xyz="-14.8522 84.6778 29.9100" rpy="0.00000 -0.00667 1.25664"/>
+    </static>
+    <static name="NetWeld_main_079" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-15.6248 82.3002 29.8933" rpy="0.00000 -0.00667 1.25664"/>
+    </static>
+    <static name="NetPipe_main_080" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_080"/>
+        <world_transform xyz="-13.3071 89.4331 29.9433" rpy="0.00000 -0.00667 1.25664"/>
+    </static>
+    <static name="NetWeld_main_080" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-14.0797 87.0554 29.9267" rpy="0.00000 -0.00667 1.25664"/>
+    </static>
+    <static name="NetPipe_main_081" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_081"/>
+        <world_transform xyz="-10.5121 93.2802 29.9333" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetFlange_main_081" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="-12.5346 91.8107 29.9600" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetSaddle_main_081" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="-10.5121 93.2802 29.9333" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetClamp_main_081" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-10.5121 93.2802 29.9333" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetPipe_main_082" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_082"/>
+        <world_transform xyz="-6.4670 96.2191 29.8800" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetWeld_main_082" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-8.4895 94.7496 29.9067" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetAnode_main_082" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="-6.4670 96.2191 29.8800" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetPipe_main_083" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_083"/>
+        <world_transform xyz="-2.4219 99.1580 29.8267" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetWeld_main_083" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="-4.4444 97.6886 29.8533" rpy="0.00000 0.01067 0.62832"/>
+    </static>
+    <static name="NetPipe_main_084" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_084"/>
+        <world_transform xyz="2.0946 100.8019 29.7925" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetFlange_main_084" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="-0.3993 100.6275 29.8000" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetPipe_main_085" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_085"/>
+        <world_transform xyz="7.0824 101.1507 29.7775" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetWeld_main_085" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="4.5885 100.9763 29.7850" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetPipe_main_086" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_086"/>
+        <world_transform xyz="12.0702 101.4995 29.7625" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetWeld_main_086" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="9.5763 101.3251 29.7700" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetAnode_main_086" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="12.0702 101.4995 29.7625" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetSaddle_main_086" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="12.0702 101.4995 29.7625" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetPipe_main_087" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_087"/>
+        <world_transform xyz="17.0580 101.8482 29.7475" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetFlange_main_087" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="14.5641 101.6738 29.7550" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetClamp_main_087" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="17.0580 101.8482 29.7475" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+    <static name="NetPipe_main_088" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_088"/>
+        <world_transform xyz="22.0140 101.5885 29.7650" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetWeld_main_088" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="19.5519 102.0226 29.7400" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetPipe_main_089" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_089"/>
+        <world_transform xyz="26.9380 100.7203 29.8150" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetWeld_main_089" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="24.4760 101.1544 29.7900" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetPipe_main_090" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_090"/>
+        <world_transform xyz="31.8620 99.8520 29.8650" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetFlange_main_090" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="29.4000 100.2861 29.8400" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetAnode_main_090" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="31.8620 99.8520 29.8650" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetPipe_main_091" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_091"/>
+        <world_transform xyz="36.7861 98.9838 29.9150" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetWeld_main_091" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="34.3241 99.4179 29.8900" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetSaddle_main_091" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="36.7861 98.9838 29.9150" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetPipe_main_092" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_092"/>
+        <world_transform xyz="41.7238 98.8976 29.9550" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetWeld_main_092" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="39.2481 98.5497 29.9400" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetPipe_main_093" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_093"/>
+        <world_transform xyz="46.6751 99.5935 29.9850" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetFlange_main_093" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="44.1994 99.2455 29.9700" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetClamp_main_093" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="46.6751 99.5935 29.9850" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetPipe_main_094" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_094"/>
+        <world_transform xyz="51.6264 100.2893 30.0150" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetWeld_main_094" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="49.1508 99.9414 30.0000" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetAnode_main_094" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="51.6264 100.2893 30.0150" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetPipe_main_095" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_095"/>
+        <world_transform xyz="56.5778 100.9852 30.0450" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetWeld_main_095" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="54.1021 100.6373 30.0300" rpy="0.00000 -0.00600 0.13963"/>
+    </static>
+    <static name="NetPipe_main_096" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_096"/>
+        <world_transform xyz="61.5474 101.1587 30.0175" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetFlange_main_096" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="59.0535 101.3331 30.0600" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetSaddle_main_096" type="model">
+        <physical><mesh filename="network/mesh/saddle_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/saddle_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Concrete"/><look name="concrete_mattress"/>
+        <world_transform xyz="61.5474 101.1587 30.0175" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetPipe_main_097" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_097"/>
+        <world_transform xyz="66.5352 100.8100 29.9325" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetWeld_main_097" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="64.0413 100.9843 29.9750" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetPipe_main_098" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_098"/>
+        <world_transform xyz="71.5230 100.4612 29.8475" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetWeld_main_098" type="model">
+        <physical><mesh filename="network/mesh/weld_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/weld_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="69.0291 100.6356 29.8900" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetAnode_main_098" type="model">
+        <physical><mesh filename="network/mesh/anode_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/anode_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_anode"/>
+        <world_transform xyz="71.5230 100.4612 29.8475" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetPipe_main_099" type="model">
+        <physical><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="pipe500/mesh/pipe500_seg_5m.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="p500_seg_099"/>
+        <world_transform xyz="76.5108 100.1124 29.7625" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetFlange_main_099" type="model">
+        <physical><mesh filename="network/mesh/flange_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/flange_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="pipe_flange"/>
+        <world_transform xyz="74.0169 100.2868 29.8050" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetClamp_main_099" type="model">
+        <physical><mesh filename="network/mesh/clamp_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/clamp_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="76.5108 100.1124 29.7625" rpy="0.00000 0.01700 -0.06981"/>
+    </static>
+    <static name="NetValve_main_01" type="model">
+        <physical><mesh filename="network/mesh/valve_d50.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/valve_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="160.1304 10.8751 29.9200" rpy="0.00000 0.00800 0.62832"/>
+    </static>
+    <static name="NetValve_main_02" type="model">
+        <physical><mesh filename="network/mesh/valve_d50.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/valve_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="19.3054 50.9878 29.8219" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetValve_main_03" type="model">
+        <physical><mesh filename="network/mesh/valve_d50.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/valve_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="industrial_yellow"/>
+        <world_transform xyz="31.3584 99.9408 29.8599" rpy="0.00000 -0.01000 -0.17453"/>
+    </static>
+    <static name="NetHazard_FishingNet_01" type="model">
+        <physical><mesh filename="network/mesh/fishing_net_tangle.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/fishing_net_tangle.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rope_green"/>
+        <world_transform xyz="93.8345 3.0824 29.9331" rpy="0.00000 0.00440 -0.20944"/>
+    </static>
+    <static name="NetHazard_FishingNet_02" type="model">
+        <physical><mesh filename="network/mesh/fishing_net_tangle.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/fishing_net_tangle.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="net_rope_green"/>
+        <world_transform xyz="93.5664 54.4687 29.7121" rpy="0.00000 0.00815 2.93215"/>
+    </static>
+    <static name="NetHazard_Anchor_01" type="model">
+        <physical><mesh filename="network/mesh/ship_anchor.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/ship_anchor.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="152.0405 4.9974 30.0500" rpy="0.00000 0.00800 1.02832"/>
+    </static>
+    <static name="NetHazard_Anchor_02" type="model">
+        <physical><mesh filename="network/mesh/ship_anchor.obj" scale="1.0" convex="false"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/ship_anchor.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Steel"/><look name="net_steel_forged"/>
+        <world_transform xyz="34.1503 49.4276 29.9610" rpy="0.00000 0.00676 -2.70669"/>
+    </static>
+    <static name="NetHazard_Barnacles_01" type="model">
+        <physical><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="net_barnacles"/>
+        <world_transform xyz="51.3461 5.3222 29.8414" rpy="0.00000 -0.00643 0.24435"/>
+    </static>
+    <static name="NetHazard_Barnacles_02" type="model">
+        <physical><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="net_barnacles"/>
+        <world_transform xyz="157.7080 41.1695 29.6760" rpy="0.00000 -0.00533 2.51327"/>
+    </static>
+    <static name="NetHazard_Barnacles_03" type="model">
+        <physical><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="net_barnacles"/>
+        <world_transform xyz="4.5335 53.5925 29.7390" rpy="0.00000 0.00552 2.96706"/>
+    </static>
+    <static name="NetHazard_Barnacles_04" type="model">
+        <physical><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0" convex="true"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/barnacles_d50.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Rock"/><look name="net_barnacles"/>
+        <world_transform xyz="4.5778 100.9755 29.7850" rpy="0.00000 0.00300 0.06981"/>
+    </static>
+</scenario>

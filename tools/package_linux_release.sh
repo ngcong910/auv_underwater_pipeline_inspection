@@ -122,11 +122,14 @@ fi
 for f in \
     pipeline_waypoints.csv \
     network_waypoints.csv \
+    pipe500_waypoints.csv \
     reef2_waypoints.csv \
     turbidity_zones.json \
     defects_ground_truth.json \
     network_ground_truth.json \
     network_defects_ground_truth.json \
+    pipe500_ground_truth.json \
+    pipe500_defects_ground_truth.json \
     gallery_defects_ground_truth.json; do
     [ -f "$REPO_ROOT/config/$f" ] && cp "$REPO_ROOT/config/$f" "$STAGE/config/"
 done
@@ -137,7 +140,7 @@ cp "$REPO_ROOT/ai/models/pipe_seg.onnx" "$STAGE/ai/models/"
 
 # 6) Scene data directories (core + upgraded reef2 + white robot + procedural network/gallery; exclude dataset_*)
 CORE_DATA_DIRS=(calibration_marker corals fish mola_auv pipeline reef reef2 robot_white rov_arms sand_floor seabed_extra)
-NET_DATA_DIRS=(network fish_v2 defects_v2)
+NET_DATA_DIRS=(network fish_v2 defects_v2 pipe500)
 GAL_DATA_DIRS=(gallery)
 
 copy_data_dirs() {

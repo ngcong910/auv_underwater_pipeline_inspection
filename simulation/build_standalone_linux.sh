@@ -49,6 +49,10 @@ if [ ! -d "$DATA_DIR/network/mesh" ] || [ ! -d "$DATA_DIR/defects_v2" ]; then
     (cd "$REPO_ROOT" && python3 tools/gen_pipeline_network.py --seed 42)
     (cd "$REPO_ROOT" && python3 tools/gen_fish_assets.py --seed 42)
     (cd "$REPO_ROOT" && python3 tools/gen_defects.py --seed 42)
+fi
+if [ ! -d "$DATA_DIR/pipe500/mesh" ]; then
+    echo "[3/3] Generating 500m pipeline assets (pipe500)..."
+    (cd "$REPO_ROOT" && python3 tools/gen_pipeline_500m.py --seed 42)
 else
     echo "[3/3] Procedural 3D assets already present in $DATA_DIR (skipping)."
 fi

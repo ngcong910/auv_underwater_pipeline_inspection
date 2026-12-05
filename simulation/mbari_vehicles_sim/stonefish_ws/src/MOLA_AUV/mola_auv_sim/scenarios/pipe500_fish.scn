@@ -1,0 +1,675 @@
+<?xml version="1.0"?>
+<scenario>
+    <animated name="NetBubble_00_0" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.00" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="41.643 3.003 29.527" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="41.727 2.957 28.827" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="41.734 2.861 28.127" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="41.657 2.804 27.427" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="41.568 2.838 26.727" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="41.547 2.931 26.027" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="41.615 2.999 25.327" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetBubble_00_1" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.80" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="41.727 2.957 29.527" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="41.734 2.861 28.827" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="41.657 2.804 28.127" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="41.568 2.838 27.427" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="41.547 2.931 26.727" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="41.615 2.999 26.027" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="41.709 2.978 25.327" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetBubble_01_0" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.00" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="163.223 29.995 29.490" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="163.308 29.949 28.790" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="163.314 29.853 28.090" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="163.237 29.796 27.390" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="163.148 29.829 26.690" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="163.127 29.923 25.990" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="163.195 29.991 25.290" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetBubble_01_1" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.80" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="163.308 29.949 29.490" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="163.314 29.853 28.790" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="163.237 29.796 28.090" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="163.148 29.829 27.390" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="163.127 29.923 26.690" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="163.195 29.991 25.990" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="163.289 29.970 25.290" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetBubble_02_0" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.00" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="44.144 49.877 29.729" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="44.228 49.831 29.029" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="44.235 49.735 28.329" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="44.158 49.678 27.629" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="44.068 49.711 26.929" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="44.048 49.805 26.229" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="44.116 49.873 25.529" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetBubble_02_1" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.80" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="44.228 49.831 29.729" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="44.235 49.735 29.029" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="44.158 49.678 28.329" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="44.068 49.711 27.629" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="44.048 49.805 26.929" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="44.116 49.873 26.229" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="44.210 49.852 25.529" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetBubble_03_0" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.00" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="49.139 100.040 29.750" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="49.223 99.994 29.050" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="49.230 99.898 28.350" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="49.153 99.841 27.650" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="49.063 99.874 26.950" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="49.043 99.968 26.250" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="49.111 100.036 25.550" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetBubble_03_1" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="network/mesh/bubble_plume.obj" scale="0.8"/><origin xyz="0 0 0.80" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="gas_bubble"/>
+        <trajectory type="pwl" playback="repeat">
+            <keypoint time="0.00" xyz="49.223 99.994 29.750" rpy="0 0 0.00"/>
+            <keypoint time="0.75" xyz="49.230 99.898 29.050" rpy="0 0 1.00"/>
+            <keypoint time="1.50" xyz="49.153 99.841 28.350" rpy="0 0 2.00"/>
+            <keypoint time="2.25" xyz="49.063 99.874 27.650" rpy="0 0 3.00"/>
+            <keypoint time="3.00" xyz="49.043 99.968 26.950" rpy="0 0 4.00"/>
+            <keypoint time="3.75" xyz="49.111 100.036 26.250" rpy="0 0 5.00"/>
+            <keypoint time="4.50" xyz="49.205 100.015 25.550" rpy="0 0 6.00"/>
+        </trajectory>
+    </animated>
+    <animated name="NetFish_anchovy_000" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="-4.056 53.922 28.293" rpy="0.0 0.0 2.513"/>
+    </animated>
+    <animated name="NetFish_anchovy_001" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="44.781 9.237 27.604" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_anchovy_002" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="117.370 54.037 27.302" rpy="0.0 0.0 2.932"/>
+    </animated>
+    <animated name="NetFish_anchovy_003" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="36.931 45.739 27.660" rpy="0.0 0.0 -3.107"/>
+    </animated>
+    <animated name="NetFish_anchovy_004" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="60.277 53.660 28.110" rpy="0.0 0.0 -2.967"/>
+    </animated>
+    <animated name="NetFish_anchovy_005" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="82.673 52.422 29.065" rpy="0.0 0.0 -2.967"/>
+    </animated>
+    <animated name="NetFish_anchovy_006" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="110.757 2.819 29.209" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_anchovy_007" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="67.663 102.842 27.354" rpy="0.0 0.0 -0.070"/>
+    </animated>
+    <animated name="NetFish_anchovy_008" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="162.432 21.331 27.387" rpy="0.0 0.0 1.257"/>
+    </animated>
+    <animated name="NetFish_anchovy_009" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="112.357 -2.265 29.165" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_anchovy_010" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="7.919 50.894 28.147" rpy="0.0 0.0 2.967"/>
+    </animated>
+    <animated name="NetFish_anchovy_011" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="163.783 32.240 27.269" rpy="0.0 0.0 1.885"/>
+    </animated>
+    <animated name="NetFish_anchovy_012" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="92.684 -1.721 28.871" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_anchovy_013" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="31.944 0.008 28.520" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_anchovy_014" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="159.458 3.851 29.145" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_anchovy_015" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="51.325 50.056 29.388" rpy="0.0 0.0 -3.107"/>
+    </animated>
+    <animated name="NetFish_anchovy_016" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="54.268 105.562 29.013" rpy="0.0 0.0 0.140"/>
+    </animated>
+    <animated name="NetFish_anchovy_017" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="102.096 48.764 28.023" rpy="0.0 0.0 2.932"/>
+    </animated>
+    <animated name="NetFish_anchovy_018" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="57.776 2.680 27.833" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_anchovy_019" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="71.583 97.128 27.328" rpy="0.0 0.0 -0.070"/>
+    </animated>
+    <animated name="NetFish_anchovy_020" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="33.881 47.329 28.243" rpy="0.0 0.0 -3.107"/>
+    </animated>
+    <animated name="NetFish_anchovy_021" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="34.375 98.172 29.077" rpy="0.0 0.0 -0.175"/>
+    </animated>
+    <animated name="NetFish_anchovy_022" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="31.632 3.030 27.566" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_anchovy_023" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="98.688 7.020 27.990" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_anchovy_024" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="11.049 104.363 28.346" rpy="0.0 0.0 0.070"/>
+    </animated>
+    <animated name="NetFish_anchovy_025" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="10.728 49.001 28.298" rpy="0.0 0.0 2.967"/>
+    </animated>
+    <animated name="NetFish_anchovy_026" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="152.712 39.358 28.193" rpy="0.0 0.0 2.513"/>
+    </animated>
+    <animated name="NetFish_anchovy_027" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="127.448 53.367 27.917" rpy="0.0 0.0 3.107"/>
+    </animated>
+    <animated name="NetFish_anchovy_028" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="155.090 8.009 29.253" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_anchovy_029" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="124.104 -5.164 27.250" rpy="0.0 0.0 0.140"/>
+    </animated>
+    <animated name="NetFish_anchovy_030" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="-18.109 91.679 28.530" rpy="0.0 0.0 1.257"/>
+    </animated>
+    <animated name="NetFish_anchovy_031" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="67.891 6.158 28.368" rpy="0.0 0.0 -0.105"/>
+    </animated>
+    <animated name="NetFish_anchovy_032" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="31.325 96.602 28.494" rpy="0.0 0.0 -0.175"/>
+    </animated>
+    <animated name="NetFish_anchovy_033" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="24.206 46.700 29.235" rpy="0.0 0.0 2.967"/>
+    </animated>
+    <animated name="NetFish_anchovy_034" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="161.285 7.612 28.503" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_anchovy_035" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="96.278 1.287 27.706" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_anchovy_036" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="169.391 23.250 27.300" rpy="0.0 0.0 1.257"/>
+    </animated>
+    <animated name="NetFish_anchovy_037" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="108.563 -4.938 29.039" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_anchovy_038" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="10.392 -4.472 27.685" rpy="0.0 0.0 0.000"/>
+    </animated>
+    <animated name="NetFish_anchovy_039" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/anchovy_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_anchovy"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="50.662 51.978 27.969" rpy="0.0 0.0 -3.107"/>
+    </animated>
+    <animated name="NetFish_snapper_000" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="-8.946 65.120 29.080" rpy="0.0 0.0 2.513"/>
+    </animated>
+    <animated name="NetFish_snapper_001" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="48.459 1.095 29.175" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_snapper_002" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="65.601 54.567 28.924" rpy="0.0 0.0 -2.967"/>
+    </animated>
+    <animated name="NetFish_snapper_003" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="36.453 102.567 29.033" rpy="0.0 0.0 -0.175"/>
+    </animated>
+    <animated name="NetFish_snapper_004" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="50.416 100.473 29.181" rpy="0.0 0.0 0.140"/>
+    </animated>
+    <animated name="NetFish_snapper_005" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="29.545 2.986 27.789" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_snapper_006" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="0.266 104.639 28.917" rpy="0.0 0.0 0.070"/>
+    </animated>
+    <animated name="NetFish_snapper_007" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="109.208 55.334 27.762" rpy="0.0 0.0 2.932"/>
+    </animated>
+    <animated name="NetFish_snapper_008" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="89.040 50.981 28.454" rpy="0.0 0.0 2.932"/>
+    </animated>
+    <animated name="NetFish_snapper_009" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="44.033 52.746 27.705" rpy="0.0 0.0 -3.107"/>
+    </animated>
+    <animated name="NetFish_snapper_010" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="40.992 46.916 29.179" rpy="0.0 0.0 -3.107"/>
+    </animated>
+    <animated name="NetFish_snapper_011" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="56.697 3.130 27.775" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_snapper_012" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="67.260 49.483 29.184" rpy="0.0 0.0 -2.967"/>
+    </animated>
+    <animated name="NetFish_snapper_013" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="154.366 8.070 28.398" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_snapper_014" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="62.928 50.766 28.353" rpy="0.0 0.0 -2.967"/>
+    </animated>
+    <animated name="NetFish_snapper_015" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="-13.338 71.232 27.910" rpy="0.0 0.0 1.885"/>
+    </animated>
+    <animated name="NetFish_snapper_016" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="164.628 29.014 27.943" rpy="0.0 0.0 1.885"/>
+    </animated>
+    <animated name="NetFish_snapper_017" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="153.819 3.566 27.568" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_snapper_018" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="73.653 97.933 27.779" rpy="0.0 0.0 -0.070"/>
+    </animated>
+    <animated name="NetFish_snapper_019" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/snapper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_snapper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="59.715 2.897 28.876" rpy="0.0 0.0 0.244"/>
+    </animated>
+    <animated name="NetFish_grouper_000" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/grouper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_grouper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="73.962 7.629 28.490" rpy="0.0 0.0 -0.105"/>
+    </animated>
+    <animated name="NetFish_grouper_001" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/grouper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_grouper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="-0.739 58.316 28.198" rpy="0.0 0.0 2.513"/>
+    </animated>
+    <animated name="NetFish_grouper_002" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/grouper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_grouper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="163.022 38.102 28.012" rpy="0.0 0.0 1.885"/>
+    </animated>
+    <animated name="NetFish_grouper_003" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/grouper_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_grouper"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="168.825 27.494 27.252" rpy="0.0 0.0 1.885"/>
+    </animated>
+    <animated name="NetFish_flounder_000" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="141.197 4.068 29.943" rpy="0.0 0.0 0.140"/>
+    </animated>
+    <animated name="NetFish_flounder_001" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="9.316 4.600 29.650" rpy="0.0 0.0 0.000"/>
+    </animated>
+    <animated name="NetFish_flounder_002" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="94.568 1.981 29.879" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_flounder_003" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="159.510 24.922 29.747" rpy="0.0 0.0 1.257"/>
+    </animated>
+    <animated name="NetFish_flounder_004" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="34.907 46.765 29.865" rpy="0.0 0.0 -3.107"/>
+    </animated>
+    <animated name="NetFish_flounder_005" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="19.055 98.027 29.692" rpy="0.0 0.0 -0.175"/>
+    </animated>
+    <animated name="NetFish_flounder_006" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="0.448 101.611 29.747" rpy="0.0 0.0 0.070"/>
+    </animated>
+    <animated name="NetFish_flounder_007" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/flounder_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_flounder"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="106.151 -2.469 29.825" rpy="0.0 0.0 -0.209"/>
+    </animated>
+    <animated name="NetFish_jellyfish_000" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="160.211 11.869 28.504" rpy="0.0 0.0 1.257"/>
+    </animated>
+    <animated name="NetFish_jellyfish_001" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="-1.145 54.796 26.984" rpy="0.0 0.0 2.513"/>
+    </animated>
+    <animated name="NetFish_jellyfish_002" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="-9.696 90.159 28.895" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_jellyfish_003" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="154.182 7.073 27.399" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_jellyfish_004" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="158.554 11.916 28.939" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_jellyfish_005" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="66.391 52.086 28.501" rpy="0.0 0.0 -2.967"/>
+    </animated>
+    <animated name="NetFish_jellyfish_006" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="147.618 3.403 27.701" rpy="0.0 0.0 0.628"/>
+    </animated>
+    <animated name="NetFish_jellyfish_007" type="model" collisions="false">
+        <physical><mesh filename="fish/mesh/proxy_box.obj" scale="0.18"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+        <visual><mesh filename="fish_v2/mesh/jellyfish_lod0.obj" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></visual>
+        <material name="Neutral"/><look name="fish_jellyfish"/>
+        <trajectory type="manual"/>
+        <world_transform xyz="134.950 51.207 28.148" rpy="0.0 0.0 3.107"/>
+    </animated>
+</scenario>
