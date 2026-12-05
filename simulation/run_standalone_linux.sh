@@ -14,13 +14,16 @@ if [ ! -x "$BIN" ]; then
 fi
 
 SCENE="${1:-network}"
-# Robot: the ROV shell with two manipulator arms is the default wherever a "<scene>_rov.scn" exists.
-# "<scene>_mola" (or ROBOT=mola) selects the original MOLA body; "<scene>_rov" is still accepted.
-# Dataset scenes (trainval, test, test_hard) have no ROV variant on purpose: the arms would show in the camera.
-ROV_SUFFIX="_rov"
-if [[ "$SCENE" == *_mola ]]; then ROV_SUFFIX=""; SCENE="${SCENE%_mola}"
-elif [[ "$SCENE" == *_rov ]]; then SCENE="${SCENE%_rov}"; fi
-if [ "${ROBOT:-}" = "mola" ]; then ROV_SUFFIX=""; fi
+# Robot selection:
+# - Default: white 8-thruster robot (no arms) wherever "<scene>_white.scn" exists.
+# - "<scene>_rov" (or ROBOT=rov): ROV shell with two manipulator arms.
+# - "<scene>_mola" (or ROBOT=mola): original MOLA AUV body.
+# - "<scene>_white" (or ROBOT=white): explicitly select the white robot.
+ROBOT_MODE="${ROBOT:-white}"
+if [[ "$SCENE" == *_mola ]]; then ROBOT_MODE="mola"; SCENE="${SCENE%_mola}"
+elif [[ "$SCENE" == *_rov ]]; then ROBOT_MODE="rov"; SCENE="${SCENE%_rov}"
+elif [[ "$SCENE" == *_white ]]; then ROBOT_MODE="white"; SCENE="${SCENE%_white}"
+fi
 QUALITY="${2:-high}"
 shift $(($# >= 2 ? 2 : $#)) || true
 
@@ -41,7 +44,10 @@ case "$SCENE" in
         fi
         ;;
 esac
-if [ -n "$ROV_SUFFIX" ] && [ -f "${SCN_PATH%.scn}_rov.scn" ]; then
+if [ "$ROBOT_MODE" = "white" ] && [ -f "${SCN_PATH%.scn}_white.scn" ]; then
+    SCN_PATH="${SCN_PATH%.scn}_white.scn"
+    echo "[run] robot: White 8-thruster (no arms) | scene file: $(basename "$SCN_PATH")"
+elif [ "$ROBOT_MODE" = "rov" ] && [ -f "${SCN_PATH%.scn}_rov.scn" ]; then
     SCN_PATH="${SCN_PATH%.scn}_rov.scn"
     echo "[run] robot: ROV with arms | scene file: $(basename "$SCN_PATH")"
 else

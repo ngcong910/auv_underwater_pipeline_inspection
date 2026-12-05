@@ -100,6 +100,7 @@ jobs:
             tools/gen_defects.py \
             tools/gen_fish_assets.py \
             tools/gen_reef2_blender.py \
+            tools/gen_robot_white_blender.py \
             tools/validate_labels.py \
             tools/import_dataset.py \
             tools/render_html_report.py

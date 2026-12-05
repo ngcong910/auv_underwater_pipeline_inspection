@@ -8,7 +8,7 @@ Dự án mô phỏng tàu lặn tự hành **MOLA AUV / ROV** kiểm tra đườ
 
 ## Tải bản đóng sẵn cho Ubuntu (Giải nén là chạy)
 
-Không cần biên dịch, không cần cài ROS 2, không cần Blender. Tải gói `.tar.gz` mới nhất (Ubuntu 24.04 `x86_64`, kèm sẵn **robot ROV có hai tay kẹp** làm mặc định và **AI ONNX v3**) tại trang **[GitHub Releases](https://github.com/ngcong910/auv_underwater_pipeline_inspection/releases)**:
+Không cần biên dịch, không cần cài ROS 2, không cần Blender. Tải gói `.tar.gz` mới nhất (Ubuntu 24.04 `x86_64`, kèm sẵn **robot trắng 8 thruster không tay kẹp** làm mặc định và **AI ONNX v3**) tại trang **[GitHub Releases](https://github.com/ngcong910/auv_underwater_pipeline_inspection/releases)**:
 
 ```bash
 # 1) Cài 3 thư viện runtime hệ thống (chỉ cần 1 lần)
@@ -17,14 +17,14 @@ sudo apt-get update && sudo apt-get install -y libsdl2-2.0-0 libfreetype6 libgom
 # 2) Giải nén gói đã tải từ Releases
 tar -xzf mola-auv-sim-*.tar.gz && cd mola-auv-sim-*
 
-# 3) Kiểm tra môi trường và chạy (mặc định mở mạng ống 292,7 m hoặc rạn san hô mới reef2 với robot ROV)
+# 3) Kiểm tra môi trường và chạy (mặc định mở mạng ống 292,7 m hoặc rạn san hô mới reef2 với robot trắng 8 thruster)
 ./run.sh --check && ./run.sh network high
 ./run.sh reef2 high               # Rạn san hô mới (dốc 33°, 2.500 cụm san hô, 127 cá, ống cong 164 m, tia nắng)
 ```
 
 - **Yêu cầu máy:** Ubuntu 24.04 LTS (`x86_64`), card đồ hoạ hỗ trợ **OpenGL ≥ 4.3** (nếu dùng card NVIDIA cần cài sẵn driver NVIDIA). Trên laptop hai card (Intel/AMD + NVIDIA), chạy bằng card rời với `USE_PRIME=1 ./run.sh network high`.
 - **Card 2–4 GB VRAM (ví dụ GTX 1650 4 GB):** dùng mức `minimal` (`./run.sh network minimal` ~`0,72 GB` VRAM, `./run.sh inspection minimal` ~`0,40 GB` VRAM — số đo trên Windows / RTX 4070 SUPER, xem bảng VRAM ở mục 4 bên dưới).
-- **Chọn robot & bật AI v3:** `./run.sh network high --auto --detector ai` (tự nối `defect_detector_v3.onnx`); quay về robot MOLA cũ bằng `./run.sh network_mola high` hoặc `ROBOT=mola ./run.sh network high`.
+- **Chọn robot & bật AI v3:** `./run.sh network high --auto --detector ai` (tự nối `defect_detector_v3.onnx`); chuyển sang robot ROV có tay kẹp bằng `./run.sh network_rov high` (`ROBOT=rov`), hoặc quay về robot MOLA gốc bằng `./run.sh network_mola high` (`ROBOT=mola`).
 - **Không bao gồm trong gói đóng sẵn:** ROS 2, công cụ huấn luyện AI (`ai/train_*.py`), checkpoint `.pt`, và bộ dữ liệu ảnh S1–S4 / `pipeline_v2`.
 
 ---
@@ -134,17 +134,22 @@ INSTALL_ROS2=1 ./install_ros2_deps.sh   # bỏ qua nếu máy đã có ROS 2
 ./drive_keyboard.sh
 ```
 
-### Robot mặc định: ROV có hai tay kẹp
+### Robot mặc định: Robot trắng 8 thruster (không tay kẹp)
 
-Các cảnh `network`, `inspection`, `reef` mặc định mở **robot ROV có hai tay kẹp** (vỏ hiển thị dựng bằng Blender, `tools/gen_rov_blender.py`). Khối vật lý, 8 thruster, đèn, camera và sonar vẫn là của MOLA, nên cách lái và chế độ tự hành không đổi. Tay kẹp là hình tĩnh, không cử động và không va chạm.
+Mọi cảnh mô phỏng (`network`, `inspection`, `reef`, `reef2`, `gallery`, `trainval`, `test`, `test_hard`, `pipeline`, `ocean`) mặc định mở **robot trắng 8 thruster không tay kẹp** (vỏ hiển thị dựng bằng Blender theo bố cục robot thật của nhóm: thân giữa + 4 thruster đứng ở giữa hai bên + 4 thruster ngang chéo 45° ở bốn góc + camera và hai đèn LED ở mũi, script `tools/gen_robot_white_blender.py`). Ở giai đoạn hiện tại (chỉ thay phần nhìn), khối vật lý, 8 actuator thruster, đèn, camera và sonar giữ nguyên như MOLA nên điều khiển và tự hành không đổi; mũi vỏ nằm hoàn toàn phía sau camera nên ảnh camera và mặt nạ phân vùng (`*_seg.png`) sạch 100%, dùng trực tiếp cho cả các cảnh thu dataset.
+
+| Góc chéo trước (cảnh `inspection`, nước trong) | Góc trên (bố cục 4 thruster đứng + 4 góc chéo 45°) |
+|---|---|
+| ![Robot trắng góc chéo trước](docs/screenshots/robot_white_sim_front34.png) | ![Robot trắng góc trên](docs/screenshots/robot_white_sim_top.png) |
 
 ```bash
-./run_standalone_linux.sh network high          # robot ROV (mặc định)
-./run_standalone_linux.sh network_mola high     # robot MOLA cũ
+./run_standalone_linux.sh network high          # robot trắng 8 thruster (mặc định)
+./run_standalone_linux.sh network_rov high      # robot ROV có hai tay kẹp (hoặc ROBOT=rov)
+./run_standalone_linux.sh network_mola high     # robot MOLA gốc (hoặc ROBOT=mola)
 ROBOT=mola ./run_standalone_linux.sh network high
 ```
 
-Các cảnh thu dataset (`trainval`, `test`, `test_hard`) và `gallery`, `pipeline`, `ocean` vẫn dùng robot MOLA cũ. Với cảnh dataset đây là cố ý: hai đầu kẹp lọt vào hai góc dưới ảnh camera trên robot, sẽ lẫn vào dữ liệu.
+Trên Windows (`windows_native\run_mola_win.ps1` và `MO_CUA_SO_3D_MOLA.bat`), quy tắc chọn robot giống hệt (`-Scene network` mở robot trắng; `-Scene network_rov` hoặc `$env:ROBOT="rov"` mở ROV có tay; `-Scene network_mola` hoặc `$env:ROBOT="mola"` mở MOLA gốc).
 
 ### Máy yếu / card ít VRAM
 

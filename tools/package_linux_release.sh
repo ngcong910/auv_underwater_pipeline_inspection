@@ -61,7 +61,7 @@ build_date_utc: ${BUILD_DATE}
 platform: ubuntu-24.04-x86_64
 stonefish: 1.6.0
 onnxruntime: ${ORT_VER}
-default_robot: rov_with_arms
+default_robot: white_8thruster_no_arms
 EOF
 
 cp "$SIM_ROOT/COPYING.txt" "$STAGE/LICENSES/LICENSE_STONEFISH_GPLv3.txt"
@@ -135,8 +135,8 @@ done
 cp "$REPO_ROOT/ai/models/defect_detector_v3.onnx" "$STAGE/ai/models/"
 cp "$REPO_ROOT/ai/models/pipe_seg.onnx" "$STAGE/ai/models/"
 
-# 6) Scene data directories (core + upgraded reef2 + procedural network/gallery; exclude dataset_*)
-CORE_DATA_DIRS=(calibration_marker corals fish mola_auv pipeline reef reef2 rov_arms sand_floor seabed_extra)
+# 6) Scene data directories (core + upgraded reef2 + white robot + procedural network/gallery; exclude dataset_*)
+CORE_DATA_DIRS=(calibration_marker corals fish mola_auv pipeline reef reef2 robot_white rov_arms sand_floor seabed_extra)
 NET_DATA_DIRS=(network fish_v2 defects_v2)
 GAL_DATA_DIRS=(gallery)
 
