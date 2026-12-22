@@ -3,7 +3,7 @@
 
 	<!-- Visual variant (Stage A): original white 8-thruster shell (4 vertical + 4 vectored 45-deg,
 	     no manipulator arms, tools/gen_robot_white_blender.py). Legacy MOLA physics, actuators,
-	     sensors and light sources are preserved; legacy propeller, light-bar, DVL and FLS visual meshes are hidden; nose spotlights seated in shell LED housings. -->
+	     sensors and light sources are preserved; legacy propeller, light-bar, DVL and FLS visual meshes are hidden; light sources keep the original MOLA side-arm positions: placing them next to the camera washes out the image with backscatter. -->
 	<looks>
 		<look name="RobotWhite_albedo" gray="1.0" roughness="0.30" metalness="0.06" texture="robot_white/texture/robot_white_albedo.png"/>
 	</looks>
@@ -56,7 +56,7 @@
 
 			<internal_part name="Foam" type="cylinder" physics="submerged" buoyant="true">
 				<dimensions radius="0.11" height="0.6"/>
-				<origin rpy="0.0 1.57 0.0" xyz="0.0 0.0 0.0"/>
+				<origin rpy="0.0 1.57 0.0" xyz="0.0 0.0 -0.025"/>
 				<material name="Foam"/>
 				<look name="transparent"/>
 				<compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
@@ -316,54 +316,54 @@
 		<!--   LIGHTS   -->		
 
 		<light name="Light_R">
-			<specs radius="0.015" cone_angle="68.0" illuminance="28000.0"/>
+			<specs radius="0.14" cone_angle="68.0" illuminance="28000.0"/>
 			<color temperature="5600.0"/>
-			<origin xyz="0.2278 0.0734 -0.0342" rpy="0.0 0.9076 -0.14"/>
-			<link name="base_link"/>
+			<origin xyz="0.14 0.22 0.18" rpy="0.0 0.9076 -0.14"/>
+			<link name="LightR"/>
 			<ros_service topic="/mola_auv/lights/right"/>
 		</light>
 		<light name="Light_L">
-			<specs radius="0.015" cone_angle="68.0" illuminance="28000.0"/>
+			<specs radius="0.14" cone_angle="68.0" illuminance="28000.0"/>
 			<color temperature="5600.0"/>
 
-			<origin xyz="0.2278 -0.0734 -0.0342" rpy="0.0 0.9076 0.14"/>
-			<link name="base_link"/>
+			<origin xyz="0.14 -0.22 0.18" rpy="0.0 0.9076 0.14"/>
+			<link name="LightL"/>
 			<ros_service topic="/mola_auv/lights/left"/>
 		</light>
 		<light name="Light_Side">
-			<specs radius="0.012" cone_angle="72.0" illuminance="24000.0"/>
+			<specs radius="0.12" cone_angle="72.0" illuminance="24000.0"/>
 			<color temperature="5400.0"/>
-			<origin xyz="0.1350 0.0917 0.0234" rpy="0.22 0.82 -0.52"/>
+			<origin xyz="0.08 0.34 0.14" rpy="0.22 0.82 -0.52"/>
 			<link name="base_link"/>
 		</light>
 		<light name="Light_L_Lo">
-			<specs radius="0.015" cone_angle="68.0" illuminance="9000.0"/>
+			<specs radius="0.14" cone_angle="68.0" illuminance="9000.0"/>
 			<color temperature="5400.0"/>
-			<origin xyz="0.2278 -0.0734 -0.0342" rpy="0.0 0.9076 0.14"/>
-			<link name="base_link"/>
+			<origin xyz="0.14 -0.22 0.18" rpy="0.0 0.9076 0.14"/>
+			<link name="LightL"/>
 		</light>
 		<light name="Light_R_Lo">
-			<specs radius="0.015" cone_angle="68.0" illuminance="9000.0"/>
+			<specs radius="0.14" cone_angle="68.0" illuminance="9000.0"/>
 			<color temperature="5400.0"/>
-			<origin xyz="0.2278 0.0734 -0.0342" rpy="0.0 0.9076 -0.14"/>
-			<link name="base_link"/>
+			<origin xyz="0.14 0.22 0.18" rpy="0.0 0.9076 -0.14"/>
+			<link name="LightR"/>
 		</light>
 		<light name="Light_L_Hi">
-			<specs radius="0.015" cone_angle="68.0" illuminance="42000.0"/>
+			<specs radius="0.14" cone_angle="68.0" illuminance="42000.0"/>
 			<color temperature="5800.0"/>
-			<origin xyz="0.2278 -0.0734 -0.0342" rpy="0.0 0.9076 0.14"/>
-			<link name="base_link"/>
+			<origin xyz="0.14 -0.22 0.18" rpy="0.0 0.9076 0.14"/>
+			<link name="LightL"/>
 		</light>
 		<light name="Light_R_Hi">
-			<specs radius="0.015" cone_angle="68.0" illuminance="42000.0"/>
+			<specs radius="0.14" cone_angle="68.0" illuminance="42000.0"/>
 			<color temperature="5800.0"/>
-			<origin xyz="0.2278 0.0734 -0.0342" rpy="0.0 0.9076 -0.14"/>
-			<link name="base_link"/>
+			<origin xyz="0.14 0.22 0.18" rpy="0.0 0.9076 -0.14"/>
+			<link name="LightR"/>
 		</light>
 		<light name="Light_Side_Hi">
-			<specs radius="0.012" cone_angle="72.0" illuminance="34000.0"/>
+			<specs radius="0.12" cone_angle="72.0" illuminance="34000.0"/>
 			<color temperature="5800.0"/>
-			<origin xyz="0.1350 0.0917 0.0234" rpy="0.22 0.82 -0.52"/>
+			<origin xyz="0.08 0.34 0.14" rpy="0.22 0.82 -0.52"/>
 			<link name="base_link"/>
 		</light>
 
@@ -408,7 +408,7 @@
 		<sensor name="IMU" rate="10.0" type="imu">
 			<link name="base_link"/>
 			<range angular_velocity="10.0 10.0 5.0" linear_acceleration="10.0"/>
-			<noise angle="0.1 0.1 0.5" angular_velocity="0.05" yaw_drift="0.001" linear_acceleration="0.1"/>
+			<noise angle="${0.1*pi/180} ${0.1*pi/180} ${0.5*pi/180}" angular_velocity="${0.05*pi/180}" yaw_drift="${0.001*pi/180}" linear_acceleration="0.1"/>
 			<history samples="1"/>
 			<origin xyz="0.1 0.0 0.0" rpy="0.0 0.0 0.0"/>
 			<ros_publisher topic="/mola_auv/navigator/imu"/>

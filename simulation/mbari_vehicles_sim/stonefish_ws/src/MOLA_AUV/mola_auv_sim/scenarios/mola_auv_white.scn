@@ -3,7 +3,7 @@
 
 	<!-- Visual variant (Stage A): original white 8-thruster shell (4 vertical + 4 vectored 45-deg,
 	     no manipulator arms, tools/gen_robot_white_blender.py). Legacy MOLA physics, actuators,
-	     sensors and light sources are preserved; legacy propeller, light-bar, DVL and FLS visual meshes are hidden; nose spotlights seated in shell LED housings. -->
+	     sensors and light sources are preserved; legacy propeller, light-bar, DVL and FLS visual meshes are hidden; light sources keep the original MOLA side-arm positions: placing them next to the camera washes out the image with backscatter. -->
 	<looks>
 		<look name="RobotWhite_albedo" gray="1.0" roughness="0.30" metalness="0.06" texture="robot_white/texture/robot_white_albedo.png"/>
 	</looks>
@@ -56,7 +56,7 @@
 
 			<internal_part name="Foam" type="cylinder" physics="submerged" buoyant="true">
 				<dimensions radius="0.11" height="0.6"/>
-				<origin rpy="0.0 1.57 0.0" xyz="0.0 0.0 0.0"/>
+				<origin rpy="0.0 1.57 0.0" xyz="0.0 0.0 -0.025"/>
 				<material name="Foam"/>
 				<look name="transparent"/>
 				<compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
@@ -316,18 +316,18 @@
 		<!--   LIGHTS   -->		
 
 		<light name="Light_R">
-			<specs radius="0.015" cone_angle="40.0" illuminance="8500.0"/>
+			<specs radius="0.01" cone_angle="40.0" illuminance="8500.0"/>
 			<color temperature="5600.0"/>
-			<origin xyz="0.2170 0.0680 -0.0040" rpy="0.0 ${pi/2} 0.0"/>
-			<link name="base_link"/>
+			<origin xyz="-0.01 -0.017 0.19" rpy="0.0 ${pi/2} 0.0"/>
+			<link name="LightR"/>
 			<ros_service topic="/mola_auv/lights/right"/>
 		</light>
 		<light name="Light_L">
-			<specs radius="0.015" cone_angle="40.0" illuminance="8500.0"/>
+			<specs radius="0.01" cone_angle="40.0" illuminance="8500.0"/>
 			<color temperature="5600.0"/>
 
-			<origin xyz="0.2170 -0.0680 -0.0040" rpy="0.0 ${pi/2}  0.0"/>
-			<link name="base_link"/>
+			<origin xyz="-0.01 0.017 0.19" rpy="0.0 ${pi/2}  0.0"/>
+			<link name="LightL"/>
 			<ros_service topic="/mola_auv/lights/left"/>
 		</light>
 
@@ -372,7 +372,7 @@
 		<sensor name="IMU" rate="10.0" type="imu">
 			<link name="base_link"/>
 			<range angular_velocity="10.0 10.0 5.0" linear_acceleration="10.0"/>
-			<noise angle="0.1 0.1 0.5" angular_velocity="0.05" yaw_drift="0.001" linear_acceleration="0.1"/>
+			<noise angle="${0.1*pi/180} ${0.1*pi/180} ${0.5*pi/180}" angular_velocity="${0.05*pi/180}" yaw_drift="${0.001*pi/180}" linear_acceleration="0.1"/>
 			<history samples="1"/>
 			<origin xyz="0.1 0.0 0.0" rpy="0.0 0.0 0.0"/>
 			<ros_publisher topic="/mola_auv/navigator/imu"/>
