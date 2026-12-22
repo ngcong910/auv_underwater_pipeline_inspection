@@ -1,11 +1,15 @@
-name: Build & Package Linux Stonefish MOLA Simulator
+# Builds and packages the ARCHIVED standalone simulator in archive/.
+# The research platform (simulation/ + ros2_ws/) is checked by ros2_platform.yml.
+name: Legacy standalone simulator (archive)
 
 on:
   push:
-    branches: [ main, "packaging-*", "robot-*" ]
+    branches: [ main, "packaging-*", "robot-*", "ci-*" ]
     tags: [ "v*" ]
+    paths: [ "archive/**", "simulation/stonefish/**", ".github/workflows/legacy_simulator.yml" ]
   pull_request:
     branches: [ main ]
+    paths: [ "archive/**", "simulation/stonefish/**", ".github/workflows/legacy_simulator.yml" ]
   workflow_dispatch:
     inputs:
       release_version:
@@ -56,71 +60,71 @@ jobs:
         id: sf-cache
         uses: actions/cache@v4
         with:
-          path: simulation/install
-          key: stonefish-1.6-ubuntu2404-${{ hashFiles('simulation/CMakeLists.txt', 'simulation/Library/**') }}
+          path: simulation/stonefish/install
+          key: stonefish-1.6-ubuntu2404-${{ hashFiles('simulation/stonefish/CMakeLists.txt', 'simulation/stonefish/Library/**') }}
 
       - name: Build & install Stonefish 1.6 library (Linux)
         if: steps.sf-cache.outputs.cache-hit != 'true'
         run: |
-          cmake -S simulation -B simulation/build -G Ninja \
+          cmake -S simulation/stonefish -B simulation/stonefish/build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DBUILD_TESTS=OFF \
-            -DCMAKE_INSTALL_PREFIX="$PWD/simulation/install" \
+            -DCMAKE_INSTALL_PREFIX="$PWD/simulation/stonefish/install" \
             -DCMAKE_CXX_FLAGS="-include algorithm"
-          cmake --build simulation/build -j "$(nproc)"
-          cmake --install simulation/build
+          cmake --build simulation/stonefish/build -j "$(nproc)"
+          cmake --install simulation/stonefish/build
 
       - name: Download ONNX Runtime C++ package (CPU) for the AI detector
         run: |
           ORT_VERSION=1.23.2
-          bash simulation/fetch_onnxruntime.sh "$ORT_VERSION" "$PWD/simulation/third_party/onnxruntime-$ORT_VERSION"
-          echo "ONNXRUNTIME_ROOT=$PWD/simulation/third_party/onnxruntime-$ORT_VERSION" >> "$GITHUB_ENV"
+          bash archive/simulation/fetch_onnxruntime.sh "$ORT_VERSION" "$PWD/archive/simulation/third_party/onnxruntime-$ORT_VERSION"
+          echo "ONNXRUNTIME_ROOT=$PWD/archive/simulation/third_party/onnxruntime-$ORT_VERSION" >> "$GITHUB_ENV"
 
       - name: Build MOLA standalone simulator (Linux ELF, AI ONNX enabled)
         run: |
-          cmake -S simulation/mola_standalone -B simulation/mola_standalone/build -G Ninja \
+          cmake -S archive/simulation/mola_standalone -B archive/simulation/mola_standalone/build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_PREFIX_PATH="$PWD/simulation/install"
-          cmake --build simulation/mola_standalone/build -j "$(nproc)"
-          file simulation/mola_standalone/build/mola_pipeline_sim
-          ldd simulation/mola_standalone/build/mola_pipeline_sim
+            -DCMAKE_PREFIX_PATH="$PWD/simulation/stonefish/install"
+          cmake --build archive/simulation/mola_standalone/build -j "$(nproc)"
+          file archive/simulation/mola_standalone/build/mola_pipeline_sim
+          ldd archive/simulation/mola_standalone/build/mola_pipeline_sim
           # Fail the job if the binary was built without ONNX Runtime (silent fallback to classic CV)
-          ldd simulation/mola_standalone/build/mola_pipeline_sim | grep -q libonnxruntime
+          ldd archive/simulation/mola_standalone/build/mola_pipeline_sim | grep -q libonnxruntime
 
       - name: Verify Python tools syntax
         run: |
           python3 -m py_compile \
-            tools/generate_assets.py \
-            tools/generate_dataset_scenes.py \
-            tools/collect_s1_s4_dataset.py \
-            tools/collect_pipeline_v2.py \
-            tools/eval_classic_vs_ai.py \
-            tools/evaluate_inspection.py \
-            tools/gen_pipeline_network.py \
-            tools/gen_pipeline_500m.py \
-            tools/collect_pipeline_500m.py \
-            tools/gen_defects.py \
-            tools/gen_fish_assets.py \
-            tools/gen_reef2_blender.py \
-            tools/gen_robot_white_blender.py \
-            tools/validate_labels.py \
-            tools/import_dataset.py \
-            tools/render_html_report.py
+            archive/tools/generate_assets.py \
+            archive/tools/generate_dataset_scenes.py \
+            archive/tools/collect_s1_s4_dataset.py \
+            archive/tools/collect_pipeline_v2.py \
+            archive/tools/eval_classic_vs_ai.py \
+            archive/tools/evaluate_inspection.py \
+            archive/tools/gen_pipeline_network.py \
+            archive/tools/gen_pipeline_500m.py \
+            archive/tools/collect_pipeline_500m.py \
+            archive/tools/gen_defects.py \
+            archive/tools/gen_fish_assets.py \
+            archive/tools/gen_reef2_blender.py \
+            archive/tools/gen_robot_white_blender.py \
+            archive/tools/validate_labels.py \
+            archive/tools/import_dataset.py \
+            archive/tools/render_html_report.py
 
       - name: Generate procedural 3D scene assets (seed=42)
         run: |
           T0=$(date +%s)
-          python3 tools/gen_pipeline_network.py --seed 42
-          python3 tools/gen_fish_assets.py --seed 42
-          python3 tools/gen_defects.py --seed 42
-          python3 tools/gen_pipeline_500m.py --seed 42
+          python3 archive/tools/gen_pipeline_network.py --seed 42
+          python3 archive/tools/gen_fish_assets.py --seed 42
+          python3 archive/tools/gen_defects.py --seed 42
+          python3 archive/tools/gen_pipeline_500m.py --seed 42
           T1=$(date +%s)
           echo "[ASSETS] Generated procedural assets in $((T1 - T0))s"
-          du -sh simulation/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/data/*
+          du -sh archive/simulation/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/data/*
 
       - name: Package portable Linux release tarball(s)
         run: |
-          bash tools/package_linux_release.sh "${{ steps.meta.outputs.version }}" "$PWD/dist"
+          bash archive/tools/package_linux_release.sh "${{ steps.meta.outputs.version }}" "$PWD/dist"
           SUMMARY="$(ls -lh dist/*.tar.gz dist/SHA256SUMS | awk '{print $9 ":" $5}' | tr '\n' ' ')"
           echo "::notice title=Package outputs::${SUMMARY}"
 

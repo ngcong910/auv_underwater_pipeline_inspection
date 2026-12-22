@@ -1,0 +1,85 @@
+# Builds and checks the research platform (simulation/ + ros2_ws/) on its target system:
+# Ubuntu 26.04 with ROS 2 Lyrical. GitHub runners have no GPU, so cameras are drawn by the CPU
+# (Mesa llvmpipe); frame rates measured here say nothing about a real graphics card.
+name: ROS 2 platform (Ubuntu 26.04, Lyrical)
+
+on:
+  push:
+    branches: [ main, "robot-*", "ci-*" ]
+    paths-ignore: [ "archive/**", "**.md" ]
+  pull_request:
+    branches: [ main ]
+    paths-ignore: [ "archive/**", "**.md" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only used to publish logs of ci-* scratch branches
+
+jobs:
+  platform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container:
+      image: ros:lyrical
+    defaults:
+      run:
+        shell: bash
+    env:
+      LOGS: /tmp/logs
+      CCACHE_DIR: /tmp/ccache
+      SF: simulation/stonefish
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          mkdir -p $LOGS
+          apt-get update > $LOGS/01_apt.log 2>&1
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build ccache git ca-certificates \
+            libglm-dev libsdl2-dev libfreetype-dev libgl-dev libpcl-dev \
+            ros-lyrical-pcl-conversions ros-lyrical-image-transport ros-lyrical-tf2-ros \
+            ros-lyrical-visualization-msgs ros-lyrical-nav-msgs ros-lyrical-std-srvs \
+            python3-colcon-common-extensions python3-numpy python3-yaml python3-pil \
+            xvfb libgl1-mesa-dri mesa-utils >> $LOGS/01_apt.log 2>&1
+          . /etc/os-release
+          { echo "$PRETTY_NAME"; gcc --version | head -1; python3 --version; echo "$(nproc) CPUs"; } | tee $LOGS/00_env.txt
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.SF }}/install
+            /tmp/ccache
+          key: platform-${{ hashFiles('simulation/stonefish/CMakeLists.txt', 'simulation/stonefish/Library/**') }}-${{ github.run_id }}
+          restore-keys: platform-${{ hashFiles('simulation/stonefish/CMakeLists.txt', 'simulation/stonefish/Library/**') }}-
+
+      - name: Build and install Stonefish 1.6
+        run: |
+          set -o pipefail
+          if [ ! -f $SF/install/lib/cmake/Stonefish/StonefishConfig.cmake ]; then
+            cmake -S $SF -B $SF/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF \
+              -DCMAKE_INSTALL_PREFIX="$PWD/$SF/install" -DCMAKE_CXX_FLAGS="-include algorithm" \
+              -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache > $LOGS/02_stonefish.log 2>&1
+            cmake --build $SF/build -j "$(nproc)" >> $LOGS/02_stonefish.log 2>&1
+            cmake --install $SF/build >> $LOGS/02_stonefish.log 2>&1
+          fi
+          ls $SF/install/lib | head
+
+      - name: Build the ROS 2 workspace
+        run: |
+          set -o pipefail
+          source /opt/ros/lyrical/setup.bash
+          export CMAKE_PREFIX_PATH="$PWD/$SF/install:${CMAKE_PREFIX_PATH:-}"
+          cd ros2_ws
+          colcon build --executor sequential --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+            '-DCMAKE_CXX_FLAGS=-include algorithm' -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee $LOGS/03_colcon.log | tail -n 25
+          source install/setup.bash
+          ros2 pkg executables stonefish_ros2 | tee $LOGS/04_executables.txt
+
+      - name: Publish logs of scratch branches
+        if: ${{ always() && startsWith(github.ref_name, 'ci-') }}
+        run: |
+          rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub && git init -q && git checkout -q -b ci-logs-scratch
+          cp -r $LOGS . && echo "${GITHUB_SHA} run ${GITHUB_RUN_ID} job ${{ job.status }}" > STATUS.txt
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "ci logs ${GITHUB_RUN_ID}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}" HEAD:ci-logs-scratch

@@ -15,7 +15,8 @@ OUT_DIR="$(mkdir -p "$OUT_DIR" && cd -- "$OUT_DIR" && pwd)"
 SIM_ROOT="$REPO_ROOT/simulation"
 PKG_SRC="$SIM_ROOT/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim"
 BIN_SRC="$SIM_ROOT/mola_standalone/build/mola_pipeline_sim"
-SF_INSTALL="$SIM_ROOT/install"
+SF_ROOT="$REPO_ROOT/../simulation/stonefish"
+SF_INSTALL="$SF_ROOT/install"
 ORT_ROOT="${ONNXRUNTIME_ROOT:-$(ls -d "$SIM_ROOT"/third_party/onnxruntime-* 2>/dev/null | head -n1 || true)}"
 ORT_VER="unknown"
 if [ -n "$ORT_ROOT" ]; then
@@ -64,7 +65,7 @@ onnxruntime: ${ORT_VER}
 default_robot: white_8thruster_no_arms
 EOF
 
-cp "$SIM_ROOT/COPYING.txt" "$STAGE/LICENSES/LICENSE_STONEFISH_GPLv3.txt"
+cp "$SF_ROOT/COPYING.txt" "$STAGE/LICENSES/LICENSE_STONEFISH_GPLv3.txt"
 [ -f "$SIM_ROOT/mbari_vehicles_sim/LICENSE" ] && cp "$SIM_ROOT/mbari_vehicles_sim/LICENSE" "$STAGE/LICENSES/LICENSE_MBARI_VEHICLES_SIM.txt"
 cat > "$STAGE/LICENSES/LICENSE_ONNXRUNTIME_MIT.txt" <<'EOF'
 MIT License

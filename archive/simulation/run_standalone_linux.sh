@@ -95,6 +95,6 @@ if [ "${USE_PRIME:-0}" = "1" ]; then
     export __GLX_VENDOR_LIBRARY_NAME=nvidia
 fi
 export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-x11}"
-export LD_LIBRARY_PATH="$SIM_ROOT/install/lib:${LD_LIBRARY_PATH:-}"
+export LD_LIBRARY_PATH="$SIM_ROOT/../../simulation/stonefish/install/lib:${LD_LIBRARY_PATH:-}"
 
 exec "$BIN" "$PKG_DIR" "$SCN_PATH" "$QUALITY" "${EXTRA_ARGS[@]}"

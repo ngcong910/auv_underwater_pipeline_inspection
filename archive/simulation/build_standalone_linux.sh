@@ -3,20 +3,22 @@ set -euo pipefail
 
 # Build Stonefish 1.6 (if not yet installed locally) + standalone MOLA C++17 simulator on Linux (no ROS required!)
 SIM_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# Archived simulator: the Stonefish library itself lives in <repo>/simulation/stonefish
+SF_ROOT="${STONEFISH_ROOT:-$(cd -- "$SIM_ROOT/../../simulation/stonefish" && pwd)}"
 JOBS="${JOBS:-$(nproc)}"
 if [ "$JOBS" -gt 12 ]; then JOBS=12; fi
 
-if [ ! -f "$SIM_ROOT/install/lib/cmake/Stonefish/StonefishConfig.cmake" ]; then
-    echo "[1/2] Building & installing Stonefish 1.6 into $SIM_ROOT/install (jobs=$JOBS)..."
-    cmake -S "$SIM_ROOT" -B "$SIM_ROOT/build" \
+if [ ! -f "$SF_ROOT/install/lib/cmake/Stonefish/StonefishConfig.cmake" ]; then
+    echo "[1/2] Building & installing Stonefish 1.6 into $SF_ROOT/install (jobs=$JOBS)..."
+    cmake -S "$SF_ROOT" -B "$SF_ROOT/build" \
         -DCMAKE_BUILD_TYPE=Release \
         -DBUILD_TESTS=OFF \
-        -DCMAKE_INSTALL_PREFIX="$SIM_ROOT/install" \
+        -DCMAKE_INSTALL_PREFIX="$SF_ROOT/install" \
         -DCMAKE_CXX_FLAGS="-include algorithm"
-    cmake --build "$SIM_ROOT/build" --parallel "$JOBS"
-    cmake --install "$SIM_ROOT/build"
+    cmake --build "$SF_ROOT/build" --parallel "$JOBS"
+    cmake --install "$SF_ROOT/build"
 else
-    echo "[1/2] Found existing Stonefish 1.6 install in $SIM_ROOT/install (skipping)."
+    echo "[1/2] Found existing Stonefish 1.6 install in $SF_ROOT/install (skipping)."
 fi
 
 # Optional AI (ONNX Runtime, CPU):  WITH_ONNX=1 ./build_standalone_linux.sh
@@ -39,7 +41,7 @@ fi
 echo "[2/3] Building standalone Linux MOLA simulator..."
 cmake -S "$SIM_ROOT/mola_standalone" -B "$SIM_ROOT/mola_standalone/build" \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_PREFIX_PATH="$SIM_ROOT/install"
+    -DCMAKE_PREFIX_PATH="$SF_ROOT/install"
 cmake --build "$SIM_ROOT/mola_standalone/build" --parallel "$JOBS"
 
 REPO_ROOT="$(cd -- "$SIM_ROOT/.." && pwd)"

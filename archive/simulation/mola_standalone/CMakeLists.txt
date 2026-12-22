@@ -52,7 +52,7 @@ else()
 
     # Prefer local repo simulation/install if CMAKE_PREFIX_PATH not provided
     get_filename_component(SIM_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
-    list(APPEND CMAKE_PREFIX_PATH "${SIM_ROOT}/install")
+    list(APPEND CMAKE_PREFIX_PATH "${SIM_ROOT}/../../simulation/stonefish/install")
     find_package(Stonefish REQUIRED)
 
     add_executable(mola_pipeline_sim ${MOLA_SOURCES})
