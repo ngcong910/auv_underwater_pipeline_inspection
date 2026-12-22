@@ -163,6 +163,9 @@ Hai thay đổi trong đó làm giảm phát hiện: lớp sương và hạt v�
 | Tắt hiệu ứng ảnh, độ đục 0,34 | 14 / 14 | 64% | 292 s |
 | Bật hiệu ứng ảnh, độ đục 0,34 | 9 / 8 | 55% | 321 s |
 | Tắt hiệu ứng ảnh, độ đục theo vùng | 6 / 16 | 32% | 308 s |
+| **Cấu hình mặc định** (bật hiệu ứng, độ đục theo vùng), đồ họa `minimal` | 6 / 7 | 41% | 351 s |
+
+Lượt mặc định đi hết 80/82 m, lệch ống trung bình 0,18 m, EKF lệch 0,35 m ở cuối tuyến. Bản `high` của lượt này không chạy xong được vì VRAM của máy vượt 10 GB, nên dòng cuối không so trực tiếp được với ba dòng trên.
 
 Tắt hiệu ứng ảnh giúp tìm được nhiều khuyết tật hơn (14 so với 9) nhưng báo sai cũng nhiều hơn. So với 73% của mã cũ, phần chênh còn lại chủ yếu là báo sai (14 so với 10), chưa tìm nguyên nhân.
 
@@ -175,5 +178,6 @@ Cảnh mạng ống sau khi sửa EKF: độ lệch chuẩn góc hướng giảm
 - Bộ dò cổ điển được chỉnh theo màu và độ sáng của một điều kiện nước, nên kém hẳn khi độ đục thay đổi. Lớp nứt yếu nhất.
 - **EKF chính xác được như vậy là nhờ IMU giả định khá tốt.** Với IMU thật kém hơn, cần dùng thêm camera để hiệu chỉnh hướng và độ lệch ngang.
 - `thruster_allocation.py` mới kiểm tra bằng tính toán, chưa chạy trong ROS 2.
+- Bản Linux: CI trên Ubuntu 24.04 build, đóng gói và chạy thử không màn hình thành công. Chưa chạy lại nhiệm vụ 82 m trên Linux.
 - Mỗi cấu hình sau khi sửa chạy một lần. GPU có game chạy nền khi đo.
 - Khi mở nhiều mô phỏng cùng lúc, có lượt dừng ngay lúc nạp file do tranh nhau file mesh. Nên mở cách nhau hơn 10 giây.
