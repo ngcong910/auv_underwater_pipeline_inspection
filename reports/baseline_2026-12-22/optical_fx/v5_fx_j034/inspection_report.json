@@ -1,0 +1,24 @@
+{
+  "duration_s": 321.38,
+  "pipe_inspected_m": 80,
+  "pipe_total_m": 82,
+  "detections": [
+    {"id": "DET1", "type": "corrosion", "position_ned": [6.45126, 0.00511028, 29.45], "confidence": 0.876991, "hits": 33, "first_t": 6.83, "last_t": 10.06, "snapshot": "debug_DET01_corrosion.png"},
+    {"id": "DET2", "type": "crack", "position_ned": [8.37533, 0.0610055, 29.45], "confidence": 0.860239, "hits": 2, "first_t": 15.84, "last_t": 16.92, "snapshot": "debug_DET02_crack.png"},
+    {"id": "DET3", "type": "wear", "position_ned": [15.5812, 0.0927352, 29.4893], "confidence": 0.670758, "hits": 15, "first_t": 39.65, "last_t": 41.84, "snapshot": "debug_DET03_wear.png"},
+    {"id": "DET4", "type": "crack", "position_ned": [20.5126, 0.373853, 29.5357], "confidence": 0.99, "hits": 44, "first_t": 60.64, "last_t": 63.64, "snapshot": "debug_DET04_crack.png"},
+    {"id": "DET5", "type": "wear", "position_ned": [23.2409, 0.720095, 29.5521], "confidence": 0.476198, "hits": 5, "first_t": 69.04, "last_t": 69.85, "snapshot": "debug_DET05_wear.png"},
+    {"id": "DET7", "type": "crack", "position_ned": [26.9955, 1.6799, 29.6114], "confidence": 0.521462, "hits": 26, "first_t": 86.57, "last_t": 89.2, "snapshot": "debug_DET07_crack.png"},
+    {"id": "DET8", "type": "wear", "position_ned": [29.5802, 2.43348, 29.6463], "confidence": 0.453539, "hits": 4, "first_t": 94.73, "last_t": 95.04, "snapshot": "debug_DET08_wear.png"},
+    {"id": "DET10", "type": "corrosion", "position_ned": [34.6062, 3.86409, 29.7074], "confidence": 0.91034, "hits": 23, "first_t": 116.46, "last_t": 118.64, "snapshot": "debug_DET10_corrosion.png"},
+    {"id": "DET11", "type": "crack", "position_ned": [41.7094, 5.35714, 29.7467], "confidence": 0.426363, "hits": 4, "first_t": 146.55, "last_t": 146.84, "snapshot": "debug_DET11_crack.png"},
+    {"id": "DET12", "type": "crack", "position_ned": [42.5412, 6.24047, 29.7729], "confidence": 0.99, "hits": 46, "first_t": 149.36, "last_t": 153.26, "snapshot": "debug_DET12_crack.png"},
+    {"id": "DET14", "type": "wear", "position_ned": [47.4544, 5.03678, 29.8776], "confidence": 0.393875, "hits": 14, "first_t": 177.35, "last_t": 178.74, "snapshot": "debug_DET14_wear.png"},
+    {"id": "DET15", "type": "crack", "position_ned": [56.3661, 2.78598, 30.1132], "confidence": 0.711534, "hits": 6, "first_t": 219.14, "last_t": 220.48, "snapshot": "debug_DET15_corrosion.png"},
+    {"id": "DET16", "type": "corrosion", "position_ned": [58.7406, 1.58391, 30.1132], "confidence": 0.860614, "hits": 39, "first_t": 230.46, "last_t": 234.22, "snapshot": "debug_DET16_corrosion.png"},
+    {"id": "DET17", "type": "wear", "position_ned": [63.3057, -0.017743, 30.1001], "confidence": 0.609935, "hits": 18, "first_t": 248.47, "last_t": 250.64, "snapshot": "debug_DET17_wear.png"},
+    {"id": "DET18", "type": "crack", "position_ned": [67.2604, -0.869013, 29.9692], "confidence": 0.529549, "hits": 5, "first_t": 266.81, "last_t": 267.24, "snapshot": "debug_DET18_crack.png"},
+    {"id": "DET19", "type": "wear", "position_ned": [69.595, -1.15059, 29.943], "confidence": 0.396836, "hits": 3, "first_t": 273.64, "last_t": 273.86, "snapshot": "debug_DET19_wear.png"},
+    {"id": "DET20", "type": "corrosion", "position_ned": [72.229, -1.27728, 29.8654], "confidence": 0.818105, "hits": 20, "first_t": 285.16, "last_t": 287.06, "snapshot": "debug_DET20_corrosion.png"}
+  ]
+}

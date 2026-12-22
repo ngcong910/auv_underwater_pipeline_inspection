@@ -1,0 +1,29 @@
+{
+  "duration_s": 340.31,
+  "pipe_inspected_m": 80,
+  "pipe_total_m": 82,
+  "detections": [
+    {"id": "DET1", "type": "corrosion", "position_ned": [6.43431, 0.00335726, 29.45], "confidence": 0.880428, "hits": 32, "first_t": 6.34, "last_t": 9.44, "snapshot": "debug_DET01_corrosion.png"},
+    {"id": "DET2", "type": "wear", "position_ned": [15.7012, 0.0712099, 29.4904], "confidence": 0.677677, "hits": 16, "first_t": 36.74, "last_t": 39.74, "snapshot": "debug_DET02_wear.png"},
+    {"id": "DET3", "type": "corrosion", "position_ned": [20.7042, 0.35503, 29.538], "confidence": 0.78256, "hits": 24, "first_t": 59.35, "last_t": 61.66, "snapshot": "debug_DET03_corrosion.png"},
+    {"id": "DET4", "type": "corrosion", "position_ned": [22.6398, 0.717798, 29.5416], "confidence": 0.628132, "hits": 2, "first_t": 63.35, "last_t": 63.65, "snapshot": "debug_DET04_corrosion.png"},
+    {"id": "DET5", "type": "wear", "position_ned": [23.2905, 0.694613, 29.5519], "confidence": 0.480862, "hits": 6, "first_t": 67.46, "last_t": 68.45, "snapshot": "debug_DET05_wear.png"},
+    {"id": "DET7", "type": "crack", "position_ned": [27.0197, 1.62173, 29.6114], "confidence": 0.900112, "hits": 29, "first_t": 87.55, "last_t": 89.91, "snapshot": "debug_DET07_crack.png"},
+    {"id": "DET8", "type": "crack", "position_ned": [27.6261, 1.64241, 29.6114], "confidence": 0.974693, "hits": 10, "first_t": 89.67, "last_t": 90.18, "snapshot": "debug_DET08_crack.png"},
+    {"id": "DET9", "type": "crack", "position_ned": [28.3872, 1.61968, 29.6114], "confidence": 0.93784, "hits": 5, "first_t": 89.79, "last_t": 90.18, "snapshot": "debug_DET09_crack.png"},
+    {"id": "DET10", "type": "crack", "position_ned": [29.0795, 1.53307, 29.6114], "confidence": 0.690875, "hits": 2, "first_t": 90.06, "last_t": 90.06, "snapshot": "debug_DET10_crack.png"},
+    {"id": "DET11", "type": "wear", "position_ned": [29.6376, 2.40665, 29.6463], "confidence": 0.450268, "hits": 3, "first_t": 95.85, "last_t": 96.13, "snapshot": "debug_DET11_wear.png"},
+    {"id": "DET13", "type": "corrosion", "position_ned": [34.6543, 3.81446, 29.7074], "confidence": 0.901526, "hits": 20, "first_t": 121.15, "last_t": 123.04, "snapshot": "debug_DET13_corrosion.png"},
+    {"id": "DET15", "type": "crack", "position_ned": [41.7916, 5.28454, 29.7467], "confidence": 0.47472, "hits": 3, "first_t": 151.25, "last_t": 151.48, "snapshot": "debug_DET15_crack.png"},
+    {"id": "DET16", "type": "crack", "position_ned": [42.7875, 6.06176, 29.7816], "confidence": 0.99, "hits": 18, "first_t": 155.56, "last_t": 157.96, "snapshot": "debug_DET16_corrosion.png"},
+    {"id": "DET17", "type": "crack", "position_ned": [46.3914, 5.07175, 29.8776], "confidence": 0.672515, "hits": 3, "first_t": 186.24, "last_t": 187.24, "snapshot": "debug_DET17_crack.png"},
+    {"id": "DET18", "type": "wear", "position_ned": [47.5798, 4.9747, 29.8776], "confidence": 0.444118, "hits": 12, "first_t": 188.33, "last_t": 189.63, "snapshot": "debug_DET18_wear.png"},
+    {"id": "DET19", "type": "corrosion", "position_ned": [56.4795, 2.9887, 30.1132], "confidence": 0.634986, "hits": 3, "first_t": 238.45, "last_t": 238.76, "snapshot": "debug_DET19_corrosion.png"},
+    {"id": "DET20", "type": "crack", "position_ned": [56.6618, 2.09353, 30.1132], "confidence": 0.447726, "hits": 2, "first_t": 239.04, "last_t": 239.16, "snapshot": "debug_DET20_crack.png"},
+    {"id": "DET21", "type": "corrosion", "position_ned": [58.8634, 1.4794, 30.1132], "confidence": 0.852703, "hits": 46, "first_t": 252.55, "last_t": 257.05, "snapshot": "debug_DET21_corrosion.png"},
+    {"id": "DET23", "type": "wear", "position_ned": [63.4502, -0.129385, 30.0914], "confidence": 0.600965, "hits": 15, "first_t": 270.86, "last_t": 272.75, "snapshot": "debug_DET23_wear.png"},
+    {"id": "DET24", "type": "crack", "position_ned": [67.3874, -0.99595, 29.9692], "confidence": 0.4414, "hits": 4, "first_t": 288.13, "last_t": 288.57, "snapshot": "debug_DET24_crack.png"},
+    {"id": "DET25", "type": "wear", "position_ned": [69.7199, -1.3005, 29.9226], "confidence": 0.408113, "hits": 9, "first_t": 294.74, "last_t": 295.64, "snapshot": "debug_DET25_wear.png"},
+    {"id": "DET26", "type": "corrosion", "position_ned": [72.3845, -1.43699, 29.8645], "confidence": 0.819798, "hits": 19, "first_t": 305.54, "last_t": 307.35, "snapshot": "debug_DET26_corrosion.png"}
+  ]
+}

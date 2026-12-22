@@ -1,0 +1,8 @@
+{
+  "duration_s": 130,
+  "pipe_inspected_m": 32,
+  "pipe_total_m": 82,
+  "detections": [
+    {"id": "DET1", "type": "corrosion", "position_ned": [6.48322, 0.0085055, 29.45], "confidence": 0.350186, "hits": 4, "first_t": 8.64, "last_t": 9.06, "snapshot": "debug_DET01_corrosion.png"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "duration_s": 130,
+  "pipe_inspected_m": 36,
+  "pipe_total_m": 82,
+  "detections": [
+    {"id": "DET1", "type": "crack", "position_ned": [20.3608, 0.3876, 29.5329], "confidence": 0.99, "hits": 14, "first_t": 60.65, "last_t": 61.54, "snapshot": "debug_DET01_crack.png"}
+  ]
+}

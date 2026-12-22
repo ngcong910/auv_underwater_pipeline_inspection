@@ -1,0 +1,20 @@
+{
+  "duration_s": 200.05,
+  "pipe_inspected_m": 36.0002,
+  "pipe_total_m": 292.711,
+  "detections": [
+    {"id": "DET1", "type": "wear", "position_ned": [5.35106, 0.123999, 29.55], "confidence": 0.822222, "hits": 37, "first_t": 4.24, "last_t": 10.74, "snapshot": "debug_DET01_corrosion.png"},
+    {"id": "DET2", "type": "crack", "position_ned": [11.6841, 0.385819, 29.55], "confidence": 0.387088, "hits": 10, "first_t": 37.96, "last_t": 46.35, "snapshot": "debug_DET02_crack.png"},
+    {"id": "DET3", "type": "crack", "position_ned": [12.6234, 0.223448, 29.55], "confidence": 0.380264, "hits": 3, "first_t": 47.14, "last_t": 47.5, "snapshot": "debug_DET03_crack.png"},
+    {"id": "DET4", "type": "wear", "position_ned": [14.7551, 0.575754, 29.5588], "confidence": 0.99, "hits": 145, "first_t": 60.37, "last_t": 65.44, "snapshot": "debug_DET04_wear.png"},
+    {"id": "DET6", "type": "wear", "position_ned": [15.8921, 1.04738, 29.5676], "confidence": 0.762665, "hits": 11, "first_t": 70.76, "last_t": 71.74, "snapshot": "debug_DET06_wear.png"},
+    {"id": "DET7", "type": "wear", "position_ned": [16.8671, 1.38943, 29.5676], "confidence": 0.99, "hits": 75, "first_t": 74.97, "last_t": 80.57, "snapshot": "debug_DET07_wear.png"},
+    {"id": "DET8", "type": "crack", "position_ned": [16.3502, 1.30024, 29.5676], "confidence": 0.643503, "hits": 8, "first_t": 77.26, "last_t": 77.94, "snapshot": "debug_DET08_crack.png"},
+    {"id": "DET9", "type": "crack", "position_ned": [20.3423, 2.61525, 29.5851], "confidence": 0.44973, "hits": 29, "first_t": 98.26, "last_t": 101.75, "snapshot": "debug_DET09_corrosion.png"},
+    {"id": "DET10", "type": "crack", "position_ned": [23.5149, 3.66466, 29.6027], "confidence": 0.382069, "hits": 7, "first_t": 115.44, "last_t": 120.15, "snapshot": "debug_DET10_crack.png"},
+    {"id": "DET11", "type": "wear", "position_ned": [25.8287, 4.65047, 29.6102], "confidence": 0.985163, "hits": 15, "first_t": 126.14, "last_t": 135.26, "snapshot": "debug_DET11_wear.png"},
+    {"id": "DET12", "type": "wear", "position_ned": [26.4996, 4.70725, 29.6164], "confidence": 0.911111, "hits": 7, "first_t": 135.46, "last_t": 141.44, "snapshot": "debug_DET12_wear.png"},
+    {"id": "DET13", "type": "crack", "position_ned": [27.4221, 5.08413, 29.6202], "confidence": 0.769246, "hits": 4, "first_t": 146.66, "last_t": 149.65, "snapshot": "debug_DET13_crack.png"},
+    {"id": "DET14", "type": "crack", "position_ned": [33.6602, 5.63891, 29.6142], "confidence": 0.38, "hits": 2, "first_t": 179.96, "last_t": 180.04, "snapshot": "debug_DET14_crack.png"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "duration_s": 377.66,
+  "pipe_inspected_m": 80,
+  "pipe_total_m": 82,
+  "detections": [
+    {"id": "DET3", "type": "crack", "position_ned": [42.3259, 5.69929, 29.7729], "confidence": 0.501901, "hits": 6, "first_t": 171.24, "last_t": 172.04, "snapshot": "debug_DET03_crack.png"},
+    {"id": "DET4", "type": "crack", "position_ned": [75.4633, -1.65975, 29.8121], "confidence": 0.99, "hits": 7, "first_t": 348.05, "last_t": 348.66, "snapshot": "debug_DET04_crack.png"},
+    {"id": "DET5", "type": "crack", "position_ned": [76.4412, -1.40653, 29.8085], "confidence": 0.99, "hits": 24, "first_t": 348.28, "last_t": 353.06, "snapshot": "debug_DET05_crack.png"}
+  ]
+}
