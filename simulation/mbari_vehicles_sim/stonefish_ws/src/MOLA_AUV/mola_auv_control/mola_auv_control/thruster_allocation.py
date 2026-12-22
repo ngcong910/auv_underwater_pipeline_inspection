@@ -56,6 +56,21 @@ def build_allocation_pinv() -> np.ndarray:
     return np.linalg.pinv(w_diag @ b_mat)
 
 
+# Thrust is quadratic in rotor speed and weaker forward than in reverse (thrust_coeff 0.08 / 0.11 in the .scn)
+FORWARD_THRUST_RATIO = 0.08 / 0.11
+LINEAR_BELOW_SETPOINT = 0.1  # avoids chatter around zero thrust
+
+
+def force_to_setpoint(force: np.ndarray) -> np.ndarray:
+    """Convert 8 allocated forces (1.0 = full reverse thrust) to rotor setpoints, preserving the wrench direction."""
+    force = np.asarray(force, dtype=np.float64)
+    limit = np.where(force > 0.0, FORWARD_THRUST_RATIO, 1.0)
+    ratio = np.abs(force) / limit
+    ratio = ratio / max(1.0, float(np.max(ratio)))
+    mag = np.where(ratio < LINEAR_BELOW_SETPOINT ** 2, ratio / LINEAR_BELOW_SETPOINT, np.sqrt(ratio))
+    return np.sign(force) * mag
+
+
 class ThrusterAllocator:
     """Solve normalized [-1, 1] 8-thruster setpoints from 6-DOF body commands."""
 
@@ -68,4 +83,4 @@ class ThrusterAllocator:
         mx = float(np.max(np.abs(u)))
         if mx > 1.0:
             u = u / mx
-        return u
+        return force_to_setpoint(u)

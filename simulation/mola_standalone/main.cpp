@@ -121,12 +121,13 @@ struct RunOptions
     double initJerlov = -1.0;
     double initSunElev = -999.0;
     double exposureEv = 0.9;
-    double autoSpeed = 0.42;
+    double autoSpeed = 0.30;   // measured top surge speed is about 0.37 m/s
     double exitAfterSec = 0.0;
     float camZoomScroll = 0.0f;
     std::string particlesMode;
     std::string lightLevelStr;
     std::string turbidityZonesPath;
+    bool opticalFx = true;  // --no-optical-fx: skip the CPU haze/snow layer drawn on top of the rendered camera image
     bool forceMudTest = false;
     int fishCount = 264;
     bool fishCountSet = false;
@@ -165,6 +166,7 @@ inline std::string ResolveProjectFile(const std::string& pkgDir, const std::stri
 {
     namespace fs = std::filesystem;
     for (const fs::path& base : {
+             fs::path(pkgDir) / "../../../../../..", // repo root in the source tree
              fs::path(pkgDir) / "../../../../..",
              fs::path(pkgDir) / "../../../../",
              fs::path("auv_underwater_pipeline_inspection"),
@@ -218,7 +220,7 @@ inline int RunOfflineReplayBenchmark(const RunOptions& opts)
 
     // Match mola_auv_network.scn downward-tilted camera pose so Classic ray check projects cleanly onto pipeZ=29.7
     Matrix3 camRot;
-    camRot.setEulerZYX(Scalar(1.5708), Scalar(0.0), Scalar(1.1170));
+    camRot.setEulerZYX(Scalar(1.1170), Scalar(0.0), Scalar(1.5708)); // Bullet takes (x, y, z)
     Transform Tcam(camRot, Vector3(0.45, 0.0, 28.5));
 
     fs::path outP = opts.evalOutJson.empty() ? fs::path("replay_eval.json") : fs::path(opts.evalOutJson);
@@ -343,6 +345,29 @@ struct Allocation
         }
         if (mx > 1.0) for (auto& v : u) v /= mx;
         return u;
+    }
+
+    // Thrust is quadratic in rotor speed and weaker forward than in reverse (thrust_coeff 0.08 / 0.11 in the .scn).
+    // Convert the allocated forces (1.0 = full reverse thrust) into rotor setpoints, scaling all thrusters
+    // together when one saturates so the direction of the requested wrench is preserved.
+    static std::array<double, 8> ForceToSetpoint(std::array<double, 8> f, const std::array<double, 8>& maxScale)
+    {
+        constexpr double kFwd = 0.08 / 0.11, kRev = 1.0;
+        constexpr double kLin = 0.1; // linear below this setpoint: avoids chatter around zero thrust
+        double over = 1.0;
+        for (int i = 0; i < 8; ++i)
+        {
+            const double cap = std::clamp(maxScale[i], 0.05, 1.0);
+            over = std::max(over, std::fabs(f[i]) / ((f[i] > 0.0 ? kFwd : kRev) * cap * cap));
+        }
+        std::array<double, 8> s{};
+        for (int i = 0; i < 8; ++i)
+        {
+            const double a = std::fabs(f[i]) / over / (f[i] > 0.0 ? kFwd : kRev);
+            const double mag = a < kLin * kLin ? a / kLin : std::sqrt(a);
+            s[i] = f[i] < 0.0 ? -mag : mag;
+        }
+        return s;
     }
 
     // Damped weighted pseudo-inverse over currently healthy thrusters with per-thruster jam caps
@@ -550,6 +575,7 @@ public:
         if (tzPath.empty())
         {
             std::vector<fs::path> cands = {
+                fs::path(opts_.pkgDir) / "../../../../../../config/turbidity_zones.json",
                 fs::path(opts_.pkgDir) / "../../../../config/turbidity_zones.json",
                 fs::path(opts_.pkgDir) / "../../../../../config/turbidity_zones.json",
                 fs::path("auv_underwater_pipeline_inspection/config/turbidity_zones.json"),
@@ -591,7 +617,8 @@ public:
                       tmP ? tmP->tm_year + 1900 : 2026, tmP ? tmP->tm_mon + 1 : 1, tmP ? tmP->tm_mday : 1,
                       tmP ? tmP->tm_hour : 0, tmP ? tmP->tm_min : 0, tmP ? tmP->tm_sec : 0);
         std::string ngtPath;
-        for (const auto& cp : {fs::path(opts_.pkgDir) / "../../../../config/network_ground_truth.json",
+        for (const auto& cp : {fs::path(opts_.pkgDir) / "../../../../../../config/network_ground_truth.json",
+                               fs::path(opts_.pkgDir) / "../../../../config/network_ground_truth.json",
                                fs::path(opts_.pkgDir) / "../../../../../config/network_ground_truth.json",
                                fs::path("auv_underwater_pipeline_inspection/config/network_ground_truth.json"),
                                fs::path("config/network_ground_truth.json")})
@@ -783,7 +810,7 @@ public:
         {
             while (rpIdx_ + 1 < replayRows_.size() && t >= replayRows_[rpIdx_ + 1].t) ++rpIdx_;
             const auto& r = replayRows_[rpIdx_];
-            Matrix3 rb; rb.setEulerZYX(Scalar(r.yaw), Scalar(r.pitch), Scalar(r.roll));
+            Matrix3 rb; rb.setEulerZYX(Scalar(r.roll), Scalar(r.pitch), Scalar(r.yaw)); // Bullet takes (x, y, z)
             if (robot_) robot_->Respawn(this, Transform(rb, Vector3(Scalar(r.x), Scalar(r.y), Scalar(r.z))));
             posX_.store(r.x); posY_.store(r.y); depth_.store(r.z);
             heading_.store(r.yaw * 180.0 / M_PI);
@@ -870,7 +897,33 @@ public:
             ekfErrAtomic_.store(ekf_.LastErrorM());
             ekfRmsAtomic_.store(ekf_.RmsErrorM());
 
-            if (!holdInit_) { holdDepth_ = pz; holdYaw_ = yaw; holdX_ = px; holdY_ = py; holdInit_ = true; }
+            // Navigation state for every control loop: EKF estimate by default, ground truth only with "--nav gt".
+            const bool useEkfCtrl = (opts_.navMode != "gt");
+            const auto& es = ekf_.State();
+            const double navX = useEkfCtrl ? es.x : px;
+            const double navY = useEkfCtrl ? es.y : py;
+            const double navZ = useEkfCtrl ? es.z : pz;
+            const double navYaw = useEkfCtrl ? es.yaw : double(yaw);
+            const double ctrlRoll = useEkfCtrl ? es.roll : double(roll);
+            const double ctrlPitch = useEkfCtrl ? es.pitch : double(pitch);
+            const double cyN = std::cos(navYaw), syN = std::sin(navYaw);
+            const double navVxB = useEkfCtrl ? (cyN * es.vx + syN * es.vy) : vBody.getX();
+            const double navVyB = useEkfCtrl ? (-syN * es.vx + cyN * es.vy) : vBody.getY();
+            const double navVzW = useEkfCtrl ? es.vz : vWorld.getZ();
+            const double navAlt = useEkfCtrl ? ekfAlt_ : alt;
+            if (camera_)
+            {
+                // Camera pose used to place detections on the map: estimated body pose + fixed camera mounting
+                if (!camMountInit_) { camMount_ = T.inverse() * camera_->GetSensorFrame(); camMountInit_ = true; }
+                Matrix3 navRot;
+                navRot.setEulerZYX(Scalar(ctrlRoll), Scalar(ctrlPitch), Scalar(navYaw)); // Bullet takes (x, y, z)
+                std::lock_guard<std::mutex> lk(navCamMutex_);
+                navCamPose_ = Transform(navRot, Vector3(Scalar(navX), Scalar(navY), Scalar(navZ))) * camMount_;
+                navPos_ = Vector3(Scalar(navX), Scalar(navY), Scalar(navZ));
+                navCamValid_ = true;
+            }
+
+            if (!holdInit_) { holdDepth_ = navZ; holdYaw_ = yaw; holdX_ = px; holdY_ = py; holdInit_ = true; }
             if (opts_.forceMudTest && !mudTestTriggered_ && t >= 0.35)
             {
                 mudTestTriggered_ = true;
@@ -878,8 +931,8 @@ public:
                 std::printf("[ENV] ForceTestMudPlume spawned beneath AUV at (%.2f, %.2f, %.2f)\n", px, py, pz + alt);
             }
 
-            // Track progress along pipeline
-            double nearS = 0.0, pipeZ = pz + 1.2;
+            // Track progress along pipeline (from the navigation state, so the mission ends without ground truth)
+            double nearS = 0.0, pipeZ = navZ + 1.2;
             if (useMultiPipe_)
             {
                 pipeProgressM_.store(planner_.VisitedLengthM());
@@ -888,17 +941,12 @@ public:
             }
             else if (!waypoints_.empty())
             {
-                int idx = NearestWaypoint(px, py);
+                int idx = NearestWaypoint(navX, navY);
                 nearS = waypoints_[idx].s;
                 pipeZ = waypoints_[idx].z - 0.25;
                 pipeProgressM_.store(std::max(pipeProgressM_.load(), nearS));
                 pipeZApprox_.store(pipeZ);
             }
-
-            bool useEkfCtrl = (opts_.navMode != "gt");
-            const auto& es = ekf_.State();
-            double ctrlRoll = useEkfCtrl ? es.roll : double(roll);
-            double ctrlPitch = useEkfCtrl ? es.pitch : double(pitch);
 
             if (opts_.testFishCollision)
             {
@@ -917,15 +965,6 @@ public:
                     autoLightsTriggered_ = true;
                     if (!opts_.forceLightsOff) { g_cmd.lightsOn.store(true); g_cmd.lightsChanged.store(true); }
                 }
-                double navX = useEkfCtrl ? es.x : px;
-                double navY = useEkfCtrl ? es.y : py;
-                double navZ = useEkfCtrl ? es.z : pz;
-                double navYaw = useEkfCtrl ? es.yaw : double(yaw);
-                double cyN = std::cos(navYaw), syN = std::sin(navYaw);
-                double navVxB = useEkfCtrl ? (cyN * es.vx + syN * es.vy) : vBody.getX();
-                double navVyB = useEkfCtrl ? (-syN * es.vx + cyN * es.vy) : vBody.getY();
-                double navVzW = useEkfCtrl ? es.vz : vWorld.getZ();
-
                 if (fish_.IsCollisionBannerVisible(t) && planner_.HasActiveWaypoint())
                 {
                     auto cwp = planner_.CurrentWaypoint();
@@ -934,7 +973,7 @@ public:
                 }
                 auto ao = planner_.StepControl(
                     t, double(dt), navX, navY, navZ, navYaw, ctrlRoll * 180.0 / M_PI,
-                    navVxB, navVyB, navVzW, useEkfCtrl ? ekfAlt_ : alt,
+                    navVxB, navVyB, navVzW, navAlt,
                     camConf_.load(), camCenterNorm_.load(), camAngleRad_.load(), t - lastCamLockTime_.load(),
                     flsConf_.load(), flsBearing_.load(), flsMinObs_.load(), t - lastFlsLockTime_.load(),
                     env_.EffectiveJerlov(), env_.MudIntensity(), opts_.autoSpeed, lastThrCmd_);
@@ -945,16 +984,18 @@ public:
                 if (planner_.IsTourCompleted() || ao.stateLabel == "RTH_ARRIVED")
                     missionDone_.store(true);
             }
-            else if (autoActive)  AutoPipelineControl(t, px, py, pz, yaw, vBody, vWorld, alt, c);
+            else if (autoActive)
+                AutoPipelineControl(t, navX, navY, navZ, navYaw, Vector3(Scalar(navVxB), Scalar(navVyB), Scalar(0)),
+                                    Vector3(Scalar(0), Scalar(0), Scalar(navVzW)), navAlt, c);
             else
             {
                 SetAutoState("MANUAL");
                 if (g_cmd.depthHold.load())
                 {
-                    if (std::fabs(c[2]) > 0.01) holdDepth_ = pz;
-                    else c[2] = std::clamp(1.6 * (holdDepth_ - pz) - 1.1 * vWorld.getZ(), -1.0, 1.0);
+                    if (std::fabs(c[2]) > 0.01) holdDepth_ = navZ;
+                    else c[2] = std::clamp(1.6 * (holdDepth_ - navZ) - 1.1 * navVzW, -1.0, 1.0);
                 }
-                else holdDepth_ = pz;
+                else holdDepth_ = navZ;
             }
 
             // Roll/Pitch stabilization using EKF IMU state in network mode
@@ -1015,7 +1056,8 @@ public:
 
         double k = g_cmd.stop.load() ? 0.0 : ((autoActive || opts_.testFishCollision) ? 1.0 : (opts_.verifyAxes ? 0.6 : double(g_cmd.throttle.load())));
         for (int i = 0; i < 6; ++i) c[i] *= (i < 3 || i == 5) ? k : 1.0;
-        auto u = alloc_.SolveFaultTolerant(c, fish_.ThrusterMaxScale(), healthyThr_);
+        auto u = Allocation::ForceToSetpoint(alloc_.SolveFaultTolerant(c, fish_.ThrusterMaxScale(), healthyThr_),
+                                             fish_.ThrusterMaxScale());
         lastThrCmd_ = u;
         for (int i = 0; i < 8; ++i) if (thr_[i]) thr_[i]->SetSetpoint(g_cmd.stop.load() ? 0.0 : u[i]);
     }
@@ -1158,13 +1200,23 @@ private:
         }
         auto lLvl = static_cast<mola_env::LightLevel>(lightLevelAtomic_.load());
         bool lOn = g_cmd.lightsOn.load() && lLvl != mola_env::LightLevel::OFF;
-        if (v2Poses_.empty())
+        if (v2Poses_.empty() && opts_.opticalFx)
             env_.ApplyOpticalPostProcess(rgb.data(), depthCopy.empty() ? nullptr : depthCopy.data(),
                                          int(w), int(h), lOn, lLvl, sunElevAtomic_.load());
 
         Transform Tcam = cam->GetSensorFrame();
         double hfov = double(cam->GetHorizontalFov());
         double rz = depth_.load(), alt = altitude_.load(), pza = pipeZApprox_.load();
+        double navPx = posX_.load(), navPy = posY_.load();
+        if (capturePoses_.empty() && v2Poses_.empty() && replayRows_.empty())
+        {
+            std::lock_guard<std::mutex> lk(navCamMutex_);
+            if (navCamValid_)
+            {
+                Tcam = navCamPose_;
+                navPx = navPos_.getX(); navPy = navPos_.getY(); rz = navPos_.getZ();
+            }
+        }
         double t = simTime_.load();
 
         std::vector<mola_cv::RawDetection> dets;
@@ -1203,7 +1255,7 @@ private:
                     }
                     else
                     {
-                        ad.wx = posX_.load(); ad.wy = posY_.load(); ad.wz = targetZ;
+                        ad.wx = navPx; ad.wy = navPy; ad.wz = targetZ;
                     }
                 }
             }
@@ -1912,6 +1964,10 @@ private:
     RunOptions opts_;
     int winW_, winH_;
     bool holdInit_ = false;
+    Transform camMount_ = Transform::getIdentity(), navCamPose_ = Transform::getIdentity();
+    Vector3 navPos_ = Vector3(0, 0, 0);
+    bool camMountInit_ = false, navCamValid_ = false;
+    std::mutex navCamMutex_;
     double holdDepth_ = 28.5;
     double holdYaw_ = 0.0, holdX_ = 0.0, holdY_ = 0.0;
     bool mudTestTriggered_ = false;
@@ -2519,6 +2575,7 @@ int main(int argc, const char* argv[])
         else if (a == "--light-level" && i + 1 < argc) opts.lightLevelStr = argv[++i];
         else if (a == "--turbidity-zones" && i + 1 < argc) opts.turbidityZonesPath = argv[++i];
         else if (a == "--force-mud-test") opts.forceMudTest = true;
+        else if (a == "--no-optical-fx") opts.opticalFx = false;
         else if (a == "--fish" && i + 1 < argc) { opts.fishCount = std::atoi(argv[++i]); opts.fishCountSet = true; }
         else if (a == "--vivid") opts.vivid = true;
         else if (a == "--tex-compress" && i + 1 < argc) opts.texCompress = std::clamp(std::atoi(argv[++i]), 0, 2);

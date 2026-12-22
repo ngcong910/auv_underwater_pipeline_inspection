@@ -98,9 +98,10 @@ File thực thi tạo tại `windows_native\mola_pipeline_win\build\mola_pipelin
 | Cờ | Ý nghĩa |
 |---|---|
 | `--auto` | Bắt đầu luôn ở chế độ tự hành `AUTO` (tự bật đèn) |
-| `--speed <m/s>` | Tốc độ hành trình chế độ `AUTO` (mặc định `0.42`, khuyên dùng `0.40 – 0.60`) |
+| `--speed <m/s>` | Tốc độ hành trình chế độ `AUTO` (mặc định `0.30`; tốc độ tối đa đo được khoảng `0.37`) |
 | `--lights-off` / `--lights-on` | Ép tắt hoặc bật đèn lúc khởi động |
 | `--no-pip` | Ẩn khung PiP Camera + FLS khi mở |
+| `--no-optical-fx` | Tắt lớp sương và hạt vẽ bằng CPU lên ảnh camera (mặc định bật) |
 | `--jerlov <0..1>` | Ghi đè độ đục nước (`0.0` cực trong → `1.0` cực đục) |
 | `--sun-elev <độ>` | Ghi đè góc cao mặt trời (`1.5` biển sâu tối, `50` toàn cảnh sáng) |
 | `--verify-axes` | Chạy bài kiểm tra xung 2 s cho từng trục Surge/Sway/Heave/Yaw |

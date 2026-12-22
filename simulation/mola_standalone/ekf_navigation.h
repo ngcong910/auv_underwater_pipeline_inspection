@@ -138,15 +138,15 @@ public:
         P_[2][2] *= (1.0 - K);
     }
 
-    // Visual pipe-relative localization update (cancels long-term IMU yaw drift & cross-track drift without GT!)
-    void UpdateVisualPipeCorridor(double camConf, double camLatNorm, double camAngleRad,
+    // Visual pipe-relative localization update (cancels cross-track drift without GT)
+    void UpdateVisualPipeCorridor(double camConf, double camLatNorm, double /*camAngleRad*/,
                                   double altM, double wpX, double wpY, double wpYaw)
     {
         if (!initialized_ || camConf < 0.48 || altM < 0.35 || altM > 3.5) return;
         double yawDiff = WrapRad(wpYaw - s_.yaw);
         if (std::abs(yawDiff) > 0.45) return; // Do not constrain during sharp junction turns
-        double visYaw = WrapRad(wpYaw - camAngleRad);
-        s_.yaw = WrapRad(s_.yaw + 0.04 * WrapRad(visYaw - s_.yaw));
+        // Heading is left to the IMU: camAngleRad is an image-plane angle (tilted camera, waypoint-level pipe heading),
+        // and feeding it back at 100 Hz swung the estimated yaw by up to 20 deg.
 
         // Expected lateral position wrt pipe segment normal n = (-sin(wpYaw), cos(wpYaw))
         double nx = -std::sin(wpYaw), ny = std::cos(wpYaw);
