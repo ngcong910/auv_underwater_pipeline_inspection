@@ -1,0 +1,72 @@
+# Research scenario: one continuous pipeline of 1000 m, 30 m deep, 21 straights and 20 elbows.
+# Create it with: python simulation/scripts/generate_pipeline.py --preset pipeline_1000m
+# Every number is a design choice for the simulation, none was measured on a real pipeline.
+# The explanation of the keys is in development.yaml.
+
+name: pipeline_1000m
+seed: 20262
+water_depth_m: 30.0
+
+pipe:
+  diameter_m: 0.5
+  bend_radius_m: 2.5
+  segments: 72                   # facets around the pipe (chord error 0.24 mm)
+  section_length_m: 5.0
+  joint_length_m: 12.2
+  max_ring_step_deg: 3.0
+  ring_sagitta_mm: 2.0
+  max_slope_deg: 6.0
+  min_vertical_radius_m: 40.0
+
+route:
+  total_length_m: 1000.0
+  random:                        # drawn from the seed until all conditions hold
+    straights: 21                # and one elbow less
+    straight_m: [26.0, 72.0]
+    elbow_deg: [10.0, 60.0]
+    heading_limit_deg: 75.0      # against the start heading, so the line never turns back
+    clearance_m: 15.0            # between parts that are far apart along the line
+
+burial:
+  nominal: 0.25
+  limits: [0.15, 0.35]
+  wavelength_m: [8.0, 45.0]
+  stretches:                     # a few short places outside the normal range
+    - {s_m: 214.0, length_m: 5.0, fraction: 0.46}
+    - {s_m: 437.0, length_m: 6.0, fraction: 0.08}
+    - {s_m: 668.0, length_m: 4.0, fraction: 0.50}
+    - {s_m: 871.0, length_m: 5.0, fraction: 0.07}
+
+seabed:
+  relief_rms_m: 0.45
+  relief_wavelength_m: [45.0, 160.0]
+  bedform_rms_m: 0.018
+  grid_step_m: 0.25
+  outer_step_m: 0.60
+  corridor_m: 15.0
+  tile_length_m: 25.0
+  skirt_m: 150.0
+
+coating:
+  textures: [epoxy_grey_green, epoxy_grey_blue, polyethylene_yellow, polypropylene_dark]
+  zones:
+    - {until_m: 340.0, names: [epoxy_grey_green, epoxy_grey_blue]}
+    - {until_m: 610.0, names: [polyethylene_yellow]}
+    - {until_m: 820.0, names: [polypropylene_dark]}
+    - {until_m: 1000.0, names: [epoxy_grey_blue, epoxy_grey_green, polypropylene_dark]}
+
+defects:
+  free_sections: 0.5
+  crack: {hairline: 18, longitudinal: 16, circumferential: 13, branched: 11, short: 13, cluster: 9}
+  corrosion: {localized: 24, pitting: 20, general: 16, irregular_patch: 20}
+stains: {algae: 14, sediment: 13, dark_smear: 13, rub_mark: 13}
+
+clutter: minimal
+
+textures:
+  section_px: [2048, 1024]
+  section_length_m: 5.0
+  patch_texel_mm: [0.25, 0.33]
+  patch_max_px: 1024
+  sand_px: 2048
+  sand_tile_m: 2.4

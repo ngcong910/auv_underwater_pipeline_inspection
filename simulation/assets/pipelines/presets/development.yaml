@@ -1,0 +1,66 @@
+# Short pipeline for development and controller tests: 30 m, 3 straights, 2 elbows, 12 m deep.
+# Create it with: python simulation/scripts/generate_pipeline.py --preset development
+# Every number is a design choice for the simulation, none was measured on a real pipeline.
+
+name: development
+seed: 20261
+water_depth_m: 12.0              # mean depth of the seabed
+
+pipe:
+  diameter_m: 0.5                # outer diameter including coating
+  bend_radius_m: 2.5             # 5 x diameter
+  segments: 96                   # facets around the pipe (chord error 0.13 mm)
+  section_length_m: 5.0          # one mesh per section
+  joint_length_m: 12.2           # longest pipe between two girth welds
+  max_ring_step_deg: 3.0         # mesh rings in elbows
+  ring_sagitta_mm: 1.0           # chord error allowed on curved straights
+  max_slope_deg: 6.0
+  min_vertical_radius_m: 40.0
+
+route:
+  total_length_m: 30.0           # the last straight is adjusted to reach this length
+  elements:                      # elbow_deg > 0 turns right when looking along the pipe
+    - {straight_m: 14.0}
+    - {elbow_deg: 38.0}
+    - {straight_m: 6.4}
+    - {elbow_deg: -52.0}
+    - {straight_m: 5.6}
+
+burial:                          # buried share of the pipe circumference
+  nominal: 0.25
+  limits: [0.15, 0.35]
+  wavelength_m: [5.0, 18.0]
+  stretches: []
+
+seabed:
+  relief_rms_m: 0.09             # gentle relief that the pipe follows
+  relief_wavelength_m: [14.0, 45.0]
+  bedform_rms_m: 0.016           # smaller relief that the pipe does not follow
+  grid_step_m: 0.20              # along the pipe, within 2 m
+  outer_step_m: 0.50             # point spacing next to that ribbon, coarser further out
+  corridor_m: 20.0
+  tile_length_m: 10.0
+  skirt_m: 140.0
+
+coating:
+  textures: [epoxy_grey_green, epoxy_grey_blue, polyethylene_yellow, polypropylene_dark]
+  zones:                         # coating batches along the line, changes only at welds
+    - {until_m: 14.0, names: [epoxy_grey_green, epoxy_grey_blue]}
+    - {until_m: 22.0, names: [polyethylene_yellow]}
+    - {until_m: 30.0, names: [polypropylene_dark]}
+
+defects:
+  free_sections: 0.0             # share of sections without defects (elbows are always free)
+  crack: {hairline: 2, longitudinal: 1, circumferential: 1, branched: 1, short: 2, cluster: 1}
+  corrosion: {localized: 2, pitting: 2, general: 1, irregular_patch: 1}
+stains: {algae: 1, sediment: 1, dark_smear: 1, rub_mark: 2}
+
+clutter: minimal                 # none | minimal (a few rocks and seagrass tufts)
+
+textures:
+  section_px: [2048, 1024]       # one coating texture covers section_length_m x circumference
+  section_length_m: 5.0
+  patch_texel_mm: [0.25, 0.33]   # small and normal defects; finer for hairline cracks
+  patch_max_px: 1024
+  sand_px: 2048
+  sand_tile_m: 2.4

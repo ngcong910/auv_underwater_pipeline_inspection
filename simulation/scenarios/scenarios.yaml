@@ -1,0 +1,21 @@
+# Scenarios known to simulation/scripts/compose_scenario.py.
+# pipeline = folder in simulation/assets/pipelines/, created by generate_pipeline.py --preset NAME.
+# The other entries are the default profiles from simulation/environment/; every one of them can be
+# replaced on the command line. The files development.scn and pipeline_1000m.scn in this folder are
+# the result with these defaults (compose_scenario.py --write-defaults).
+
+development:
+  pipeline: development
+  water: coastal_mild
+  lighting: daylight
+  current: calm
+  deployment: offset_near_surface
+  sensors: development_preview
+
+pipeline_1000m:
+  pipeline: pipeline_1000m
+  water: coastal
+  lighting: daylight
+  current: calm
+  deployment: offset_near_surface
+  sensors: development_preview
