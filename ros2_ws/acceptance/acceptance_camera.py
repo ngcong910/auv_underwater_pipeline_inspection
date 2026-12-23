@@ -87,7 +87,7 @@ def main():
                        mean=float(img.mean()), std=float(img.std()))
             if len(node.stamps) > 2:
                 out['rate_hz'] = round((len(node.stamps) - 1) / (node.stamps[-1] - node.stamps[0]), 2)
-            checks['image_not_empty'] = bool(img.std() > 2.0 and img.mean() > 2.0)
+            checks['image_not_empty'] = img.std() > 2.0 and img.mean() > 2.0
             checks['encoding_rgb8'] = m.encoding == 'rgb8'
         if node.info is not None and node.images:
             fx = node.info.k[0]
@@ -105,8 +105,9 @@ def main():
                 sim.wait(15)
             except subprocess.TimeoutExpired:
                 os.killpg(sim.pid, signal.SIGKILL)
-    out['checks'] = checks
-    out['ok'] = all(checks.values())
+    # numpy comparisons give numpy booleans, which JSON cannot store
+    out['checks'] = {name: bool(value) for name, value in checks.items()}
+    out['ok'] = all(out['checks'].values())
     with open(args.out, 'w', encoding='utf-8') as f:
         json.dump(out, f, indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != 'topics'}, indent=1))
