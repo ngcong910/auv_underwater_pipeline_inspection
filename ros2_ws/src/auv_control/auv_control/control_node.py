@@ -299,6 +299,7 @@ def main(args: list[str] | None = None) -> int:
         node.stop()
         node.destroy_node()
         rclpy.try_shutdown()
+        stop.finish()
     return 0
 
 

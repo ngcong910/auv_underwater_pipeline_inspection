@@ -1,0 +1,2 @@
+width,height,hfov_deg,x,y,z,roll,pitch,yaw,near,far
+1200,800,50,0.3,0,0,0.959931089,0,1.57079633,0.05,200

@@ -50,6 +50,9 @@ def add_arguments(parser):
     parser.add_argument("--assets", metavar="DIR",
                         help="folder with catalog.json, centerline.csv and fragment.xml "
                              "(default: the generated files of the scenario)")
+    parser.add_argument("--distance", type=float, nargs=2, metavar=("NEAR", "FAR"),
+                        help="lens to pipe surface in metres (default 0.7 2.5); short distances "
+                             "together with --rig rig_closeup resolve thin cracks")
     parser.add_argument("--rig", metavar="DIR", help="folder with camera.csv and the lamp files "
                                                      "(default: simulation/vehicles/auv_white/rig)")
 
@@ -84,6 +87,8 @@ def make_plan(args):
         if args.samples < 1:
             raise DatasetError("--samples must be positive")
         settings = dataset_survey.Settings(samples=args.samples, seed=args.seed)
+        if args.distance:
+            settings.with_distance(*args.distance)
         plan = dataset_survey.survey_plan(scene, camera, settings, blocks, lamps)
     plan["split_settings"] = {"ratios": list(args.ratios), "guard_sections": args.guard,
                               "seed": args.seed}

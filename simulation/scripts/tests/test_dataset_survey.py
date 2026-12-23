@@ -252,6 +252,29 @@ class SplitTest(unittest.TestCase):
         self.assertIn("no metadata", "\n".join(dataset_splits.overlaps({"train": ["zz"]}, samples)))
 
 
+class DistanceOptionTest(unittest.TestCase):
+    """Settings.with_distance and the close-up rig."""
+
+    def test_range(self):
+        settings = dataset_survey.Settings().with_distance(0.5, 1.0)
+        self.assertEqual(settings.distance_m, (0.5, 1.0))
+        self.assertAlmostEqual(settings.closeup_m[1], 0.65)
+        self.assertEqual(settings.first_view_m, 1.0)
+        for near, far in ((0.3, 1.0), (1.0, 0.8), (0.4, 1.0)):
+            with self.assertRaises(common.DatasetError):
+                dataset_survey.Settings().with_distance(near, far)
+
+    def test_closeup_rig_differs_only_in_the_lens(self):
+        vehicle = Path(__file__).resolve().parents[2] / "vehicles" / "auv_white"
+        wide = common.Camera.read(vehicle / "rig" / "camera.csv")
+        narrow = common.Camera.read(vehicle / "rig_closeup" / "camera.csv")
+        self.assertEqual((wide.hfov_deg, narrow.hfov_deg), (90.0, 50.0))
+        self.assertEqual(narrow, type(wide)(**{**vars(wide), "hfov_deg": 50.0}))
+        for name in ("lamps_boom.csv", "lamps_nose.csv"):
+            self.assertEqual((vehicle / "rig" / name).read_bytes(),
+                             (vehicle / "rig_closeup" / name).read_bytes())
+
+
 class GeometryRuleTest(unittest.TestCase):
     """Clearance test of the planner."""
 

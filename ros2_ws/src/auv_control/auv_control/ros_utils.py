@@ -41,6 +41,18 @@ class StopRequest:
         """Remember the request; the main loop does the rest."""
         self.requested = True
 
+    def finish(self) -> None:
+        """
+        Ignore further signals; call it last, when the node is destroyed.
+
+        `ros2 launch` sends SIGINT again to a process that is already ending.  Python has removed
+        its handlers by then, and the node would be reported as killed although it ended cleanly.
+        """
+        for name in ('SIGINT', 'SIGTERM', 'SIGHUP'):
+            number = getattr(signal, name, None)
+            if number is not None:
+                signal.signal(number, signal.SIG_IGN)
+
 
 def init(args: list[str] | None = None) -> StopRequest:
     """Start rclpy without its signal handlers and return the stop flag."""

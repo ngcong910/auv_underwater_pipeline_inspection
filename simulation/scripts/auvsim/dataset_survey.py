@@ -46,6 +46,15 @@ class Settings:
     view_range_m: float = 25.0               # farther objects are not drawn by the capture tool
     border_fraction: tuple = (0.003, 0.12)   # share of the picture for "pipe at the border"
 
+    def with_distance(self, near, far):
+        """Use another distance range; also limits the close-up and first-view distances."""
+        if not self.lens_clearance_m < near < far:
+            raise DatasetError(f"--distance needs {self.lens_clearance_m} < NEAR < FAR")
+        self.distance_m = (near, far)
+        self.closeup_m = (near, min(1.3 * near, far))
+        self.first_view_m = min(self.first_view_m, far)
+        return self
+
     def counts(self):
         """Number of defect, normal and hard-negative poses."""
         defect = int(round(self.samples * self.share_defect))
