@@ -31,7 +31,7 @@ def find_sim_executable() -> tuple[pathlib.Path, dict]:
     if env.get("MOLA_SIM_EXE"):
         candidates.append(pathlib.Path(env["MOLA_SIM_EXE"]))
     if sys.platform == "win32":
-        candidates.append(ROOT.parent / "windows_native" / "mola_pipeline_win" / "build" / "mola_pipeline_win.exe")
+        candidates.append(ROOT.parents[1] / "windows_native" / "mola_pipeline_win" / "build" / "mola_pipeline_win.exe")
         candidates.append(ROOT / "simulation" / "mola_standalone" / "build" / "mola_pipeline_sim.exe")
     else:
         candidates.append(ROOT / "simulation" / "mola_standalone" / "build" / "mola_pipeline_sim")
@@ -48,7 +48,7 @@ def find_sim_executable() -> tuple[pathlib.Path, dict]:
                 if extra:
                     env["PATH"] = os.pathsep.join(extra) + os.pathsep + env.get("PATH", "")
             else:
-                sf_lib = ROOT / "simulation" / "install" / "lib"
+                sf_lib = ROOT.parent / "simulation" / "stonefish" / "install" / "lib"
                 if sf_lib.is_dir():
                     env["LD_LIBRARY_PATH"] = f"{sf_lib}:{env.get('LD_LIBRARY_PATH', '')}".rstrip(":")
             return p, env

@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PROJECT_ROOT = REPO_ROOT.parent
+PROJECT_ROOT = REPO_ROOT.parents[1]
 RUN_PS1 = PROJECT_ROOT / "windows_native" / "run_mola_win.ps1"
 RUN_LINUX_SH = REPO_ROOT / "simulation" / "run_standalone_linux.sh"
 CONFIG_DIR = REPO_ROOT / "config"
