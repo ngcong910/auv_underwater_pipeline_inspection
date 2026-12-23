@@ -1,0 +1,14 @@
+name: over_pipe_aligned
+description: >-
+  FOR TOOL TESTS ONLY: level, 1 m above the pipe axis and aligned with it, so that cameras and
+  labels can be checked at once. It is not a realistic launch and must not be used to judge a
+  controller or a mission.
+
+# Position relative to the start of the pipeline, seen in its direction. heading_offset_deg = 0
+# means that the vehicle looks along the pipeline.
+along_m: 3.0
+right_m: 0.0
+depth: {above_pipe_axis_m: 1.0}
+roll_deg: 0.0
+pitch_deg: 0.0
+heading_offset_deg: 0.0

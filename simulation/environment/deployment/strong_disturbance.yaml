@@ -1,0 +1,13 @@
+name: strong_disturbance
+description: >-
+  Worst case for the recovery after launch: far from the pipeline with a large roll and pitch.
+  Combine it with the current profile cross_flow or time_varying.
+
+# Position relative to the start of the pipeline, seen in its direction. heading_offset_deg = 0
+# means that the vehicle looks along the pipeline.
+along_m: -8.0
+right_m: 12.0
+depth: {below_surface_m: 2.5}
+roll_deg: 40.0
+pitch_deg: -30.0
+heading_offset_deg: 150.0

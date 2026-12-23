@@ -1,0 +1,201 @@
+# AUV "white" - single source of truth for geometry, mass, hydrodynamics, thrusters and sensors.
+#
+# THERE IS NO MEASUREMENT OF THE REAL ROBOT IN THIS FILE.
+# Every value carries a source:
+#   drawn_shell    measured from the drawn shell mesh, which was itself scaled from photos
+#   assumption     engineering estimate, the reason is given next to it
+#   library_limit  a compromise forced by the simulator (Stonefish 1.6)
+# When the team measures the robot: replace the value, set `source: measured`, write the method
+# into `reason`, then run
+#   python simulation/scripts/generate_vehicle.py
+#   python simulation/scripts/compose_scenario.py --write-defaults
+#
+# CHƯA CÓ SỐ ĐO NÀO CỦA ROBOT THẬT TRONG FILE NÀY.
+# Mỗi giá trị đều ghi rõ nguồn: drawn_shell (đo trên mô hình vỏ 3D, mô hình này vẽ theo ảnh chụp),
+# assumption (ước lượng kỹ thuật, có nêu lý do), library_limit (giới hạn của Stonefish 1.6).
+# Khi nhóm cân, đo robot thật: sửa giá trị, đổi source thành `measured`, ghi cách đo vào `reason`,
+# rồi chạy lại hai lệnh ở trên để sinh lại file mô phỏng và thrusters.yaml của ROS 2.
+#
+# Frame: body FRD (x forward, y right, z down), origin at the hull centre. SI units; degrees only
+# in keys that end in _deg.
+
+format_version: 1
+name: auv_white
+robot_name: auv            # name of the robot in the scenario and prefix of the ROS frame ids
+base_link: base_link
+
+shell:                     # inputs of generate_vehicle.py, relative to the repository root
+  mesh: {value: archive/simulation/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/data/robot_white/mesh/robot_white_shell.obj, source: drawn_shell}
+  texture: {value: archive/simulation/mbari_vehicles_sim/stonefish_ws/src/MOLA_AUV/mola_auv_sim/data/robot_white/texture/robot_white_albedo.png, source: drawn_shell}
+
+# ------------------------------------------------------------------ mass and buoyancy
+hydrostatics:
+  water_density_kg_m3: {value: 1025.0, source: assumption, reason: standard sea water}
+  displaced_volume_m3: {value: 0.0172, source: drawn_shell, reason: "union of the closed shell parts (17.15 L) plus the lamp arms. The fairing is treated as flooded, so the mass includes the water inside it"}
+  net_buoyancy_n: {value: 1.5, source: assumption, reason: "small positive trim, so that a vehicle without power comes back up. The mass follows from volume, density and this value"}
+  center_of_buoyancy_m: {value: [-0.012, 0.0, 0.001], source: drawn_shell, reason: centroid of the closed shell parts}
+  center_of_gravity_m: {value: [-0.012, 0.0, 0.021], source: assumption, reason: "2 cm below the centre of buoyancy (batteries low in the hull) and at the same x, so that the vehicle floats level"}
+
+inertia:
+  # The thrusters are point masses at their positions; the rest of the mass is spread evenly over
+  # the closed hull mesh. generate_vehicle.py computes the tensor about the centre of gravity.
+  thruster_mass_kg: {value: 0.35, source: assumption, reason: small brushless thruster with its duct}
+  added_rotational_kg_m2: {value: [0.10, 0.20, 0.20], source: assumption, reason: "added inertia of ducts, rails and hull. Stonefish has no input for it, so it is part of the body inertia"}
+
+added_mass:
+  mass_kg: {value: 10.0, source: library_limit, reason: "Stonefish accepts one added mass for all axes; the middle value of the estimate below is used"}
+  estimate_per_axis_kg: {value: [4.5, 10.0, 16.0], source: assumption, reason: "surge, sway, heave from ellipsoid and ring formulas. For information, not used"}
+  cylinder_height_m: {value: 0.05, source: library_limit, reason: "helper cylinder inside the hull that carries the added mass. Its radius is computed"}
+
+# ------------------------------------------------------------------ drag
+drag:
+  # Stonefish has one force that grows with v^3 (attribute quadratic_drag) and one that grows with
+  # v (viscous_drag). Both are set so that value and slope of the total force equal
+  # 0.5 * rho * CdA * v^2 at the reference speed. At half and at twice that speed the force is 25 %
+  # too high.
+  cd_area_m2: {value: [0.083, 0.137, 0.175], source: assumption, reason: "surge, sway, heave: sum of the build-up below"}
+  reference_speed_m_s: {value: [0.4, 0.3, 0.3], source: assumption, reason: typical inspection speeds}
+  # Ducts and lamps carry their own share, so that roll, pitch and yaw are damped by the parts that
+  # move through the water. The hull gets what is left of cd_area_m2.
+  duct_cd: {value: 0.75, source: assumption, reason: "duct with motor and propeller, on its projected area. Textbook range for short cylinders 0.6 to 1.2; the rear ducts run in the wake of the front ones"}
+  lamp_cd: {value: 1.2, source: assumption, reason: "lamp housing (0.9) plus half of its boom, on the projected area of the housing"}
+  # Component build-up: areas [m^2] seen along x, y, z from the drawn dimensions, textbook Cd.
+  build_up:
+    source: assumption
+    reason: dimensions of the drawing and textbook coefficients
+    value:
+      - {part: hull with nose and tail, area_m2: [0.0317, 0.0846, 0.1172], cd: [0.25, 0.78, 0.85], note: "slender body along x, rounded body across"}
+      - {part: 4 horizontal ducts at 45 deg, area_m2: [0.0409, 0.0409, 0.0264], cd: [0.75, 0.75, 0.75], note: short cylinder}
+      - {part: 4 vertical ducts, area_m2: [0.0264, 0.0264, 0.0314], cd: [0.75, 0.75, 0.75], note: short cylinder}
+      - {part: 2 lamp housings, area_m2: [0.0136, 0.0135, 0.0143], cd: [0.9, 0.9, 0.9], note: short cylinder}
+      - {part: 2 lamp booms, area_m2: [0.0085, 0.0040, 0.0105], cd: [1.1, 1.1, 1.1], note: circular cylinder at Reynolds number 5e3}
+      - {part: "rails, handle, sonar, DVL, tether connector", area_m2: [0.0030, 0.0045, 0.0085], cd: [1.0, 1.0, 1.0], note: mostly behind the parts above}
+
+# ------------------------------------------------------------------ thrusters
+thrusters:
+  duct_outer_diameter_m: {value: 0.100, source: drawn_shell}
+  duct_inner_diameter_m: {value: 0.084, source: drawn_shell}
+  duct_length_m: {value: 0.066, source: drawn_shell}
+  propeller_diameter_m: {value: 0.077, source: drawn_shell}
+  max_speed_rpm: {value: 3500.0, source: assumption, reason: value of the previous robot model}
+  time_constant_s: {value: 0.2, source: assumption, reason: first-order response of the rotor speed}
+  static_thrust_forward_n: {value: 11.5, source: assumption, reason: "previous robot model, full command at zero speed. The thrust coefficient follows from it"}
+  reverse_to_forward_ratio: {value: 0.78, source: assumption, reason: "thrusts published for the Blue Robotics T200 at 16 V, 4.1 and 5.25 kgf"}
+  torque_coefficient: {value: 0.015, source: assumption, reason: value of the previous robot model}
+  watchdog_timeout_s: {value: 0.5, source: assumption, reason: "the simulated thruster stops when no new command arrives within this time"}
+  # A positive command always pushes along `direction`. The vertical thrusters push DOWN, because
+  # heave is positive downwards in FRD. A propeller keeps its handedness when it is turned around,
+  # so the drawn handedness is valid although the shell draws the vertical thrusters pointing up.
+  units:
+    - name: T1
+      label: h_front_left
+      position_m: {value: [0.194, -0.192, 0.004], source: drawn_shell}
+      direction: {value: [0.70710678, 0.70710678, 0.0], source: drawn_shell}
+      handedness: {value: right, source: drawn_shell}
+    - name: T2
+      label: h_front_right
+      position_m: {value: [0.194, 0.192, 0.004], source: drawn_shell}
+      direction: {value: [0.70710678, -0.70710678, 0.0], source: drawn_shell}
+      handedness: {value: left, source: drawn_shell}
+    - name: T3
+      label: h_rear_left
+      position_m: {value: [-0.194, -0.192, 0.004], source: drawn_shell}
+      direction: {value: [0.70710678, -0.70710678, 0.0], source: drawn_shell}
+      handedness: {value: left, source: drawn_shell}
+    - name: T4
+      label: h_rear_right
+      position_m: {value: [-0.194, 0.192, 0.004], source: drawn_shell}
+      direction: {value: [0.70710678, 0.70710678, 0.0], source: drawn_shell}
+      handedness: {value: right, source: drawn_shell}
+    - name: T5
+      label: v_front_left
+      position_m: {value: [0.058, -0.180, 0.004], source: drawn_shell}
+      direction: {value: [0.0, 0.0, 1.0], source: assumption, reason: "vertical axis as drawn, positive direction chosen down"}
+      handedness: {value: left, source: drawn_shell}
+    - name: T6
+      label: v_front_right
+      position_m: {value: [0.058, 0.180, 0.004], source: drawn_shell}
+      direction: {value: [0.0, 0.0, 1.0], source: assumption, reason: "vertical axis as drawn, positive direction chosen down"}
+      handedness: {value: right, source: drawn_shell}
+    - name: T7
+      label: v_rear_left
+      position_m: {value: [-0.058, -0.180, 0.004], source: drawn_shell}
+      direction: {value: [0.0, 0.0, 1.0], source: assumption, reason: "vertical axis as drawn, positive direction chosen down"}
+      handedness: {value: right, source: drawn_shell}
+    - name: T8
+      label: v_rear_right
+      position_m: {value: [-0.058, 0.180, 0.004], source: drawn_shell}
+      direction: {value: [0.0, 0.0, 1.0], source: assumption, reason: "vertical axis as drawn, positive direction chosen down"}
+      handedness: {value: left, source: drawn_shell}
+
+# ------------------------------------------------------------------ lamps
+lamps:
+  radius_m: {value: 0.03, source: assumption, reason: emitting disc of a small subsea lamp}
+  cone_deg: {value: 70.0, source: assumption, reason: "full cone angle, covers the picture at 1 to 1.5 m"}
+  luminous_flux_lm: {value: 3000.0, source: assumption, reason: "per lamp, about two small commercial subsea lamps"}
+  color_temperature_k: {value: 5600.0, source: assumption, reason: neutral white LED}
+  # The automatic exposure of the camera in the running simulator stops at EV100 = 11 (tonemap.frag
+  # of the library). A real low-light camera goes several stops further, so with real lamps the
+  # live picture would be almost black. The lamps of the robot in the scenarios are therefore
+  # stronger by this factor. The rig files and the paired capture tool use the real flux, because
+  # the tool sets its own exposure.
+  live_flux_factor: {value: 12.0, source: library_limit, reason: "gives the live picture a normal brightness 1 m above the pipe"}
+  aim_distance_m: {value: 1.3, source: assumption, reason: "both lamps point at the spot on the camera axis this far ahead of the lens"}
+  default_mount: boom
+  mounts:
+    # The booms are a PROPOSAL, not a feature of the real robot. Tests in this project showed that
+    # lamps 7 cm from the lens drown the picture in backscatter.
+    boom:
+      left_m: {value: [0.235, -0.36, -0.04], source: assumption, reason: proposed side boom}
+      right_m: {value: [0.235, 0.36, -0.04], source: assumption, reason: proposed side boom}
+    # As drawn on the shell, for comparison only.
+    nose:
+      left_m: {value: [0.262, -0.068, 0.0], source: drawn_shell}
+      right_m: {value: [0.262, 0.068, 0.0], source: drawn_shell}
+  housing_radius_m: {value: 0.036, source: assumption, reason: housing around the emitting disc}
+  housing_length_m: {value: 0.082, source: assumption, reason: typical length of a small subsea lamp}
+  boom_radius_m: {value: 0.008, source: assumption, reason: 16 mm tube}
+
+# ------------------------------------------------------------------ sensors
+# Rates and on/off switches are in simulation/environment/sensors/*.yaml.
+sensors:
+  camera:
+    position_m: {value: [0.300, 0.0, 0.0], source: assumption, reason: "1 cm in front of the drawn camera glass, so that the shell never shows in the picture"}
+    tilt_down_deg: {value: 35.0, source: assumption, reason: "keeps the pipe in the picture from about 1 m above it"}
+    width_px: {value: 1200, source: assumption, reason: resolution of the previous datasets}
+    height_px: {value: 800, source: assumption, reason: resolution of the previous datasets}
+    horizontal_fov_deg: {value: 90.0, source: assumption, reason: wide-angle lens behind a dome port}
+    range_m: {value: [0.05, 200.0], source: assumption, reason: near and far limit of the rendering}
+    depth_range_m: {value: [0.1, 20.0], source: assumption, reason: limits of the ground-truth depth image}
+  imu:
+    position_m: {value: [0.0, 0.0, 0.0], source: assumption, reason: at the hull centre}
+    angle_noise_deg: {value: [0.1, 0.1, 0.5], source: assumption, reason: "roll, pitch, yaw of a small MEMS unit"}
+    angular_velocity_noise_deg_s: {value: [0.05, 0.05, 0.05], source: assumption, reason: small MEMS unit}
+    yaw_drift_deg_s: {value: 0.001, source: assumption, reason: small MEMS unit}
+    linear_acceleration_noise_m_s2: {value: [0.02, 0.02, 0.02], source: assumption, reason: small MEMS unit}
+    angular_velocity_range_deg_s: {value: [500.0, 500.0, 500.0], source: assumption, reason: small MEMS unit}
+    linear_acceleration_range_m_s2: {value: [40.0, 40.0, 40.0], source: assumption, reason: small MEMS unit}
+  pressure:
+    position_m: {value: [-0.20, 0.0, 0.0], source: assumption, reason: near the rear bulkhead}
+    noise_pa: {value: 20.0, source: assumption, reason: 2 mm of water}
+    range_pa: {value: 1000000.0, source: assumption, reason: 100 m of water}
+  dvl:
+    position_m: {value: [-0.10, 0.0, 0.095], source: assumption, reason: "under the hull with a free view down. The shell draws no DVL"}
+    beam_angle_deg: {value: 22.5, source: assumption, reason: four beams of a small DVL}
+    velocity_noise_m_s: {value: 0.0015, source: assumption, reason: value of the previous robot model}
+    altitude_noise_m: {value: 0.01, source: assumption, reason: 1 cm}
+    velocity_range_m_s: {value: [9.0, 9.0, 9.0], source: assumption, reason: value of the previous robot model}
+    altitude_range_m: {value: [0.05, 50.0], source: assumption, reason: small DVL}
+  fls:
+    position_m: {value: [0.24, 0.0, 0.11], source: assumption, reason: "under the nose. The shell draws no sonar"}
+    tilt_down_deg: {value: 14.0, source: assumption, reason: value of the previous robot model}
+    beams: {value: 512, source: assumption, reason: value of the previous robot model}
+    bins: {value: 500, source: assumption, reason: value of the previous robot model}
+    horizontal_fov_deg: {value: 130.0, source: assumption, reason: value of the previous robot model}
+    vertical_fov_deg: {value: 20.0, source: assumption, reason: value of the previous robot model}
+    range_m: {value: [0.5, 20.0], source: assumption, reason: value of the previous robot model}
+    gain: {value: 1.1, source: assumption, reason: value of the previous robot model}
+    noise_multiplicative: {value: 0.03, source: assumption, reason: value of the previous robot model}
+    noise_additive: {value: 0.05, source: assumption, reason: value of the previous robot model}
+  odometry:                # exact ground truth, for evaluation tools only
+    position_m: {value: [0.0, 0.0, 0.0], source: assumption, reason: body frame}

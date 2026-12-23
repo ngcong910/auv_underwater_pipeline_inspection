@@ -1,0 +1,21 @@
+name: very_low_ambient
+description: >-
+  Sun below the horizon, lamps only. The camera gain is limited.
+
+sun:                     # direction towards the sun, azimuth 0 = north, 90 = east
+  azimuth_deg: 35.0
+  elevation_deg: -3.0
+lamps:
+  mount: boom            # lamp mount of vehicle.yaml: boom (proposed) or nose (as drawn)
+  cone_deg: 70.0         # full cone angle
+  scale:                 # factor on the luminous flux in vehicle.yaml, per lamp
+    left: 1.0
+    right: 1.0
+
+# Exposure of the paired capture tool (the running simulator always uses its own automatic exposure).
+# E = 1 / (1.2 * 2^EV100). capped = automatic, but never above exposure_value: a camera whose gain
+# and shutter time are limited. One metre above the pipe the automatic
+# value would be 0.006 to 0.010, so the picture is about two stops too dark.
+exposure_mode: capped
+exposure_value: 0.002
+exposure_ev: 0.0         # extra exposure in stops, applied in every mode

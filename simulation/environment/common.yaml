@@ -1,0 +1,33 @@
+# Settings that every composed scenario shares.
+
+ned_origin:              # only used by GPS sensors, any place at sea will do
+  latitude_deg: 41.7777
+  longitude_deg: 3.0333
+
+waves_height_m: 0.0      # flat surface: waves are not modelled below it anyway
+
+# Physics solver. The values of erp and erp2 are the defaults of Stonefish 1.6 at 100 steps/s; they
+# are written down so that a different default in another version does not change the results.
+solver:
+  erp: 0.1               # joints
+  stop_erp: 0.2          # joint limits
+  erp2: 0.1              # contacts
+  global_damping: 0.0    # no artificial damping
+  global_friction: 0.0
+  sleeping_thresholds: {linear: 0.0, angular: 0.0}   # bodies never fall asleep
+  fluid_dynamics_prescaler: 1                        # water forces in every physics step
+
+# Contact materials: density [kg/m^3] and restitution. The mass of the vehicle does not depend on
+# them. All values are textbook numbers or estimates, none was measured.
+materials:
+  Neutral: {density: 1000, restitution: 0.3}         # vehicle
+  Steel: {density: 7850, restitution: 0.4}           # pipeline with coating
+  Sand: {density: 1900, restitution: 0.05}
+  Rock: {density: 2600, restitution: 0.2}
+  Plant: {density: 1050, restitution: 0.05}
+friction:                # [material, material, static, dynamic]
+  - [Neutral, Steel, 0.30, 0.20]
+  - [Neutral, Sand, 0.55, 0.45]
+  - [Neutral, Rock, 0.50, 0.40]
+  - [Neutral, Plant, 0.30, 0.25]
+  - [Neutral, Neutral, 0.30, 0.20]

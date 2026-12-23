@@ -1,0 +1,6 @@
+name: steady_along
+description: Constant current of 0.2 m/s along the pipeline (from its start towards its end).
+
+model: constant
+relative_to: pipeline    # x along the pipeline at its start, y to its right, z down
+velocity_m_s: [0.20, 0.0, 0.0]

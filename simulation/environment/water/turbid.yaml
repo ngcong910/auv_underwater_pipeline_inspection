@@ -1,0 +1,14 @@
+name: turbid
+description: >-
+  Turbid coastal water, backscatter of the lamps is clearly visible.
+
+jerlov: 0.42             # water type of the simulator (0 clear .. 1 turbid), not a Jerlov class
+particles: true          # suspended specks around the camera
+density_kg_m3: 1025.0
+temperature_c: 20.0      # assumption, only used by thermal cameras
+
+# Computed from the optical table of the simulator (stonefish/Library/shaders/jerlov.dat) with
+# auvsim.environment.attenuation() and checked by a unit test: absorption + scattering for red,
+# green and blue, and the distance at which contrast falls to 2 % in green (3.912 / c_green).
+attenuation_rgb_per_m: [1.07, 0.927, 1.29]
+visibility_2pct_m: 4.22

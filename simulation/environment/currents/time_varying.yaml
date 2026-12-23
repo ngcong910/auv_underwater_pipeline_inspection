@@ -1,0 +1,13 @@
+name: time_varying
+description: Weak mean current plus two slow waves, up to about 0.28 m/s.
+
+# v(t) = velocity_m_s + sum of amplitude * sin(2*pi*t/period + phase); the phases come from the
+# seed, so the same profile always gives the same current. The simulator starts with the value at
+# t = 0; the ROS environment node (auv_bringup) sends the following values while it runs.
+model: sum_of_sines
+relative_to: pipeline    # x along the pipeline at its start, y to its right, z down
+velocity_m_s: [0.10, 0.05, 0.0]
+seed: 7
+waves:
+  - {period_s: 47.0, amplitude_m_s: [0.08, 0.06, 0.01]}
+  - {period_s: 13.0, amplitude_m_s: [0.05, 0.05, 0.02]}

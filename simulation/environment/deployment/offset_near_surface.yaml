@@ -1,0 +1,13 @@
+name: offset_near_surface
+description: >-
+  Default start: near the surface, 8 m to the right of the pipeline and 5 m before its start,
+  tilted and looking away. The pipeline is usually not in view.
+
+# Position relative to the start of the pipeline, seen in its direction. heading_offset_deg = 0
+# means that the vehicle looks along the pipeline.
+along_m: -5.0
+right_m: 8.0
+depth: {below_surface_m: 1.5}
+roll_deg: 10.0
+pitch_deg: -8.0
+heading_offset_deg: 60.0

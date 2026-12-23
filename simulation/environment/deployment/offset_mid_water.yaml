@@ -1,0 +1,11 @@
+name: offset_mid_water
+description: Half of the water depth, 6 m to the left of the pipeline, tilted, looking back.
+
+# Position relative to the start of the pipeline, seen in its direction. heading_offset_deg = 0
+# means that the vehicle looks along the pipeline.
+along_m: 3.0
+right_m: -6.0
+depth: {water_depth_fraction: 0.5}
+roll_deg: -12.0
+pitch_deg: 6.0
+heading_offset_deg: -110.0

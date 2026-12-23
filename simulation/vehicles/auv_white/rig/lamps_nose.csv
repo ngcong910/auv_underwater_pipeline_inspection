@@ -1,0 +1,3 @@
+name,x,y,z,roll,pitch,yaw,radius_m,cone_deg,lumens,color_temperature_k
+lamp_left,0.262,-0.068,0,0,0.97718358,0.061577817,0.03,70,3000,5600
+lamp_right,0.262,0.068,0,0,0.97718358,-0.061577817,0.03,70,3000,5600

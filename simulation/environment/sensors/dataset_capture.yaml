@@ -1,0 +1,16 @@
+name: dataset_capture
+description: >-
+  Colour, segmentation and depth pictures from the same mount.
+
+# The simulator draws only one camera or sonar picture per window frame: the sum of these rates
+# must stay well below the frame rate of the window. Resolution and mounts are in vehicle.yaml.
+imu:          {enabled: true, rate_hz: 100}
+pressure:     {enabled: true, rate_hz: 20}
+dvl:          {enabled: true, rate_hz: 10}   # also publishes the altitude
+odometry:     {enabled: true, rate_hz: 50}   # exact ground truth, for evaluation only
+camera:       {enabled: true, rate_hz: 5}
+segmentation: {enabled: true, rate_hz: 5}    # ground truth
+depth:        {enabled: true, rate_hz: 5}    # ground truth
+fls:          {enabled: false}               # forward-looking sonar
+lamps:        {enabled: true}
+world_meshes: full

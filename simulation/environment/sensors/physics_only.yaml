@@ -1,0 +1,17 @@
+name: physics_only
+description: >-
+  No camera, sonar or lamp. Required by the console simulator without graphics, which stops as soon
+  as a scenario contains one of them.
+
+imu:          {enabled: true, rate_hz: 100}
+pressure:     {enabled: true, rate_hz: 20}
+dvl:          {enabled: true, rate_hz: 10}   # also publishes the altitude
+odometry:     {enabled: true, rate_hz: 50}   # exact ground truth, for evaluation only
+camera:       {enabled: false}
+segmentation: {enabled: false}               # ground truth
+depth:        {enabled: false}               # ground truth
+fls:          {enabled: false}               # forward-looking sonar
+lamps:        {enabled: false}
+# collision = the world is reduced to its collision shapes: no display meshes, no weld beads, defects
+# or plants. Loads much faster, but looks crude when it is opened in the window all the same.
+world_meshes: collision

@@ -1,0 +1,6 @@
+name: cross_flow
+description: Constant current of 0.2 m/s across the pipeline, from left to right.
+
+model: constant
+relative_to: pipeline    # x along the pipeline at its start, y to its right, z down
+velocity_m_s: [0.0, 0.20, 0.0]
