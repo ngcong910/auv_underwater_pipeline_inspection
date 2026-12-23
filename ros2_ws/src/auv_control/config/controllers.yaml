@@ -1,0 +1,77 @@
+# Settings of control_node and keyboard_teleop (ROS 2 parameter file).
+#
+# Vectors are ordered: surge, sway, heave, roll, pitch, yaw (body FRD: x forward, y right, z down).
+# Nothing here was measured on the real robot.  Values marked "assumption" are engineering
+# estimates for the simulated vehicle in simulation/vehicles/auv_white/vehicle.yaml.
+# Restart the node after a change.
+
+control_node:
+  ros__parameters:
+    control_rate_hz: 50.0         # rate of /auv/thrusters/setpoints
+    status_rate_hz: 2.0           # rate of /auv/safety/status
+    base_frame: auv/base_link     # frame id of /auv/control/wrench
+    thrusters_file: ''            # empty = thrusters.yaml of this package (generated, do not edit)
+
+    # Open-loop part, active in MANUAL and AUTO:  wrench = open_loop_gain * wanted velocity.
+    # [N per m/s] for the first three axes, [N m per rad/s] for the last three.  This is a plain
+    # feed-forward without any feedback: attitude, depth and heading drift.  The values were chosen
+    # in the simulator (open loop, still water) so that a command of 0.30 gives about 0.30:
+    #   command 0.30 -> surge 0.30, sway 0.31, down 0.31, up 0.35 m/s, yaw 0.30 rad/s
+    #   command 0.50 -> surge 0.42, sway 0.40, down 0.41 m/s, yaw 0.48 rad/s
+    #   command 1.00 -> surge 0.60 m/s, yaw 0.82 rad/s; full thrust reaches about 0.72 m/s
+    # With 0.0 on an axis only the controllers below act on it.
+    open_loop_gain: [21.0, 31.0, 40.0, 0.0, 0.0, 1.6]
+
+    # Limits.
+    max_velocity: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]     # accepted command [m/s, rad/s]
+    max_wrench: [32.0, 24.0, 38.0, 6.4, 2.0, 9.8]    # [N, N m], the largest pure force or moment
+    max_force_rate: 60.0          # change of the force of one thruster [N/s]
+
+    # Watchdogs.  An older message gives zero thrust.
+    command_timeout_s: 0.5        # manual, automatic and test command
+    mode_timeout_s: 2.0           # /auv/control/mode has to be repeated; 0.0 = no limit
+
+    # Feedback for the controllers below.  "sensors" = raw IMU, pressure, DVL and altimeter values,
+    # "navigation" = /auv/navigation/odometry (exists only after the estimator is written).
+    # Never the ground truth of the simulator.
+    feedback_source: sensors
+    feedback_timeout_s:           # an older value is given to the controllers as NaN
+      imu: 0.1
+      pressure: 0.3
+      dvl: 0.5
+      altitude: 0.5
+      navigation: 0.3
+    water_density: 1025.0         # depth = gauge pressure / (water_density * gravity)
+    gravity: 9.81
+
+    # Controllers written by the student, all switched off.  Every field of the parameter
+    # dataclass in auv_control/<name>.py can be set here; a new field needs no other change.
+    # Gains of 0.0 are placeholders, not tuned values.
+    attitude_controller:          # output: moments [N m], errors [rad]
+      enabled: false
+      roll: {kp: 0.0, ki: 0.0, kd: 0.0, output_limit: 0.0, integral_limit: 0.0, derivative_time_constant: 0.0}
+      pitch: {kp: 0.0, ki: 0.0, kd: 0.0, output_limit: 0.0, integral_limit: 0.0, derivative_time_constant: 0.0}
+      yaw: {kp: 0.0, ki: 0.0, kd: 0.0, output_limit: 0.0, integral_limit: 0.0, derivative_time_constant: 0.0}
+    depth_controller:             # output: vertical force [N], error [m]
+      enabled: false
+      depth: {kp: 0.0, ki: 0.0, kd: 0.0, output_limit: 0.0, integral_limit: 0.0, derivative_time_constant: 0.0}
+    velocity_controller:          # output: forces [N], errors [m/s]
+      enabled: false
+      surge: {kp: 0.0, ki: 0.0, kd: 0.0, output_limit: 0.0, integral_limit: 0.0, derivative_time_constant: 0.0}
+      sway: {kp: 0.0, ki: 0.0, kd: 0.0, output_limit: 0.0, integral_limit: 0.0, derivative_time_constant: 0.0}
+      heave: {kp: 0.0, ki: 0.0, kd: 0.0, output_limit: 0.0, integral_limit: 0.0, derivative_time_constant: 0.0}
+
+# Used only when the node gets this file; the same values are built in:
+#   ros2 run auv_control keyboard_teleop --ros-args --params-file <this file>
+keyboard_teleop:
+  ros__parameters:
+    speed_levels: [0.10, 0.30, 0.50, 0.75, 1.00]     # chosen with + and - [m/s]
+    start_level: 1                # first level, counted from 0
+    yaw_rate_per_speed: 1.0       # yaw rate at a level of 1 m/s [rad/s]
+    key_timeout_s: 0.6            # a motion key acts for this time; longer than the delay before a
+                                  # held key starts to repeat (0.5 s on a standard Ubuntu desktop)
+    command_rate_hz: 20.0         # rate of /auv/control/manual_command
+    mode_rate_hz: 5.0             # rate of /auv/control/mode, the sign of life of the operator
+    escape_delay_s: 0.05          # waiting time that separates Esc from an arrow key
+    base_frame: auv/base_link
+    observer_views: [follow, side, top, free]        # names sent by V on /auv/ui/observer_view

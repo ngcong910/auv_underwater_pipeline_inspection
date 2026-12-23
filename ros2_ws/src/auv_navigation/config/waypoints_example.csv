@@ -1,0 +1,9 @@
+# Example of a route file.  The points are invented to show the format, they do not fit any scenario.
+# x, y, z: position in the world frame NED [m] (north, east, depth)
+# Optional columns, an empty cell means "default": heading_deg (0 = north, 90 = east),
+# speed_mps [m/s], radius_m (waypoint reached) [m], hold_s (time to stay) [s]
+x,y,z,heading_deg,speed_mps,radius_m,hold_s
+0.0,0.0,3.0,0,0.2,,5
+10.0,0.0,3.0,0,,,
+10.0,5.0,4.5,90,,1.0,
+0.0,5.0,4.5,180,0.3,,2.5

@@ -1,0 +1,30 @@
+# Sensors of the simulated vehicle.
+#
+# Mounts, noise, ranges and camera resolution are in simulation/vehicles/auv_white/vehicle.yaml.
+# Rates and on/off switches are in the sensor profiles simulation/environment/sensors/*.yaml:
+#   development_preview   IMU, pressure, DVL, altimeter and colour camera (default)
+#   full                  everything, with sonar, segmentation and depth images; slow
+#   dataset_capture       colour, segmentation and depth images
+#   physics_only          no camera, sonar and lamp; used automatically with headless:=true
+
+# Profile, same as the launch argument sensors:=NAME.  '' = the default of the scenario.
+profile: ''
+
+# Changes of the profile, for example
+#   overrides: {camera.rate_hz: 15}                     camera at 15 Hz
+#   overrides: {fls: {enabled: true, rate_hz: 5}}       forward-looking sonar on
+# The sum of all camera and sonar rates must stay well below the frame rate of the window.
+overrides: {}
+
+# What `ros2 run auv_bringup topic_check` expects.  required = the simulator cannot be used
+# without it; the other topics exist only when the profile contains the sensor.
+topics:
+  /auv/sensors/imu: {type: sensor_msgs/msg/Imu, rate_hz: 100, required: true}
+  /auv/sensors/pressure: {type: sensor_msgs/msg/FluidPressure, rate_hz: 20, required: true}
+  /auv/sensors/dvl: {type: stonefish_ros2/msg/DVL, rate_hz: 10, required: true}
+  /auv/sensors/altitude: {type: sensor_msgs/msg/Range, rate_hz: 10, required: true}
+  /auv/thrusters/state: {type: stonefish_ros2/msg/ThrusterState, rate_hz: 100, required: true}
+  /auv/ground_truth/odometry: {type: nav_msgs/msg/Odometry, rate_hz: 50, required: true}
+  /auv/sensors/camera/image_raw: {type: sensor_msgs/msg/Image, rate_hz: 10, required: false}
+  /auv/sensors/camera/camera_info: {type: sensor_msgs/msg/CameraInfo, rate_hz: 10, required: false}
+  /auv/sensors/fls/image: {type: sensor_msgs/msg/Image, rate_hz: 5, required: false}

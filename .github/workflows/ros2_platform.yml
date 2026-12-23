@@ -40,7 +40,9 @@ jobs:
             libglm-dev libsdl2-dev libfreetype-dev libgl-dev libpcl-dev \
             ros-lyrical-pcl-conversions ros-lyrical-image-transport ros-lyrical-tf2-ros \
             ros-lyrical-visualization-msgs ros-lyrical-nav-msgs ros-lyrical-std-srvs \
-            python3-colcon-common-extensions python3-numpy python3-yaml python3-pil \
+            ros-lyrical-diagnostic-msgs ros-lyrical-vision-msgs ros-lyrical-geometry-msgs \
+            python3-colcon-common-extensions python3-numpy python3-yaml python3-pil python3-opencv \
+            ros-lyrical-ament-flake8 ros-lyrical-ament-pep257 \
             xvfb libgl1-mesa-dri mesa-utils >> $LOGS/01_apt.log 2>&1
           . /etc/os-release
           { echo "$PRETTY_NAME"; gcc --version | head -1; python3 --version; echo "$(nproc) CPUs"; } | tee $LOGS/00_env.txt
@@ -75,6 +77,80 @@ jobs:
             '-DCMAKE_CXX_FLAGS=-include algorithm' -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee $LOGS/03_colcon.log | tail -n 25
           source install/setup.bash
           ros2 pkg executables stonefish_ros2 | tee $LOGS/04_executables.txt
+
+      - name: Python unit tests
+        if: ${{ !cancelled() }}
+        run: |
+          fail=0
+          (cd simulation/scripts && python3 -m unittest discover -s tests -t . ) > $LOGS/05_unit_simulation.log 2>&1 || fail=1
+          tail -n 4 $LOGS/05_unit_simulation.log
+          source /opt/ros/lyrical/setup.bash; source ros2_ws/install/setup.bash
+          for pkg in auv_control auv_navigation auv_perception auv_bringup; do
+            (cd ros2_ws/src/$pkg && python3 -m unittest discover -s test) > $LOGS/06_unit_$pkg.log 2>&1 || fail=1
+            echo "$pkg: $(tail -n 1 $LOGS/06_unit_$pkg.log)"
+          done
+          exit $fail
+
+      - name: Generate the development pipeline and check the committed scenario
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          time python3 simulation/scripts/generate_pipeline.py --preset development --stats 2>&1 | tee $LOGS/07_generate.log | tail -n 20
+          python3 simulation/scripts/generate_vehicle.py --check 2>&1 | tee $LOGS/08_vehicle_check.log | tail -n 5
+          python3 simulation/scripts/compose_scenario.py --scenario development --check 2>&1 | tee $LOGS/09_compose_check.log | tail -n 5
+          (cd simulation/scripts && python3 -m unittest tests.test_pipeline_output) 2>&1 | tee $LOGS/09_unit_generated.log | tail -n 4
+
+      - name: Build auv_sim_tool
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          cmake -S simulation/scripts/sim_tool -B simulation/scripts/sim_tool/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache > $LOGS/10_sim_tool.log 2>&1
+          cmake --build simulation/scripts/sim_tool/build -j "$(nproc)" 2>&1 | tee -a $LOGS/10_sim_tool.log | tail -n 4
+          python3 simulation/scripts/sim_tool/selftest.py --tool simulation/scripts/sim_tool/build/auv_sim_tool \
+            --no-graphics 2>&1 | tee $LOGS/10_selftest.log | grep -E '^(PASS|FAIL)|passed|failed'
+
+      - name: Acceptance without graphics (thrusters, axes, watchdog, emergency stop, current)
+        if: ${{ !cancelled() }}
+        run: |
+          source /opt/ros/lyrical/setup.bash; source ros2_ws/install/setup.bash
+          export AUV_PROJECT_ROOT="$PWD" LD_LIBRARY_PATH="$PWD/$SF/install/lib:${LD_LIBRARY_PATH:-}"
+          timeout 900 python3 ros2_ws/acceptance/acceptance_headless.py --out $LOGS/acceptance.json \
+            --logs $LOGS/acceptance --thrusters ros2_ws/src/auv_control/config/thrusters.yaml 2>&1 | tee $LOGS/11_acceptance.log | cut -c1-400
+          exit ${PIPESTATUS[0]}
+
+      - name: Launch file and connection tools (manual mode, no graphics)
+        if: ${{ !cancelled() }}
+        run: |
+          source /opt/ros/lyrical/setup.bash; source ros2_ws/install/setup.bash
+          export AUV_PROJECT_ROOT="$PWD" LD_LIBRARY_PATH="$PWD/$SF/install/lib:${LD_LIBRARY_PATH:-}"
+          setsid ros2 launch auv_bringup manual.launch.py headless:=true deployment:=offset_mid_water \
+            > $LOGS/13_manual_launch.log 2>&1 &
+          sim=$!
+          set +e; sleep 15; fail=0
+          timeout 120 ros2 run auv_bringup topic_check 2>&1 | tee $LOGS/14_topic_check.log | tail -n 20
+          [ ${PIPESTATUS[0]} = 0 ] || fail=1
+          (cd $LOGS && timeout 240 ros2 run auv_control thruster_test axes) 2>&1 | tee $LOGS/15_thruster_axes.log | tail -n 20
+          [ ${PIPESTATUS[0]} = 0 ] || fail=1
+          kill -INT -- -$sim; sleep 5; kill -KILL -- -$sim 2>/dev/null || true
+          exit $fail
+
+      - name: Camera check with software rendering
+        if: ${{ !cancelled() }}
+        run: |
+          source /opt/ros/lyrical/setup.bash; source ros2_ws/install/setup.bash
+          export AUV_PROJECT_ROOT="$PWD" LD_LIBRARY_PATH="$PWD/$SF/install/lib:${LD_LIBRARY_PATH:-}"
+          export LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 SDL_VIDEODRIVER=x11
+          timeout 400 xvfb-run -a -s "-screen 0 1280x720x24" python3 ros2_ws/acceptance/acceptance_camera.py \
+            --out $LOGS/camera.json --png $LOGS/camera.png --log $LOGS/12_simulator_gl.log 2>&1 | tail -n 25
+          exit ${PIPESTATUS[0]}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-logs
+          path: /tmp/logs
+          retention-days: 14
 
       - name: Publish logs of scratch branches
         if: ${{ always() && startsWith(github.ref_name, 'ci-') }}

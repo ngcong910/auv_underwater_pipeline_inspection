@@ -1,0 +1,67 @@
+# Parameters of perception_node and dataset_recorder.
+#
+# Every name belongs to a field of a dataclass (see auv_perception/configuration.py); the
+# docstring next to the field explains it.  Units: m, s, px; degrees only in names ending in _deg.
+# The values are read once at start-up: change them here and start the node again.
+#
+# ASSUMPTION = not measured on the real robot, a value chosen for the simulation.
+/**:
+  ros__parameters:
+    # ---------------------------------------------------------------------------- perception_node
+    mask_source: classical          # who finds the pipeline: classical, model or none
+    max_rate_hz: 0.0                # images processed per second, 0.0 = every image
+    status_rate_hz: 1.0
+
+    camera:                         # used by both nodes
+      reliability: reliable         # best_effort for most drivers of real cameras
+      timeout_s: 1.0                # the camera counts as silent after this time
+
+    preprocessing:
+      output_width: 600             # px, 0 = size of the camera (1200 x 800)
+      output_height: 0              # px, 0 = keep the ratio of width and height
+      undistort: false              # the simulated camera has no lens distortion
+
+    # -------------------------------------------------------------------------------------------
+    # Modules to be written by the student.  enabled: false = the node never calls the module.
+    # -------------------------------------------------------------------------------------------
+    classical_vision:
+      enabled: true
+      min_area: 0.02                # part of the picture, 0 to 1, ASSUMPTION
+
+    inference:                      # trained models, see weights/README.md
+      enabled: true
+      weights_dir: ''               # '' = share/auv_perception/weights of the installed package
+      enhancement_model: ''         # name without ending; '' = the only model for this task
+      pipeline_model: ''
+      defect_model: ''
+      device: cpu                   # for the backend, for example cpu or cuda
+
+    pipeline_geometry:
+      enabled: true
+      pipe_diameter: 0.5            # m, outer diameter in the generated scenes
+      # Camera mount in the body frame (forward, right, down), copy of vehicle.yaml
+      camera_position: [0.300, 0.0, 0.0]  # m, ASSUMPTION
+      camera_tilt_down_deg: 35.0          # below the forward axis, ASSUMPTION
+
+    defect_processing:
+      enabled: true
+      min_score: 0.5                # 0 to 1, ASSUMPTION, not tuned
+
+    # --------------------------------------------------------------------------- dataset_recorder
+    recorder:
+      output_dir: ''                # '' = auv_recordings in the home folder
+      session: ''                   # '' = live_<date>_<time>; an existing session is continued
+      spacing: distance             # continuous recording: distance or time
+      distance_m: 0.25              # travelled way between two samples
+      interval_s: 1.0               # time between two samples
+      save_images: true             # preview of the live camera image, not a dataset image
+      image_format: jpg             # jpg or png
+      jpeg_quality: 90              # 1 to 100
+      pose_timeout_s: 0.5           # no sample without a pose newer than this
+      min_free_space_mb: 1000.0     # recording stops when the disk is nearly full
+      # Names of the profiles in use, only written to the files; the launch file fills them in
+      scenario: ''
+      deployment: ''
+      water: ''
+      lighting: ''
+      current: ''

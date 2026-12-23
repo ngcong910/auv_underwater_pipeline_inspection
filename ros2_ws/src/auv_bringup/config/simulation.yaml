@@ -1,0 +1,31 @@
+# Defaults of the launch arguments of simulator, manual and autonomous.launch.py.
+#
+# Every value can be replaced on the command line, for example
+#   ros2 launch auv_bringup manual.launch.py water:=turbid current:=cross_flow quality:=medium
+# All arguments:   ros2 launch auv_bringup manual.launch.py --show-args
+# All profiles:    python3 simulation/scripts/compose_scenario.py --list
+# After a change of this file: bash ros2_ws/build.sh --packages-select auv_bringup
+
+# World.  '' = the default of the scenario in simulation/scenarios/scenarios.yaml.
+scenario: development     # development (30 m of pipeline) or pipeline_1000m (1 km)
+water: ''                 # clear, coastal_mild, coastal, turbid, very_turbid, extreme
+lighting: ''              # daylight, low_ambient, very_low_ambient, uneven_lamps, harsh_lamp
+current: ''               # calm, steady_along, cross_flow, time_varying
+deployment: ''            # offset_near_surface, offset_mid_water, strong_disturbance, ...
+overrides: ''             # single values, 'deployment.right_m=2.0; water.jerlov=0.4'
+
+# Program.  headless = no window, no camera, no graphics card; for control tests.
+headless: false
+rate: 100                 # physics steps per second; must not be lower than the IMU rate
+
+# Preview graphics, chosen for a card with 4 GB.  They do not change the size of the camera image.
+# The dataset is not made with these settings, see survey.launch.py.  A variable STONEFISH_TEX_...
+# that is already set in the terminal replaces the default written here.
+quality: low              # low, medium or high ("minimal" does not exist in the ROS simulator)
+width: 960                # window [px]
+height: 540
+tex_compress: 1           # 0 = off, 1 = colour textures, 2 = normal maps too
+tex_dedup: true
+tex_lazy: true
+tex_max: 1024             # longest side of a texture [px], 0 = no limit
+prime: auto               # laptop with two graphics chips: auto, true or false

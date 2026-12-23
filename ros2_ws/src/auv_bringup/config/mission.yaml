@@ -1,0 +1,26 @@
+# Settings of one mission.
+
+# autonomous.launch.py
+autonomous:
+  # ROS parameters of navigation_node that change from mission to mission.  They replace the
+  # values of the same name in auv_navigation/config/navigation.yaml, where they are explained.
+  navigation_node:
+    mission.working_altitude: 1.5             # [m] above the bottom, assumption
+    mission.max_depth: 40.0                   # [m], assumption, not the rating of a real hull
+    mission.min_altitude: 0.6                 # [m] above the bottom, assumption
+    mission.time_limit_s: 1800.0              # assumption
+    waypoint_navigation.route_file: ''        # CSV file with a route, '' = none
+
+# Defaults of the launch arguments of survey.launch.py (paired dataset images, no robot control).
+survey:
+  plan: ''                # pose plan of simulation/scripts/plan_survey.py
+  pose_log: ''            # poses recorded by dataset_recorder while driving
+  waypoints: ''           # CSV file with x,y,z,yaw
+  scenario: development   # used when no plan is given
+  samples: 12             # number of poses of the automatic survey; a real dataset needs hundreds
+  seed: 1
+  dataset_dir: ''         # '' = simulation/dataset; better a folder on a large disk
+  limit: ''               # only the first N poses
+  dry_run: false          # true = plan and check only
+  options: ''             # further options of capture_pairs.py
+  prime: auto             # laptop with two graphics chips: auto, true or false

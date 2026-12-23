@@ -1,0 +1,68 @@
+# Parameters of navigation_node.
+#
+# Every name belongs to a field of a dataclass (see auv_navigation/configuration.py); the
+# docstring next to the field explains it.  Units: m, s, rad; degrees only in names ending in _deg.
+# The values are read once at start-up: change them here and start the node again.
+#
+# ASSUMPTION = not measured on the real robot, a value chosen for the simulation.
+/**:
+  ros__parameters:
+    rate_hz: 20.0                   # estimator output, mission logic and guidance
+    status_rate_hz: 2.0             # mission state and status topic
+    mode_timeout_s: 2.0             # older operating mode counts as IDLE; same as control_node
+
+    sensors:
+      water_density: 1025.0         # kg/m^3, ASSUMPTION, equal to the simulated water
+      gravity: 9.81                 # m/s^2, value used by the simulator
+      pressure_max: 1000000.0       # Pa (gauge), ASSUMPTION, a reading at the limit is clipped
+      imu_mount_rpy_deg: [0.0, 0.0, 0.0]  # ASSUMPTION, IMU axes = body axes
+      dvl_mount_rpy_deg: [0.0, 0.0, 0.0]  # ASSUMPTION, DVL axes = body axes
+      imu_timeout_s: 0.1            # nominal rate 100 Hz
+      pressure_timeout_s: 0.3       # nominal rate 20 Hz
+      dvl_timeout_s: 0.5            # nominal rate 10 Hz
+      altitude_timeout_s: 0.5       # nominal rate 10 Hz
+      pipeline_timeout_s: 0.5       # auv_perception, counted from the camera image
+
+    # ---------------------------------------------------------------------------------------------
+    # Modules to be written by the student.  enabled: false = the node never calls the module.
+    # ---------------------------------------------------------------------------------------------
+    state_estimation:
+      enabled: true
+      # Mounting points in the body frame (forward, right, down), copies of vehicle.yaml
+      imu_position: [0.0, 0.0, 0.0]          # m, ASSUMPTION
+      pressure_position: [-0.20, 0.0, 0.0]   # m, ASSUMPTION
+      dvl_position: [-0.10, 0.0, 0.095]      # m, ASSUMPTION
+      initial_position_ned: [0.0, 0.0, 0.0]  # m, start of the position estimate
+
+    mission:
+      enabled: true
+      working_altitude: 1.5         # m above the bottom, ASSUMPTION
+      max_depth: 40.0               # m, ASSUMPTION, not the rating of the real hull
+      min_altitude: 0.6             # m above the bottom, ASSUMPTION
+      time_limit_s: 1800.0          # ASSUMPTION
+      lost_timeout_s: 2.0           # ASSUMPTION
+      reacquire_time_limit_s: 60.0  # ASSUMPTION
+
+    pipeline_search:
+      enabled: true
+      speed: 0.3                    # m/s, ASSUMPTION
+      altitude: 1.5                 # m above the bottom, ASSUMPTION
+      max_distance: 30.0            # m from the start of the search, ASSUMPTION
+      time_limit_s: 300.0           # ASSUMPTION
+
+    pipeline_following:
+      enabled: true
+      speed: 0.3                    # m/s along the pipeline, ASSUMPTION
+      inspection_speed: 0.1         # m/s in the state INSPECTION, ASSUMPTION
+      distance: 1.3                 # m between camera and pipe surface, ASSUMPTION
+      min_altitude: 0.6             # m above the bottom, ASSUMPTION
+      max_sway: 0.2                 # m/s, ASSUMPTION
+      max_yaw_rate: 0.3             # rad/s, ASSUMPTION
+
+    waypoint_navigation:
+      enabled: true
+      route_file: ''                # CSV file, format see waypoints_example.csv; '' = no route
+      speed: 0.3                    # m/s where the file gives none, ASSUMPTION
+      radius: 0.5                   # m where the file gives none, ASSUMPTION
+      max_speed: 1.0                # m/s, larger values in the file are refused, ASSUMPTION
+      max_depth: 40.0               # m, larger values in the file are refused, ASSUMPTION
