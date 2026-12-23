@@ -60,6 +60,16 @@ RTX 4070 SUPER, Windows, cửa sổ 960 × 540, chất lượng `low`, mỗi c�
 | 1.000 m | xem trước | 250 | 1,00 | 740 MiB |
 | 1.000 m | chụp dataset | 254 | 1,00 | 1.195 MiB |
 
+## Giới hạn lớn nhất của bộ thử 400 mẫu
+
+Bộ này dùng để kiểm chứng công cụ, **chưa phải tập huấn luyện tốt cho vết nứt**:
+
+- 212 nhãn vết nứt có bề rộng trung vị trên ảnh chỉ **0,15 pixel** (0,44 mm nhìn từ 1,3 m); 43 vết rộng từ 1/3 pixel, 3 vết rộng từ 1 pixel.
+- Trong ảnh suy giảm, 109/212 vết nứt và 145/250 vùng ăn mòn thuộc mức `not_visible`. Ngay trong ảnh tham chiếu nước trong, chỉ 130/212 vết nứt và 178/250 vùng ăn mòn nhìn rõ (ΔE ≥ 5, CNR ≥ 1, ≥ 20 pixel).
+- Nguyên nhân là hình học: camera 1200 pixel góc rộng 90° chỉ cho 0,6 pixel/mm ở 1 m. Nâng cấp ảnh không tạo lại được thông tin mà camera không ghi.
+
+Trước khi thu bộ lớn, nhóm nên chọn ít nhất một hướng: chụp gần hơn, thu hẹp góc nhìn, tăng độ phân giải, hoặc tăng tỉ lệ vết nứt rộng.
+
 ## Lựa chọn đã tự quyết, cần nhóm xác nhận
 
 1. **Thruster** theo vỏ trắng: 4 ngang chéo 45° và 4 đứng, thay cho 8 thruster nghiêng của MOLA.

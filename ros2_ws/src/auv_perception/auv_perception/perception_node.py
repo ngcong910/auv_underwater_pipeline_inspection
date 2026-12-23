@@ -434,6 +434,10 @@ def main(args: list[str] | None = None) -> int:
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except RuntimeError:
+        # rclpy raises RCLError when Ctrl+C closes the context while spin() builds its wait set
+        if rclpy.ok():
+            raise
     except ValueError as error:
         if node is not None:
             raise
