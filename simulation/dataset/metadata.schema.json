@@ -192,7 +192,7 @@
         "pair_position_difference_m": {"type": "number", "minimum": 0},
         "pair_rotation_difference": {"type": "number", "minimum": 0},
         "pipe_radius_error_mm": {"description": "Median distance between the measured depth points and the known pipe surface.", "type": ["number", "null"], "minimum": 0},
-        "label_offset_px": {"description": "Largest distance between the centre of a completely visible defect label and the centre of the projected defect.", "type": ["number", "null"], "minimum": 0}
+        "label_offset_px": {"description": "Largest distance between the centre of a completely visible defect label and the centre of the projected defect. The slide along a long crack that its missing thin ends explain is taken off.", "type": ["number", "null"], "minimum": 0}
       }
     }
   },

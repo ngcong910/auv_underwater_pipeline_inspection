@@ -154,6 +154,28 @@ ghi từng bước vào `degradation.synthetic`. Đây là hậu xử lý để 
 Hơn một nửa số nhãn là `not_visible` trong ảnh suy giảm: khuyết tật ở xa, vết nứt quá mảnh hoặc nước quá đục. Khi huấn luyện hoặc
 chấm điểm hãy lọc theo `visibility`, nếu không Recall sẽ thấp vì những khuyết tật mà ảnh không chứa thông tin.
 
+## Bộ chụp gần `closeup_v1`
+
+Dùng khi cần nhìn rõ vết nứt. Cùng đường ống và điều kiện nước, nhưng camera cách ống 0,5 đến 1,0 m và ống kính hẹp 50°
+(`rig_closeup/camera.csv`; đây là **ống kính giả định**, robot trong mô phỏng vẫn dùng góc 90°):
+
+```bash
+python3 simulation/scripts/plan_survey.py --scenario pipeline_1000m --samples 300 --seed 2 --distance 0.5 1.0 \
+    --rig simulation/vehicles/auv_white/rig_closeup --out closeup.json
+python3 simulation/scripts/capture_pairs.py --plan closeup.json --rig simulation/vehicles/auv_white/rig_closeup \
+    --dataset-dir /data/closeup
+```
+
+| | `pilot_v1` (90°, 0,7–2,5 m) | `closeup_v1` (50°, 0,5–1,0 m) |
+|---|---:|---:|
+| Mẫu | 400 | 300 |
+| Nhãn vết nứt | 212 | 104 |
+| Độ rộng vết nứt, trung vị | 0,15 pixel | 0,72 pixel |
+| Vết nứt `clear` hoặc `degraded` | 56 (26 %) | 93 (89 %) |
+| Ăn mòn `clear` hoặc `degraded` | 63/250 (25 %) | 83/92 (90 %) |
+
+Hai bộ chụp **cùng một đường ống và cùng các khuyết tật**: không được dùng bộ này để kiểm thử mô hình đã học trên bộ kia.
+
 ## Giới hạn cần nhớ
 
 - Đây là ảnh mô phỏng. Kết quả trên bộ dữ liệu này không chứng minh thuật toán chạy được ngoài biển.

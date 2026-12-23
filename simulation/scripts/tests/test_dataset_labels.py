@@ -12,6 +12,7 @@ if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from auvsim import dataset_labels as labels  # noqa: E402
+from auvsim.dataset_metadata import centre_offset  # noqa: E402
 
 
 def drawn(shape, *steps):
@@ -134,6 +135,20 @@ class PolygonTest(unittest.TestCase):
 
     def test_empty_mask(self):
         self.assertEqual(labels.mask_polygons(np.zeros((5, 5), dtype=bool)), [])
+
+
+class CentreOffsetTest(unittest.TestCase):
+    """Distance between a label and the projected defect."""
+
+    def test_only_the_slide_along_the_crack_is_explained(self):
+        mask = np.zeros((60, 800), dtype=bool)
+        mask[30, 50:750] = True
+        centre = (400.0, 30.5)
+        slid, beside = (401.3, 30.5), (400.0, 31.8)
+        self.assertAlmostEqual(centre_offset(mask, centre, slid, 0.9956), 0.0, places=6)
+        self.assertAlmostEqual(centre_offset(mask, centre, slid, 1.0), 1.3, places=6)
+        self.assertAlmostEqual(centre_offset(mask, centre, beside, 0.9956), 1.3, places=6)
+        self.assertGreater(centre_offset(mask, centre, (410.0, 30.5), 0.9956), 8.0)
 
 
 class DocumentTest(unittest.TestCase):

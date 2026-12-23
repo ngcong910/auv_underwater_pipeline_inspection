@@ -68,7 +68,7 @@ Bộ này dùng để kiểm chứng công cụ, **chưa phải tập huấn luy
 - Trong ảnh suy giảm, 109/212 vết nứt và 145/250 vùng ăn mòn thuộc mức `not_visible`. Ngay trong ảnh tham chiếu nước trong, chỉ 130/212 vết nứt và 178/250 vùng ăn mòn nhìn rõ (ΔE ≥ 5, CNR ≥ 1, ≥ 20 pixel).
 - Nguyên nhân là hình học: camera 1200 pixel góc rộng 90° chỉ cho 0,6 pixel/mm ở 1 m. Nâng cấp ảnh không tạo lại được thông tin mà camera không ghi.
 
-Trước khi thu bộ lớn, nhóm nên chọn ít nhất một hướng: chụp gần hơn, thu hẹp góc nhìn, tăng độ phân giải, hoặc tăng tỉ lệ vết nứt rộng.
+**Đã thử hướng khắc phục:** bộ `closeup_v1` (300 mẫu) chụp cách ống 0,5–1,0 m với ống kính hẹp 50°. Vết nứt rộng trung vị 0,72 pixel và 93/104 vết nhìn thấy được trong ảnh suy giảm, so với 56/212 ở bộ đầu. Ống kính 50° là giả định; nhóm cần chốt camera thật trước khi thu bộ lớn. So sánh chi tiết: `simulation/dataset/README.md`.
 
 ## Lựa chọn đã tự quyết, cần nhóm xác nhận
 

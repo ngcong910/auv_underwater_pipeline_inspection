@@ -348,6 +348,23 @@ def _in_range(scene, defect, centre):
     return np.linalg.norm(middle - centre) < MAX_DEFECT_RANGE_M
 
 
+def centre_offset(mask, centre, expected, fraction):
+    """Distance in pixels between a label and the projected defect, from their centres.
+
+    The ends of a long crack are the thinnest part and are the first to be missed.  When the share
+    1 - `fraction` of the area is missing at one end, the centre slides along the crack by up to
+    that share of half its length although every labelled pixel is on the crack.  This part is
+    taken off the component along the main axis; the component across it counts in full.
+    """
+    rows, columns = np.nonzero(mask)
+    points = np.stack([columns - columns.mean(), rows - rows.mean()], 1)
+    axis = np.linalg.eigh(points.T @ points)[1][:, 1]
+    shift = np.subtract(centre, expected)
+    reach = 0.5 * float(np.ptp(points @ axis))
+    along = max(0.0, abs(float(shift @ axis)) - (1.0 - fraction) * reach)
+    return math.hypot(along, float(shift @ np.array([-axis[1], axis[0]])))
+
+
 def _describe_defect(scene, defect, region, line, added, group, depth, camera, centre, rotation, pipeline,
                      any_defect, pictures, factor, rule):
     size = projected_faces(scene.defect_faces(defect.name), camera, centre, rotation)
@@ -364,7 +381,7 @@ def _describe_defect(scene, defect, region, line, added, group, depth, camera, c
     # the thin ends of a narrow crack are hit by few samples, so its centre says nothing
     if size["centroid"] and not region.truncated and region.samples >= 200 and fraction > 0.95 \
             and width >= 1.0:
-        offset = math.dist(region.centre, size["centroid"])
+        offset = centre_offset(region.mask, region.centre, size["centroid"], fraction)
     entry = {
         "id": defect.name, "class": defect.label, "subtype": defect.subtype, "asset_id": defect.asset_id,
         "seed": defect.seed, "texture": defect.entry.get("texture"), "section": defect.section,
