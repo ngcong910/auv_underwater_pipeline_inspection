@@ -87,7 +87,7 @@ def main():
                        mean=float(img.mean()), std=float(img.std()))
             if len(node.stamps) > 2:
                 out['rate_hz'] = round((len(node.stamps) - 1) / (node.stamps[-1] - node.stamps[0]), 2)
-            checks['image_not_empty'] = img.std() > 2.0 and img.mean() > 2.0
+            checks['image_not_empty'] = bool(img.std() > 2.0 and img.mean() > 2.0)
             checks['encoding_rgb8'] = m.encoding == 'rgb8'
         if node.info is not None and node.images:
             fx = node.info.k[0]
