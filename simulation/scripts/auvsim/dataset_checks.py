@@ -305,21 +305,29 @@ def _check_pictures(result, layout, sample, masks):
     result.detail = detail_picture(reference)
 
 
-def labelme_available():
-    """True when the labelme package can be imported."""
+def _labelme_reader():
+    """Function that opens a label file with the installed labelme package, None without one."""
     try:
-        import labelme  # noqa: F401
-        from labelme.label_file import LabelFile  # noqa: F401
+        from labelme.label_file import LabelFile  # labelme 5
+        return lambda path: LabelFile(path)
     except Exception:  # noqa: BLE001 - labelme pulls in a GUI toolkit that can fail in many ways
-        return False
-    return True
+        pass
+    try:
+        from labelme._label_file import read_label_file  # tested with labelme 7.11
+        return lambda path: read_label_file(filename=path)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def labelme_available():
+    """True when the labelme package can be used."""
+    return _labelme_reader() is not None
 
 
 def labelme_problem(path):
     """Open a file with labelme itself; returns an error text or None."""
-    from labelme.label_file import LabelFile
     try:
-        document = LabelFile(str(path))
+        document = _labelme_reader()(str(path))
     except Exception as error:  # noqa: BLE001 - any failure means that the file is not usable
         return f"{type(error).__name__}: {error}"
     return None if document.shapes is not None else "no shapes"

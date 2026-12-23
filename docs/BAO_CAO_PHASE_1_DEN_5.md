@@ -45,7 +45,7 @@ bản mô phỏng không đồ hoạ bị sập lúc tắt vì không dừng lu�
 | 5. Khuyết tật | Vết nứt từ 0,3 mm, ăn mòn; mỗi khuyết tật có texture và mesh nhãn riêng | Chưa so với ảnh ống thật |
 | 6. Môi trường | Nước, ánh sáng, dòng chảy là các file riêng; không còn cá | Đèn trong cảnh chạy trực tiếp mạnh gấp 12 lần thật do giới hạn phơi sáng của Stonefish |
 | 7. Ảnh cặp | PNG không nén mất mát, lệch trung vị 0,03 pixel | |
-| 8. Nhãn | LabelMe JSON, 3 mặt nạ, metadata, chia tập không rò rỉ | Gói `labelme` thật chưa mở thử trong lần này, dùng bộ kiểm tra viết riêng |
+| 8. Nhãn | LabelMe JSON, 3 mặt nạ, metadata, chia tập không rò rỉ. Gói `labelme` 5.5.0 và 7.11.1 mở được cả 400 file (2.491 đa giác); đa giác khớp mặt nạ, IoU thấp nhất 0,99 | |
 | 9. Khung ROS 2 | Bốn gói, ba file launch, `safety.py`, teleop | PID, EKF, FSM, bám ống, thị giác, AI: **sinh viên viết** |
 | 10. Hiệu năng | Tách cấu hình xem trước và chụp dataset | **Chưa đo trên GTX 1650** |
 
