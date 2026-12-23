@@ -20,13 +20,17 @@ cmake -S simulation/scripts/sim_tool -B simulation/scripts/sim_tool/build -DCMAK
 cmake --build simulation/scripts/sim_tool/build -j4
 ```
 
-Windows (MSYS2 UCRT64 có `g++`, `cmake`, `ninja`, `SDL2`, `freetype`; `<stonefish_win>` là thư mục chứa bản Stonefish đã biên dịch sẵn):
+Windows (MSYS2 UCRT64 có `g++`, `cmake`, `ninja`, `SDL2`, `freetype`, `dlfcn`). Hai lệnh đầu biên dịch thư viện Stonefish của repo, chỉ cần làm một lần:
 
 ```powershell
 $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
-cmake -G Ninja -S simulation/scripts/sim_tool -B simulation/scripts/sim_tool/build -DCMAKE_BUILD_TYPE=Release -DSTONEFISH_WIN_DIR=<stonefish_win>
+cmake -G Ninja -C simulation/scripts/sim_tool/windows/stonefish.cmake -S simulation/stonefish -B simulation/stonefish/build
+cmake --build simulation/stonefish/build --target Stonefish_test -j4
+cmake -G Ninja -S simulation/scripts/sim_tool -B simulation/scripts/sim_tool/build
 cmake --build simulation/scripts/sim_tool/build -j4
 ```
+
+Nếu đã có bản Stonefish biên dịch ở chỗ khác thì thêm `-DSTONEFISH_WIN_DIR=<thư mục chứa build/libStonefish_test.dll>` vào lệnh thứ ba. ROS 2 của đề tài chạy trên Ubuntu; bản Windows chỉ dùng cho công cụ này.
 
 Trên Windows các DLL cần thiết được chép cạnh file `.exe`, nên chạy được từ cửa sổ lệnh bất kỳ. Nếu máy có zlib thì ảnh PNG được nén nhanh hơn; không có vẫn chạy.
 
@@ -103,7 +107,7 @@ Robot, vật thể động và cảm biến của kịch bản được bỏ qua
 
 ### Vì sao ảnh đã hội tụ
 
-Phơi sáng tự động của Stonefish chỉ tiến 10 % mỗi khung hình nên bộ thu ảnh cũ (chờ 4 khung) cho ảnh sai độ sáng. Ở đây giá trị hội tụ được tính trực tiếp: đặt phơi sáng lưu trữ về 0, vẽ một khung, thư viện ghi lại đúng 0,1 × giá trị đích. Sau đó ảnh được dựng lại từ chính khung HDR đó, rồi vẽ thêm một khung nữa để chắc chắn ảnh không còn thay đổi (cột `frame_difference`; tắt bằng `--no-verify`). Kết quả đo khi so với cách chờ 200 khung nằm ở phần cuối.
+Phơi sáng tự động của Stonefish chỉ tiến 10 % mỗi khung hình nên bộ thu ảnh cũ (chờ 4 khung) cho ảnh sai độ sáng. Ở đây giá trị hội tụ được tính trực tiếp: đặt phơi sáng lưu trữ về 0, vẽ một khung, thư viện ghi lại đúng 0,1 × giá trị đích. Sau đó ảnh được dựng lại từ chính khung HDR đó, rồi vẽ thêm một khung nữa để chắc chắn ảnh không còn thay đổi (cột `frame_difference`; tắt bằng `--no-verify`). Kết quả so với cách chờ 200 khung nằm ở mục [Kết quả đã đo](#kết-quả-đã-đo).
 
 Khung đầu tiên của mỗi tư thế chỉ dùng cho mặt nạ và độ sâu, vì bóng của đèn chiếu trong Stonefish trễ một khung sau khi đèn di chuyển.
 
@@ -129,3 +133,19 @@ In đúng một dòng JSON ra stdout: `fps_mean`, `fps_min` (thấp nhất trong
 - Đường dẫn bên trong `.scn` tính từ `--data`. `--scenario` tính từ thư mục hiện tại hoặc từ `--data`.
 - `STONEFISH_SHADER_PATH` chọn thư mục shader khác. Nếu bản thư viện đang dùng không hỗ trợ biến này, công cụ báo lỗi thay vì lặng lẽ dùng shader gốc.
 - `capture` tự bật `STONEFISH_TEX_DEDUP=1` và `STONEFISH_TEX_LAZY=1` nếu bạn chưa đặt (tiết kiệm bộ nhớ đồ hoạ, ảnh không đổi).
+
+## Kết quả đã đo
+
+`selftest.py`, Windows 11, RTX 4070 SUPER, ngày 23/12/2026: 18/18 kiểm tra đạt.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Vật nổi tự do so với công thức một chiều | lệch nhiều nhất 0,47 mm trong 20 s |
+| Tiến đều: lực đẩy bằng lực cản | 10,255 N và 10,255 N ở 0,474 m/s |
+| Watchdog 0,5 s | lệnh gửi lúc 1,00 s, thruster ngắt sau 1,49 s |
+| Tư thế camera yêu cầu và đọc lại | lệch 4,2 × 10⁻¹⁰ m |
+| Độ sâu đáy biển | 99 % điểm ảnh trong khoảng 0,53 mm |
+| Chụp lại cùng tư thế, xen tư thế khác, có hạt | file giống hệt |
+| Phơi sáng tính trực tiếp so với chờ 200 khung | lệch tương đối dưới 10⁻⁶, ảnh lệch dưới 0,0001 mức xám |
+
+Chưa đo trên GTX 1650. Trên máy đó hãy chạy `selftest.py` rồi `python3 simulation/scripts/benchmark_simulator.py`.

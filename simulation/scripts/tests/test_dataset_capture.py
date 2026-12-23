@@ -153,6 +153,30 @@ class MeasurementTest(unittest.TestCase):
         _, _, peak = dataset_checks.pair_shift(reference, self.picture(9))
         self.assertLess(peak, dataset_checks.MIN_PEAK)
 
+    def test_duplicates_need_the_same_detail(self):
+        import cv2
+        glow = np.exp(-((np.arange(360) - 180) / 90.0) ** 2)[None, :, None] * 150 + 40
+
+        def view(seed, dx=0):
+            sand = cv2.resize(self.picture(seed), (720, 480))[100:340, 100 + dx:460 + dx]
+            return np.clip(glow + 0.12 * (sand.astype(float) - 128), 0, 255).astype(np.uint8)
+
+        def result(name, image):
+            out = dataset_checks.SampleResult(name)
+            out.reference_hash = dataset_checks.perceptual_hash(image)
+            out.thumbnail = dataset_checks.thumbnail(image)
+            out.detail = dataset_checks.detail_picture(image)
+            return out
+
+        first, moved, elsewhere = view(1), view(1, 6), view(2)
+        coarse = float(np.sum(dataset_checks.thumbnail(first) * dataset_checks.thumbnail(elsewhere)))
+        self.assertGreater(coarse, 0.985)   # the light alone makes two places look the same
+        options = {"max_bits": 64}
+        self.assertEqual(len(dataset_checks.near_duplicates(
+            [result("a", first), result("b", moved)], **options)), 1)
+        self.assertEqual(dataset_checks.near_duplicates(
+            [result("a", first), result("b", elsewhere)], **options), [])
+
     def test_jpeg_grid_is_recognised(self):
         from PIL import Image
         picture = self.picture(3)

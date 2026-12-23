@@ -33,6 +33,7 @@ class SampleResult:
     shift: tuple = None            # dx, dy, peak ratio
     reference_hash: int = None
     thumbnail: np.ndarray = None
+    detail: np.ndarray = None
     iou: dict = None
 
 
@@ -131,8 +132,30 @@ def thumbnail(image, width=48):
     return (grey / max(float(np.linalg.norm(grey)), 1e-6)).astype(np.float32)
 
 
-def near_duplicates(results, max_bits=6, min_correlation=0.985):
-    """Pairs of samples whose reference pictures are practically the same."""
+def detail_picture(image, width=150):
+    """Small picture of the surface detail: slow brightness changes removed, contrast evened out."""
+    height = int(round(image.shape[0] * width / image.shape[1]))
+    grey = cv2.resize(np.sqrt(luminance(image)), (width, height),
+                      interpolation=cv2.INTER_AREA).astype(np.float32)
+    detail = grey - cv2.GaussianBlur(grey, (0, 0), 4.0)
+    contrast = np.sqrt(cv2.GaussianBlur(detail * detail, (0, 0), 8.0))
+    return (detail / (contrast + 0.02 * float(grey.mean()) + 1e-6)).astype(np.float32)
+
+
+def detail_match(first, second, reach=9):
+    """Best correlation of two detail pictures when one may be moved by up to 6 % of the width."""
+    centre = second[reach:-reach, reach:-reach]
+    return float(cv2.matchTemplate(first, centre, cv2.TM_CCOEFF_NORMED).max())
+
+
+def near_duplicates(results, max_bits=6, min_correlation=0.985, min_detail=0.55):
+    """Pairs of samples whose reference pictures are practically the same.
+
+    Hash and thumbnail find candidates.  Two pictures of bare sand agree there wherever they were
+    taken, because both show only the light of the lamps, so the surface detail has to agree too.
+    In the 400-sample pilot the same view moved by 18 pixels gives at least 0.62, and views of
+    different places give at most 0.53.
+    """
     items = [r for r in results if r.reference_hash is not None]
     out = []
     if len(items) < 2:
@@ -144,7 +167,8 @@ def near_duplicates(results, max_bits=6, min_correlation=0.985):
         bits = np.unpackbits(other.view(np.uint8).reshape(-1, 8), axis=1).sum(1)
         for j in np.flatnonzero(bits <= max_bits):
             correlation = float(table[i] @ table[i + 1 + j])
-            if correlation >= min_correlation:
+            if correlation >= min_correlation \
+                    and detail_match(items[i].detail, items[i + 1 + j].detail) >= min_detail:
                 out.append((items[i].sample, items[i + 1 + j].sample, int(bits[j]), round(correlation, 4)))
     return out
 
@@ -278,6 +302,7 @@ def _check_pictures(result, layout, sample, masks):
         result.errors.append(f"the pictures of the pair are shifted by {math.hypot(dx, dy):.2f} px")
     result.reference_hash = perceptual_hash(reference)
     result.thumbnail = thumbnail(reference)
+    result.detail = detail_picture(reference)
 
 
 def labelme_available():

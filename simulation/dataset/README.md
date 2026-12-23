@@ -135,6 +135,25 @@ Stonefish không có nhòe chuyển động, mất nét và nhiễu cảm biến
 ghi từng bước vào `degradation.synthetic`. Đây là hậu xử lý để thử độ bền của thuật toán, **không phải** mô hình tạo ảnh dưới nước đã
 được kiểm chứng.
 
+## Bộ thử `pilot_v1`
+
+400 mẫu trên ống 1 km, chụp ngày 23/12/2026 trong khoảng 7 phút với RTX 4070 SUPER. Ảnh không nằm trong git; 12 mẫu xem trước ở
+`preview/pilot_v1_sheet.jpg` (mỗi mẫu: ảnh suy giảm, ảnh tham chiếu, nhãn). `validate_dataset.py` đạt: 0 lỗi, 0 ảnh trùng, 0 rò rỉ.
+
+| Đại lượng | Kết quả |
+|---|---|
+| Loại mẫu | 240 có khuyết tật, 100 ống thường, 60 mẫu dễ nhầm (mối hàn, khớp nối, vết bẩn, ống bị vùi, ống ở mép ảnh, không có ống) |
+| Nhãn khuyết tật | 212 vết nứt, 250 vùng ăn mòn, từ 150 khuyết tật khác nhau |
+| Chia tập | train 290, val 49, test 58; 3 mẫu bị loại vì thấy hai khối ống |
+| Lệch giữa hai ảnh của một cặp | trung vị 0,03 pixel, lớn nhất 0,33 pixel (đo được ở 387 cặp) |
+| Nhãn lệch so với khuyết tật chiếu lên ảnh | trung vị 0,03 pixel, lớn nhất 0,35 pixel |
+| Đa giác so với mặt nạ (IoU) | thấp nhất 0,990 |
+| Độ rộng vết nứt trên ảnh | trung vị 0,15 pixel, lớn nhất 2,2 pixel |
+| Độ nhìn thấy | `clear` 25, `degraded` 94, `barely_visible` 89, `not_visible` 254 |
+
+Hơn một nửa số nhãn là `not_visible` trong ảnh suy giảm: khuyết tật ở xa, vết nứt quá mảnh hoặc nước quá đục. Khi huấn luyện hoặc
+chấm điểm hãy lọc theo `visibility`, nếu không Recall sẽ thấp vì những khuyết tật mà ảnh không chứa thông tin.
+
 ## Giới hạn cần nhớ
 
 - Đây là ảnh mô phỏng. Kết quả trên bộ dữ liệu này không chứng minh thuật toán chạy được ngoài biển.
