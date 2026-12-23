@@ -21,9 +21,14 @@ Repo gồm ba phần độc lập:
 ## Tiến độ
 
 - [x] Phase 1: cấu trúc ba phần, lưu trữ mã cũ, `stonefish_ros2` build trên Ubuntu 26.04 + ROS 2 Lyrical
-- [ ] Phase 2: vật lý robot, cảm biến, vùng thả
-- [ ] Phase 3: khung bốn gói ROS 2
-- [ ] Phase 4: đường ống đơn, khuyết tật, môi trường
-- [ ] Phase 5: ảnh cặp, nhãn LabelMe, bộ dữ liệu thử
+- [x] Phase 2: vật lý robot, cảm biến, vùng thả
+- [x] Phase 3: khung bốn gói ROS 2 (thuật toán để sinh viên viết)
+- [x] Phase 4: đường ống đơn 30 m và 1.000 m, khuyết tật, môi trường
+- [x] Phase 5: ảnh cặp, nhãn LabelMe, bộ thử 400 mẫu
+- [ ] Đo FPS, VRAM, tần số topic trên laptop GTX 1650 4 GB (cần chạy trên máy đó)
+
+Kết quả từng phase, số đo và giới hạn: [`docs/BAO_CAO_PHASE_1_DEN_5.md`](docs/BAO_CAO_PHASE_1_DEN_5.md).
+
+![Mẫu của bộ thử: ảnh suy giảm, ảnh tham chiếu, nhãn](simulation/dataset/preview/pilot_v1_sheet.jpg)
 
 Giấy phép: thư viện Stonefish và cầu nối `stonefish_ros2` theo GPLv3 (`simulation/stonefish/COPYING.txt`, `ros2_ws/src/stonefish_ros2/COPYING.txt`). Nguồn tài nguyên của giai đoạn trước: `archive/docs/NGUON_TAI_NGUYEN.md`.

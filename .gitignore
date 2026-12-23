@@ -26,6 +26,7 @@ simulation/scripts/sim_tool/build*/
 
 # Datasets are large: keep them on another disk, never in git (see simulation/dataset/README.md)
 simulation/dataset/*/*
+!simulation/dataset/preview/*.jpg
 !simulation/dataset/*/.gitkeep
 
 # Trained models are copied into the perception package by the student
