@@ -27,6 +27,7 @@ Ngày 23/12/2026. Mỗi mục ghi rõ phần **đã chạy kiểm chứng** và 
 | Dừng khẩn cấp | Rotor về 0, chỉ chạy lại sau khi reset và chọn lại chế độ |
 | `control_node` bị tắt đột ngột | Rotor về 0 |
 | Dòng chảy 0,20 / -0,15 m/s | Robot trôi đúng 0,20 / -0,15 m/s |
+| Tắt mô phỏng bằng Ctrl+C | Kết thúc sạch, không sập |
 
 Camera (dựng hình bằng CPU) gửi ảnh 1200 × 800 `rgb8`, nội tham số đúng, topic ground truth tách khỏi cảm biến.
 
