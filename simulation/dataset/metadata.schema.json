@@ -1,0 +1,296 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Metadata of one paired sample",
+  "description": "One file metadata/<sample_id>.json per image pair. World frame NED, body frame FRD, SI units; angles in rad unless the name ends in _deg. Pixel coordinates have the centre of pixel (i, j) at (i + 0.5, j + 0.5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sample_id", "pair_id", "run_id", "scene", "capture", "images", "camera", "vehicle", "degraded", "reference", "current", "pipeline", "defects", "hidden_defects", "distractors", "labels", "degradation", "rendering", "seeds", "checks"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "sample_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"},
+    "pair_id": {"description": "Shared by all pictures made from the same capture, also by synthetic copies.", "type": "string", "minLength": 3},
+    "run_id": {"type": "string", "minLength": 3},
+    "scene": {
+      "type": "object", "additionalProperties": false, "required": ["id", "seed", "generator_version"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "seed": {"type": ["integer", "null"]},
+        "generator_version": {"type": ["string", "integer", "number", "null"]}
+      }
+    },
+    "capture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "simulation_time_s", "category", "hard_kind", "target", "pass", "direction", "block"],
+      "properties": {
+        "mode": {"enum": ["auto_survey", "waypoints", "pose_log"]},
+        "simulation_time_s": {"description": "Time stamp of the pose log; null for a static survey, where simulation time stands still.", "type": ["number", "null"]},
+        "category": {"description": "What the planner aimed at; the labels say what is really visible.", "enum": ["defect", "normal", "hard_negative", "replay"]},
+        "hard_kind": {"enum": ["weld", "joint", "stain", "buried", "border", "absent", null]},
+        "target": {"type": ["string", "null"]},
+        "pass": {"enum": ["top", "left", "right", null]},
+        "direction": {"description": "1 = looking along increasing s, -1 = against it.", "enum": [1, -1, null]},
+        "block": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "images": {
+      "type": "object", "additionalProperties": false, "required": ["degraded", "reference", "width", "height", "encoding"],
+      "properties": {
+        "degraded": {"type": "string", "pattern": "^degraded/.+\\.png$"},
+        "reference": {"type": "string", "pattern": "^reference/.+\\.png$"},
+        "width": {"type": "integer", "minimum": 16},
+        "height": {"type": "integer", "minimum": 16},
+        "encoding": {"const": "8-bit sRGB PNG"}
+      }
+    },
+    "camera": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model", "width", "height", "hfov_deg", "fx", "fy", "cx", "cy", "distortion", "position_ned_m", "rotation_camera_to_world", "mount_position_m", "mount_rpy_rad"],
+      "properties": {
+        "model": {"const": "pinhole"},
+        "width": {"type": "integer", "minimum": 16},
+        "height": {"type": "integer", "minimum": 16},
+        "hfov_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180},
+        "fx": {"type": "number", "exclusiveMinimum": 0},
+        "fy": {"type": "number", "exclusiveMinimum": 0},
+        "cx": {"type": "number"},
+        "cy": {"type": "number"},
+        "distortion": {"description": "The simulated lens has none.", "type": "null"},
+        "position_ned_m": {"$ref": "#/definitions/vector3"},
+        "rotation_camera_to_world": {"description": "Row-major 3 x 3 matrix; columns are image right, image down and view axis in NED.", "type": "array", "items": {"type": "number"}, "minItems": 9, "maxItems": 9},
+        "mount_position_m": {"$ref": "#/definitions/vector3"},
+        "mount_rpy_rad": {"$ref": "#/definitions/vector3"}
+      }
+    },
+    "vehicle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["position_ned_m", "rpy_rad", "quaternion_wxyz", "velocity_body", "velocity_source"],
+      "properties": {
+        "position_ned_m": {"$ref": "#/definitions/vector3"},
+        "rpy_rad": {"$ref": "#/definitions/vector3"},
+        "quaternion_wxyz": {"type": "array", "items": {"type": "number", "minimum": -1, "maximum": 1}, "minItems": 4, "maxItems": 4},
+        "velocity_body": {
+          "description": "Linear velocity u, v, w [m/s] and angular velocity p, q, r [rad/s] in the body frame.",
+          "type": "object", "additionalProperties": false, "required": ["u", "v", "w", "p", "q", "r"],
+          "properties": {"u": {"type": "number"}, "v": {"type": "number"}, "w": {"type": "number"}, "p": {"type": "number"}, "q": {"type": "number"}, "r": {"type": "number"}}
+        },
+        "velocity_source": {"enum": ["static_survey", "pose_log"]}
+      }
+    },
+    "degraded": {"$ref": "#/definitions/view"},
+    "reference": {"$ref": "#/definitions/view"},
+    "current": {
+      "type": "object", "additionalProperties": false, "required": ["profile", "velocity_ned_m_s", "note"],
+      "properties": {
+        "profile": {"type": "string"},
+        "velocity_ned_m_s": {"$ref": "#/definitions/vector3"},
+        "note": {"type": "string"}
+      }
+    },
+    "pipeline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["visible", "pixels", "fraction", "sections", "nearest_s_m", "distance_m", "distance_min_m", "incidence_deg", "theta_range_deg"],
+      "properties": {
+        "visible": {"type": "boolean"},
+        "pixels": {"type": "integer", "minimum": 0},
+        "fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "sections": {
+          "description": "Pipe sections in the picture with their number of pixels.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["index", "name", "kind", "pixels"],
+            "properties": {"index": {"type": "integer", "minimum": 0}, "name": {"type": "string"}, "kind": {"type": "string"}, "pixels": {"type": "integer", "minimum": 0}}
+          }
+        },
+        "nearest_s_m": {"description": "Arc length of the point of the pipe axis nearest to the lens.", "type": "number"},
+        "distance_m": {"description": "Median distance from the lens to the visible pipe surface.", "type": ["number", "null"], "minimum": 0},
+        "distance_min_m": {"type": ["number", "null"], "minimum": 0},
+        "incidence_deg": {"description": "Median angle between view ray and surface normal.", "type": ["number", "null"], "minimum": 0, "maximum": 180},
+        "theta_range_deg": {"description": "2 % and 98 % quantile of the visible angle around the pipe, 0 = top, positive = right side.", "type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+      }
+    },
+    "defects": {"type": "array", "items": {"$ref": "#/definitions/defect"}},
+    "hidden_defects": {"description": "Defects inside the field of view that have no visible pixel, for example behind sand.", "type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "distractors": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "kind", "pixels"],
+        "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "pixels": {"type": "number", "minimum": 0}}
+      }
+    },
+    "labels": {
+      "type": "object", "additionalProperties": false,
+      "required": ["label_scale", "mask_rule", "thin_crack_rule", "polygon_rule", "polygon_mask_iou", "visibility_rule"],
+      "properties": {
+        "label_scale": {"type": "integer", "minimum": 1},
+        "mask_rule": {"type": "string"},
+        "thin_crack_rule": {"type": "string"},
+        "polygon_rule": {"type": "string"},
+        "polygon_mask_iou": {
+          "type": "object", "additionalProperties": false, "required": ["pipeline", "crack", "corrosion"],
+          "properties": {"pipeline": {"$ref": "#/definitions/share_or_null"}, "crack": {"$ref": "#/definitions/share_or_null"}, "corrosion": {"$ref": "#/definitions/share_or_null"}}
+        },
+        "visibility_rule": {"type": "string"}
+      }
+    },
+    "degradation": {
+      "type": "object", "additionalProperties": false, "required": ["native", "synthetic"],
+      "properties": {
+        "native": {"description": "Effects rendered by the simulator.", "type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "synthetic": {
+          "description": "Post-processing added by apply_synthetic_degradation.py, empty for native pictures.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["effect", "parameters"],
+            "properties": {"effect": {"enum": ["motion_blur", "defocus_blur", "backscatter", "sensor_noise"]}, "parameters": {"type": "object"}}
+          }
+        },
+        "synthetic_info": {
+          "type": "object", "additionalProperties": false, "required": ["preset", "seed", "source", "note"],
+          "properties": {"preset": {"type": "string"}, "seed": {"type": "integer"}, "source": {"type": "string"}, "note": {"type": "string"}}
+        }
+      }
+    },
+    "rendering": {
+      "type": "object", "additionalProperties": false,
+      "required": ["engine", "tool", "tool_sha256", "library", "library_sha256", "quality", "rgb_scale", "label_scale", "downsampling", "render_radius_m", "particle_radius_m", "particle_half_size_m", "shader"],
+      "properties": {
+        "engine": {"type": "string"},
+        "tool": {"type": "string"},
+        "tool_sha256": {"$ref": "#/definitions/sha256"},
+        "library": {"type": ["string", "null"]},
+        "library_sha256": {"anyOf": [{"$ref": "#/definitions/sha256"}, {"type": "null"}]},
+        "graphics": {"type": ["string", "null"]},
+        "quality": {"enum": ["low", "medium", "high"]},
+        "rgb_scale": {"type": "integer", "minimum": 1},
+        "label_scale": {"type": "integer", "minimum": 1},
+        "downsampling": {"type": "string"},
+        "render_radius_m": {"type": "number", "minimum": 0},
+        "particle_radius_m": {"type": "number", "minimum": 0},
+        "particle_half_size_m": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2},
+        "shader": {
+          "type": "object", "additionalProperties": false, "required": ["overlay", "note"],
+          "properties": {
+            "overlay": {"type": ["string", "null"]},
+            "note": {"type": "string"},
+            "overlay_sha256": {"$ref": "#/definitions/sha256"},
+            "source_sha256": {"$ref": "#/definitions/sha256"}
+          }
+        }
+      }
+    },
+    "seeds": {
+      "type": "object", "additionalProperties": false, "required": ["pipeline", "survey"],
+      "properties": {"pipeline": {"type": ["integer", "null"]}, "survey": {"type": ["integer", "null"]}}
+    },
+    "checks": {
+      "description": "Self-tests made during the export.",
+      "type": "object", "additionalProperties": false,
+      "required": ["camera_position_error_m", "camera_rotation_error_deg", "pair_position_difference_m", "pair_rotation_difference", "pipe_radius_error_mm", "label_offset_px"],
+      "properties": {
+        "camera_position_error_m": {"type": "number", "minimum": 0},
+        "camera_rotation_error_deg": {"type": "number", "minimum": 0},
+        "pair_position_difference_m": {"type": "number", "minimum": 0},
+        "pair_rotation_difference": {"type": "number", "minimum": 0},
+        "pipe_radius_error_mm": {"description": "Median distance between the measured depth points and the known pipe surface.", "type": ["number", "null"], "minimum": 0},
+        "label_offset_px": {"description": "Largest distance between the centre of a completely visible defect label and the centre of the projected defect.", "type": ["number", "null"], "minimum": 0}
+      }
+    }
+  },
+  "definitions": {
+    "vector3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "share": {"type": "number", "minimum": 0, "maximum": 1},
+    "share_or_null": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "contrast": {
+      "description": "delta_e = CIE76 colour difference between the defect and the coating around it; cnr = delta_e divided by the colour noise of that coating after removing slow shading. Null when there is not enough coating around the defect.",
+      "type": "object", "additionalProperties": false, "required": ["delta_e", "cnr"],
+      "properties": {"delta_e": {"type": ["number", "null"], "minimum": 0}, "cnr": {"type": ["number", "null"], "minimum": 0}}
+    },
+    "view": {
+      "type": "object", "additionalProperties": false,
+      "required": ["condition", "water", "lighting", "exposure", "converged", "frames", "mean_luminance", "native_effects"],
+      "properties": {
+        "condition": {"type": "string"},
+        "water": {
+          "type": "object", "additionalProperties": false,
+          "required": ["profile", "jerlov", "particle_count", "absorption_rgb_per_m", "scattering_rgb_per_m", "attenuation_rgb_per_m", "visibility_2pct_m"],
+          "properties": {
+            "profile": {"type": "string"},
+            "jerlov": {"description": "Water type parameter of the simulator, 0 to 1.", "type": "number", "minimum": 0, "maximum": 1},
+            "particle_count": {"description": "Suspended specks within rendering.particle_radius_m of the lens.", "type": "integer", "minimum": 0},
+            "absorption_rgb_per_m": {"$ref": "#/definitions/vector3"},
+            "scattering_rgb_per_m": {"$ref": "#/definitions/vector3"},
+            "attenuation_rgb_per_m": {"$ref": "#/definitions/vector3"},
+            "visibility_2pct_m": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "lighting": {
+          "type": "object", "additionalProperties": false,
+          "required": ["profile", "sun_azimuth_deg", "sun_elevation_deg", "exposure_mode", "exposure_ev", "exposure_limit", "lamps"],
+          "properties": {
+            "profile": {"type": "string"},
+            "sun_azimuth_deg": {"type": "number"},
+            "sun_elevation_deg": {"type": "number"},
+            "exposure_mode": {"enum": ["auto", "fixed", "capped"]},
+            "exposure_ev": {"type": "number"},
+            "exposure_limit": {"type": ["number", "null"]},
+            "lamps": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["name", "x", "y", "z", "roll", "pitch", "yaw", "radius_m", "cone_deg", "lumens", "color_temperature_k"],
+                "properties": {
+                  "name": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"},
+                  "roll": {"type": "number"}, "pitch": {"type": "number"}, "yaw": {"type": "number"},
+                  "radius_m": {"type": "number", "exclusiveMinimum": 0}, "cone_deg": {"type": "number", "exclusiveMinimum": 0},
+                  "lumens": {"type": "number", "minimum": 0}, "color_temperature_k": {"type": "number", "exclusiveMinimum": 0}
+                }
+              }
+            }
+          }
+        },
+        "exposure": {"description": "Linear exposure factor of the tone mapping really used.", "type": ["number", "null"]},
+        "converged": {"type": ["boolean", "null"]},
+        "frames": {"type": ["number", "null"]},
+        "mean_luminance": {"description": "Mean relative luminance of the final picture, 0 to 1.", "type": "number", "minimum": 0, "maximum": 1},
+        "native_effects": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "defect": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "class", "subtype", "asset_id", "seed", "texture", "section", "group_id", "s_m", "theta_deg", "length_mm", "width_mean_mm", "width_max_mm", "area_mm2", "distance_m", "incidence_deg", "visible_pixels", "visible_area_px", "projected_area_px", "visible_fraction", "in_frame_fraction", "facing_fraction", "truncated", "mean_width_px", "thin_line_pixels", "contrast", "visibility"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^(crack|corrosion)_[0-9]+$"},
+        "class": {"enum": ["crack", "corrosion"]},
+        "subtype": {"type": "string"},
+        "asset_id": {"description": "Unique per generated shape and texture; an asset is never shared between splits.", "type": "string", "minLength": 1},
+        "seed": {"type": "integer"},
+        "texture": {"description": "Texture file of the defect, relative to the folder of the generated pipeline.", "type": ["string", "null"]},
+        "section": {"type": "integer", "minimum": 0},
+        "group_id": {"description": "group_id of its polygons in the LabelMe file.", "type": "integer", "minimum": 1},
+        "s_m": {"type": "number"},
+        "theta_deg": {"type": "number", "minimum": -180, "maximum": 180},
+        "length_mm": {"type": "number", "exclusiveMinimum": 0},
+        "width_mean_mm": {"type": "number", "exclusiveMinimum": 0},
+        "width_max_mm": {"type": "number", "exclusiveMinimum": 0},
+        "area_mm2": {"type": "number", "exclusiveMinimum": 0},
+        "distance_m": {"type": "number", "minimum": 0},
+        "incidence_deg": {"type": "number", "minimum": 0, "maximum": 180},
+        "visible_pixels": {"description": "Pixels of the mask.", "type": "integer", "minimum": 1},
+        "visible_area_px": {"description": "Visible area from the finer label pass, in pixels.", "type": "number", "minimum": 0},
+        "projected_area_px": {"description": "Projected area of the side that faces the camera with nothing in front of it, also outside the picture.", "type": "number", "minimum": 0},
+        "visible_fraction": {"description": "visible_area_px / projected_area_px, at most 1.", "$ref": "#/definitions/share"},
+        "in_frame_fraction": {"$ref": "#/definitions/share"},
+        "facing_fraction": {"description": "Share of the physical area that faces the camera.", "$ref": "#/definitions/share"},
+        "truncated": {"description": "The mask touches the border of the picture.", "type": "boolean"},
+        "mean_width_px": {"description": "Mean projected opening of a crack; for corrosion the visible area divided by its longest extent.", "type": "number", "minimum": 0},
+        "thin_line_pixels": {"description": "Mask pixels added by the thin crack rule.", "type": "integer", "minimum": 0},
+        "contrast": {
+          "type": "object", "additionalProperties": false, "required": ["reference", "degraded"],
+          "properties": {"reference": {"$ref": "#/definitions/contrast"}, "degraded": {"$ref": "#/definitions/contrast"}}
+        },
+        "visibility": {"enum": ["clear", "degraded", "barely_visible", "not_visible"]}
+      }
+    }
+  }
+}
