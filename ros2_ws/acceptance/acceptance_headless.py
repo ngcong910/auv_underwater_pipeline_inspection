@@ -13,6 +13,8 @@ through the normal launch file and checks behaviour from the outside, only throu
   T7 estop         emergency stop forces zero output until it is reset
   T8 node_killed   control_node is killed while thrusting: rotors stop
   T9 current       a water current moves the powered-off vehicle
+  T10 alive        the simulator still runs at the end
+  T11 shutdown     Ctrl+C ends the simulator without a crash
 
 Ground truth is read here because this is an evaluation tool.
 Usage: python3 acceptance_headless.py --out results.json [--only T4,T5]
@@ -383,7 +385,13 @@ def main():
         record('T10_alive', sim.poll() is None, seconds=round(time.monotonic() - t_start, 1))
     finally:
         stop(control)
+        running = sim.poll() is None
         stop(sim)
+        sim_log.close()
+        with open(sim_log.name, encoding='utf-8', errors='replace') as f:
+            crashed = [line.strip()[:120] for line in f
+                       if 'stonefish_simulator' in line and 'process has died' in line]
+        record('T11_clean_shutdown', running and not crashed, crashed=crashed)
         probe.destroy_node()
         rclpy.shutdown()
     return finish(results, args.out)

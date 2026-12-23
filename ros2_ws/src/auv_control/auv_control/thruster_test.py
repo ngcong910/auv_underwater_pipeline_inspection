@@ -46,6 +46,8 @@ WRENCH_TOPIC = '/auv/control/test_wrench'
 MODE_TOPIC = '/auv/control/mode'
 HEAVE = AXES.index('heave')
 
+DISCOVERY_TIME = 10.0
+"""Longest wait for the other nodes [s]; a busy computer needs several seconds to find them."""
 SEND_PERIOD = 0.05
 """Time between two command messages [s]."""
 DIVE_LEVEL = 0.4
@@ -211,11 +213,11 @@ def plan_pulses(node: PulseNode, allocation: ThrusterAllocation,
     if unknown:
         raise Refused(f'unknown thruster {", ".join(unknown)}; known: '
                       f'{", ".join(allocation.names)}')
+    node.wait_for(lambda: node.count_subscribers(SETPOINT_TOPIC) > 0, DISCOVERY_TIME,
+                  f'nobody listens on {SETPOINT_TOPIC}: is the simulator running?')
     if others := node.publishers_of(SETPOINT_TOPIC):
         raise Refused(f'{SETPOINT_TOPIC} is already used by {", ".join(others)}.  Stop '
                       'control_node first, or use the test "axes", which works through it.')
-    if node.count_subscribers(SETPOINT_TOPIC) == 0:
-        raise Refused(f'nobody listens on {SETPOINT_TOPIC}: is the simulator running?')
     trim = axis_wrench(HEAVE, options.trim)
     rest = make_case(allocation, 'rest', trim, wrench=trim)
     cases = []
@@ -245,8 +247,8 @@ def plan_pulses(node: PulseNode, allocation: ThrusterAllocation,
 def plan_axes(node: PulseNode, allocation: ThrusterAllocation,
               options: argparse.Namespace) -> Plan:
     """Prepare the test of the six axes through control_node."""
-    if node.count_subscribers(WRENCH_TOPIC) == 0:
-        raise Refused(f'nobody listens on {WRENCH_TOPIC}: start control_node first')
+    node.wait_for(lambda: node.count_subscribers(WRENCH_TOPIC) > 0, DISCOVERY_TIME,
+                  f'nobody listens on {WRENCH_TOPIC}: start control_node first')
     if others := node.publishers_of(MODE_TOPIC):
         raise Refused(f'{", ".join(others)} controls the operating mode: close it first')
     node.wait_for(lambda: bool(node.vehicle_status), 5.0, 'no data on /auv/safety/status')

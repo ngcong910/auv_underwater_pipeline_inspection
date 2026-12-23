@@ -21,5 +21,6 @@ of `glad.h`, and of the Sketchfab models used in `archive/`.
   lazy loading and reuse through `STONEFISH_TEX_*`), `Library/src/graphics/OpenGLOcean.cpp`
   (`STONEFISH_ABSORPTION_SCALE`). The move to `simulation/stonefish/` changed no file.
 - **stonefish_ros2**: `CMakeLists.txt` and `src/stonefish_ros2/ROS2SimulationManager.cpp` (build and run
-  on ROS 2 Lyrical), `src/stonefish_simulator.cpp` and
+  on ROS 2 Lyrical), `src/stonefish_simulator.cpp`, `src/stonefish_simulator_nogpu.cpp`,
+  `src/stonefish_ros2/ROS2ConsoleSimulationApp.cpp` and
   `src/stonefish_ros2/ROS2GraphicalSimulationApp.cpp` (clean shutdown, `STONEFISH_VIEW_CENTER`).

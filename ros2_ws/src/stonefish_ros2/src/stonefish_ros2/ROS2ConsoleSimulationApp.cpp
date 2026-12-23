@@ -42,6 +42,9 @@ void ROS2ConsoleSimulationApp::Startup()
 
 void ROS2ConsoleSimulationApp::Shutdown()
 {
+    // Join the physics thread first: it publishes in every step and CleanUp() does not stop it.
+    if (GetState() == SimulationState::RUNNING)
+        StopSimulation();
     CleanUp();
 }
 

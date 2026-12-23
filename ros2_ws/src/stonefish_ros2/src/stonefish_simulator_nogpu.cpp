@@ -23,12 +23,17 @@
 //  Copyright (c) 2023-2026 Patryk Cieslak. All rights reserved.
 //
 
+#include <csignal>
 #include "rclcpp/rclcpp.hpp"
 #include <Stonefish/utils/SystemUtil.hpp>
 #include "stonefish_ros2/ROS2SimulationManager.h"
 #include "stonefish_ros2/ROS2ConsoleSimulationApp.h"
 
 using namespace std::chrono_literals;
+namespace {
+volatile std::sig_atomic_t stopRequested = 0;
+void RequestStop(int) { stopRequested = 1; }
+}
 
 class StonefishConsoleNode : public rclcpp::Node
 {
@@ -55,7 +60,10 @@ private:
 
 int main(int argc, char **argv)
 {
-	rclcpp::init(argc, argv);
+	rclcpp::init(argc, argv, rclcpp::InitOptions(), rclcpp::SignalHandlerOptions::None);
+    // Stop the simulation thread before invalidating the ROS context: it publishes in every step.
+    std::signal(SIGINT, RequestStop);
+    std::signal(SIGTERM, RequestStop);
     
     //Check number of command line arguments
 	if(argc < 4)
@@ -71,7 +79,10 @@ int main(int argc, char **argv)
 
     // Start simulation
     std::shared_ptr<StonefishConsoleNode> node(new StonefishConsoleNode(scenarioPath, dataPath, rate));
-    rclcpp::spin(node);
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.add_node(node);
+    while (rclcpp::ok() && !stopRequested)
+        executor.spin_once(50ms);
     node->Shutdown();
     rclcpp::shutdown();
     return 0;

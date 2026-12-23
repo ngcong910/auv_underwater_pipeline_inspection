@@ -171,7 +171,9 @@ Khung thế giới NED (x bắc, y đông, z xuống), khung thân FRD (x trư�
 | `/auv/safety/status` | `diagnostic_msgs/DiagnosticArray` | control, 2 Hz |
 | `/auv/navigation/odometry` | `nav_msgs/Odometry` | navigation, khi đã viết bộ ước lượng |
 | `/auv/navigation/mission_state` | `std_msgs/String` | navigation |
+| `/auv/navigation/status` | `diagnostic_msgs/DiagnosticArray` | navigation, 2 Hz, nêu tên phần chưa viết |
 | `/auv/perception/pipeline_mask`, `pipeline_centerline`, `pipeline_pose`, `defects`, `status` | xem `perception_node.py` | perception |
+| `/auv/perception/image_enhanced` | `sensor_msgs/Image` | perception, chỉ khi đã nạp mô hình cải thiện ảnh |
 | `/auv/dataset/capture_once`, `/auv/dataset/recording` | `std_msgs/Empty`, `Bool` | người lái → dataset_recorder |
 
 ## 5. An toàn
